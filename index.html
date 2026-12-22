@@ -554,9 +554,11 @@ async function discoverApi(){try{const r=await fetch("api.json?t="+Date.now(),{c
 async function ping(retry){
   if(!API&&!retry&&await discoverApi())return ping(true);
   if(!API){setConn(false,"⚠️ Відкрий застосунок кнопкою <b>📱 Мій хаб</b> у чаті з ботом — так він отримає доступ до твоїх даних. Книги, відео, цитати та тренажер працюють і без цього.");return false}
-  try{await api("/api/dashboard").then(renderHome);setConn(true);loadPower();loadXp();
+  try{await flushOutbox().catch(()=>{});await api("/api/dashboard").then(d=>{localStorage.setItem("dash_cache",JSON.stringify(d));renderHome(d)});setConn(true);outboxBadge();loadPower();loadXp();
     if(!window.__started){window.__started=1;const st=LS("start");if(st&&st!=="home"&&$("v-"+st))go(st)}return true}
-  catch(e){if(!retry&&e.message!=="auth"&&await discoverApi())return ping(true);setConn(false,e.message==="auth"?"🔒 Доступ лише з твого Telegram-акаунта.":"😴 Бот зараз недоступний (Mac спить або бот вимкнений). Офлайн-розділи працюють.");return false}
+  catch(e){if(!retry&&e.message!=="auth"&&await discoverApi())return ping(true);setConn(false,e.message==="auth"?"🔒 Доступ лише з твого Telegram-акаунта.":"😴 Бот зараз недоступний (Mac спить або бот вимкнений). Воду, звички й настрій можна відмічати — синхронізую пізніше.");
+    if(!dash){try{const c=JSON.parse(localStorage.getItem("dash_cache")||"null");if(c){if(c.date!==new Date().toLocaleDateString("uk-UA",{day:"2-digit",month:"2-digit",timeZone:"Europe/Kyiv"})){c.water=0;c.water_log=[];c.mood=null;c.habits.forEach(h=>h.done=false)}renderHome(c)}}catch(er){}}
+    outboxBadge();return false}
 }
 
 // ---------- navigation ----------
@@ -603,6 +605,8 @@ function renderNow(){const d=dash,el=$("nowCard");if(!d||!el)return;const n=new 
   $("nowList").innerHTML=it.slice(0,5).map(x=>`<div class="row now"><div class="t">${x[1]}</div><div class="grow">${x[2]}<div class="sub">${x[3]}</div></div>${x[4]}</div>`).join("")}
 document.addEventListener("click",e=>{if(e.target.closest("#nowMood"))$("moodBtns").scrollIntoView({behavior:"smooth",block:"center"})});
 setInterval(()=>{if(cur==="home")renderNow()},60000);
+setInterval(()=>{if(!online&&API)ping(true)},30000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&API)ping(true)});
 function renderHome(d){dash=d;setTimeout(renderNow,0);
   if(d.quote)$("quote").innerHTML=quoteHtml([d.quote.text,d.quote.author]);
   $("homeStats").innerHTML=[["😴",d.sleep?d.sleep.toFixed(1)+" год":"—","сон"],["🌍",d.words_due,"слів на повтор"],["🚀",Math.round(d.study_week/60*10)/10+" год","навчання/тиждень"],
@@ -766,7 +770,25 @@ function toastUndo(text,undo){const e=$("toast");e.innerHTML=`${esc(text)} <butt
   e._t=setTimeout(()=>e.style.display="none",6000);
   $("undoBtn").onclick=async()=>{e.style.display="none";try{await api("/api/undo",undo);toast("↩️ Скасовано");haptic("medium");refreshAfterAct()}catch(er){toast("Не вийшло скасувати")}}}
 function refreshAfterAct(){xpSoon();api("/api/dashboard").then(renderHome).catch(()=>{});if(cur==="health")loadHealth()}
-async function act(p,label){if(!online)return toast("Потрібне з'єднання з ботом");
+// ---------- offline outbox: taps are saved with their time and sent when the bot is back ----------
+const QABLE=new Set(["water","habit","mood","workout","log","journal","note","typing","weight","sleep"]);
+const kyivNow=()=>new Date().toLocaleString("sv-SE",{timeZone:"Europe/Kyiv"}).replace(" ","T");
+const outbox={get:()=>JSON.parse(localStorage.getItem("outbox")||"[]"),set:v=>{localStorage.setItem("outbox",JSON.stringify(v));outboxBadge()}};
+function outboxBadge(){const n=outbox.get().length,el=$("offline");if(!el)return;let b=$("obx");
+  if(!online&&n){if(!b){b=document.createElement("div");b.id="obx";b.className="small";b.style.marginTop="4px";el.appendChild(b)}b.textContent=`В черзі ${n} ${plural(n,"дія","дії","дій")} — надішлю, щойно бот буде онлайн`}else if(b)b.remove()}
+function optimistic(p){const d=dash;if(!d)return;
+  if(p.a==="water"){d.water+=+p.ml;d.water_log=[{id:0,t:p.ts.slice(11,16),ml:+p.ml},...(d.water_log||[])]}
+  if(p.a==="habit"){const h=d.habits.find(x=>x.id==p.id);if(h)h.done=p.done}
+  if(p.a==="mood")d.mood={mood:+p.mood,energy:+(p.energy||3)};
+  localStorage.setItem("dash_cache",JSON.stringify(d));renderHome(d)}
+let flushing=false;
+async function flushOutbox(){if(flushing)return;const q=outbox.get();if(!q.length)return;flushing=true;let sent=0;
+  for(const p of q){try{await api("/api/action",p);sent++}catch(e){break}}
+  outbox.set(q.slice(sent));flushing=false;if(sent){toast(`Синхронізовано ${sent} ${plural(sent,"дію","дії","дій")} з офлайну`);refreshAfterAct()}}
+async function act(p,label){
+  if(!online){if(!QABLE.has(p.a))return toast("Потрібне з'єднання з ботом");
+    p={...p,ts:kyivNow()};if(p.a==="habit"){const h=dash&&dash.habits.find(x=>x.id==p.id);p.done=h?!h.done:true}
+    outbox.set([...outbox.get(),p]);optimistic(p);haptic();toast((label||"Збережено")+" · офлайн, надішлю пізніше");return {ok:true}}
   try{const r=await api("/api/action",p);refreshAfterAct();if(label){r.undo?toastUndo(label,r.undo):toast(label)}return r}catch(e){toast("Помилка: "+e.message)}}
 
 // ---------- SETTINGS SHEETS (⚙️ near every block) ----------
