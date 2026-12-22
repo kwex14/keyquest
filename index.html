@@ -95,6 +95,12 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
 .offline{background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);border-radius:16px;padding:12px;margin-bottom:12px;font-size:14px}
 .skel{height:14px;border-radius:7px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.12),rgba(255,255,255,.06));background-size:200% 100%;animation:sk 1.2s infinite;margin:8px 0}
 @keyframes sk{to{background-position:-200% 0}}
+.ytctl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ytctl button{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-weight:700;font-size:14px}
+.ytctl button.on{background:var(--a)}.yterr{padding:14px;border-radius:14px;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);margin-top:8px}
+.mini{position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:25;display:none;align-items:center;gap:10px;padding:8px;border-radius:16px;background:rgba(27,33,66,.96);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.mini.on{display:flex}.mini img{width:72px;height:40px;object-fit:cover;border-radius:8px}.mini .grow{min-width:0}.mini b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini button{font-size:20px;padding:4px 8px}
+.gcover{display:flex;align-items:flex-end;padding:6px;font-size:10px;font-weight:800;line-height:1.15;color:#fff;text-align:left;overflow:hidden;word-break:break-word;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hrow{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;grid-column:1/-1}.hrow .vcard{flex:0 0 200px}
 .gear{padding:4px 8px!important;font-size:13px!important;opacity:.85}
 .sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex;animation:fade .2s}
@@ -296,6 +302,7 @@ nav button{min-width:48px;padding:4px 4px}
   <button data-go="langs"><span class="e">🌍</span><span data-i="nav_langs">Мови</span></button>
   <button data-go="more"><span class="e">☰</span><span data-i="nav_more">Ще</span></button>
 </nav>
+<div class="mini" id="mini"><img id="miniImg" alt=""><div class="grow"><b id="miniTitle"></b><span class="muted small" id="miniSub"></span></div><button id="miniPlay">⏸</button><button id="miniNext">⏭</button><button id="miniClose">✕</button></div>
 <div class="toast" id="toast"></div>
 <div class="sheet" id="sheet"><div class="panel"><div class="ph"><b id="sheetTitle"></b><button class="btn sm" id="sheetClose">✕</button></div><div id="sheetBody"></div></div></div>
 <div class="reader" id="reader"><div class="rbar"><button id="rClose">←</button><div class="rtitle" id="rTitle"></div><button id="rToc">☰</button><button id="rBm">🔖</button><button id="rAa">Aa</button></div>
@@ -341,7 +348,7 @@ async function ping(retry){
 
 // ---------- navigation ----------
 let cur="home";
-function go(v){cur=v;document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("v-"+v).classList.add("on");
+function go(v){cur=v;setTimeout(()=>typeof miniUpdate==="function"&&miniUpdate(),0);document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("v-"+v).classList.add("on");
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v||(!["home","kpi","health","langs","media"].includes(v)&&b.dataset.go==="more")));
   window.scrollTo(0,0);haptic();if(tg&&tg.BackButton){v==="home"?tg.BackButton.hide():tg.BackButton.show()}
   ({home:()=>online&&loadHome(),media:loadMedia,kpi:loadKpi,health:loadHealth,langs:loadLangs,growth:loadGrowth,books:renderBooks,
@@ -465,14 +472,14 @@ $("goalAdd").onclick=async()=>{const t=$("goalNew").value.trim();if(!t)return;aw
 const COLORS=["#7c5cff","#22d3ee","#f472b6","#fb923c","#34d399","#60a5fa","#facc15","#a78bfa"];
 const BOOKS={
  "💻 Програмування":[["Чистий код","Роберт Мартін","Як писати код, який легко читати й підтримувати."],["Прагматичний програміст","Е. Гант, Д. Томас","Практичні звички хорошого розробника."],["Грокаємо алгоритми","Адітья Бхаргава","Алгоритми з картинками — для новачків."],["You Don't Know JS Yet","Кайл Сімпсон","Глибоке розуміння JavaScript (безкоштовно на GitHub)."],["Eloquent JavaScript","Марейн Гавербеке","Класика JS, є безкоштовна онлайн-версія."],["Automate the Boring Stuff with Python","Ел Свейгарт","Python для автоматизації рутини (безкоштовно онлайн)."],["Designing Data-Intensive Applications","Мартін Клеппман","Як влаштовані сучасні системи даних."]],
- "🤖 AI та автоматизація":[["AI Engineering","Чіп Г'юєн","Як будувати продукти на LLM."],["Prompt Engineering for LLMs","Дж. Берріман, А. Зіглер","Практика промптів для розробників."],["Наступні 100 років… Людина і машина","Кай-Фу Лі","AI-майбутнє та робота."],["Life 3.0","Макс Тегмарк","Що AI означає для людства."]],
+ "🤖 AI та автоматизація":[["AI Engineering","Чіп Г'юєн","Як будувати продукти на LLM."],["Prompt Engineering for LLMs","Дж. Берріман, А. Зіглер","Практика промптів для розробників."],["AI 2041","Кай-Фу Лі, Чень Цюфань","10 історій про те, як AI змінить життя за 20 років."],["Life 3.0","Макс Тегмарк","Що AI означає для людства."]],
  "🚀 Саморозвиток":[["Атомні звички","Джеймс Клір","Як маленькі зміни дають великі результати."],["Глибока робота","Кел Ньюпорт","Фокус у світі відволікань."],["7 звичок надзвичайно ефективних людей","Стівен Кові","Класика особистої ефективності."],["Мислення швидке і повільне","Деніел Канеман","Як ми насправді приймаємо рішення."],["Сила волі","Келлі Макгонігал","Наука самоконтролю."],["Людина в пошуках справжнього сенсу","Віктор Франкл","Про сенс життя з досвіду концтабору."]],
  "📈 Продуктивність":[["Як упоратися зі справами (GTD)","Девід Аллен","Система керування задачами."],["Їжте жабу!","Браян Трейсі","Як перестати відкладати."],["Будуємо другий мозок","Тіаго Форте","Особиста база знань — ідеально для Obsidian."],["Essentialism","Грег МакКеон","Менше, але краще."]],
  "💰 Фінанси й кар'єра":[["Найбагатша людина у Вавилоні","Джордж Клейсон","Прості правила грошей."],["Психологія грошей","Морган Гаузел","Як поведінка впливає на фінанси."],["Rework","Дж. Фрайд, Д. Х. Ганссон","Нестандартний погляд на роботу й бізнес."],["So Good They Can't Ignore You","Кел Ньюпорт","Чому навички важливіші за «пристрасть»."]],
  "🧠 Психологія й здоров'я":[["Чому ми спимо","Метью Вокер","Сон як суперсила."],["Тіло веде лік","Бессел ван дер Колк","Тіло, стрес і травма."],["Дофамінове покоління","Анна Лембке","Залежності й баланс задоволення."],["Outlive","Пітер Аттіа","Як довше жити здоровим."]],
  "🇺🇦 Українська література":[["Кобзар","Тарас Шевченко","Основа української літератури."],["Тигролови","Іван Багряний","Пригодницький роман про волю."],["Місто","Валер'ян Підмогильний","Урбаністичний роман про молодь у Києві."],["Ворошиловград","Сергій Жадан","Сучасна проза про дім і вибір."],["Felix Austria","Софія Андрухович","Атмосферний роман про Станиславів."]],
  "🇬🇧 English (B2+)":[["The Martian","Andy Weir","Живий технічний англійський з гумором."],["Atomic Habits (EN)","James Clear","Простий і корисний текст для читання в оригіналі."],["Project Hail Mary","Andy Weir","Науково-фантастична пригода."],["1984","George Orwell","Класика, яку варто прочитати в оригіналі."]],
- "🇩🇪 Deutsch (A1–A2)":[["Easy Readers: Oh, diese Kinder!","—","Адаптоване читання для A1."],["Lektüren für Jugendliche (A2)","Hueber","Серія коротких адаптованих історій."],["Der kleine Prinz (vereinfacht)","Antoine de Saint-Exupéry","Відома історія простою мовою."],["Café in Berlin (A1)","Andre Klein","Серія «Dino lernt Deutsch»."]],
+ "🇩🇪 Deutsch (A1–A2)":[["Emil und die Detektive","Erich Kästner","Класика дитячої літератури — простий текст для A2–B1."],["Lektüren für Jugendliche (A2)","Hueber","Серія коротких адаптованих історій."],["Der kleine Prinz (vereinfacht)","Antoine de Saint-Exupéry","Відома історія простою мовою."],["Café in Berlin (A1)","Andre Klein","Серія «Dino lernt Deutsch»."]],
 };
 // ---------- NEWS DIGEST ----------
 function renderDigest(d){if(!d){$("dBody").innerHTML='<div class="muted">Сьогоднішній дайджест ще не зібраний — натисни 🔄 Зібрати</div>';return}
@@ -626,11 +633,13 @@ function ytChips(){const acc=sset&&sset.kv&&sset.kv.yt_account==="1";const ints=
   const chips=[["home","✨ Для тебе"],...(acc?[["subs","📺 Підписки"],["acc_history","👤 Історія YouTube"],["acc_later","👤 Пізніше (YouTube)"]]:[]),["history","🕘 Історія"],["later","🕒 Пізніше"],["liked","👍 Вподобані"],...ints.map(i=>["q:"+i,"🔎 "+i])];
   $("ytChips").innerHTML=chips.map(([k,t])=>`<button class="${k===ytChip?"on":""}" data-ytc="${esc(k)}">${esc(t)}</button>`).join("")}
 async function ytLoadChip(k){ytChip=k;ytChips();ytSkel();
-  try{if(k==="home"){const r=await api("/api/yt/home");renderYtList(r.items)}
+  try{if(k==="home"){const r=await api("/api/yt/home");renderYtList(r.items);
+      const cont=Object.values(ytHist).filter(h=>h.dur&&h.pos>30&&h.pos<h.dur-30).sort((a,b)=>(b.at||"").localeCompare(a.at||"")).slice(0,10);
+      if(cont.length)$("ytList").insertAdjacentHTML("afterbegin",`<div class="muted small" style="grid-column:1/-1">⏯ Продовжити перегляд</div><div class="hrow">${cont.map(vcard).join("")}</div><div class="muted small" style="grid-column:1/-1">✨ Для тебе</div>`)}
     else if(k==="subs"||k==="acc_history"||k==="acc_later"){const r=await api("/api/yt/"+({subs:"subs",acc_history:"history",acc_later:"later"})[k]);renderYtList(r.items,r.error?"⚠️ "+r.error.slice(0,160):"")}
     else if(k.startsWith("q:")){const r=await api("/api/yt/search?q="+encodeURIComponent(k.slice(2)));renderYtList(r.items)}
     else{const items=await mem.get(k==="history"?"yt":k);renderYtList(items)}}catch(e){renderYtList([],"⚠️ Не вдалося завантажити")}}
-async function ytInit(){if(ytInited)return;if(!online){renderYtList([],"Потрібне з'єднання з ботом");return}ytInited=true;
+async function ytInit(){if(ytInited){(await mem.get("yt")).forEach(h=>ytHist[h.id]=h);return}if(!online){renderYtList([],"Потрібне з'єднання з ботом");return}ytInited=true;
   if(!sset)sset=await api("/api/settings").catch(()=>null);(await mem.get("yt")).forEach(h=>ytHist[h.id]=h);ytLoadChip("home")}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-ytc]");if(c)ytLoadChip(c.dataset.ytc);
   const v=e.target.closest("[data-yt]");if(v){const it=ytList.concat(ytRelated).find(x=>x.id===v.dataset.yt)||ytHist[v.dataset.yt]||{id:v.dataset.yt,title:""};ytPlay(it)}
@@ -641,28 +650,53 @@ $("ytQ").addEventListener("keydown",e=>{if(e.key==="Enter")$("ytGo").click()});
 function genericPlay(u){let m,src=null;if((m=u.match(/vimeo\.com\/(\d+)/)))src=`https://player.vimeo.com/video/${m[1]}?autoplay=1`;else if((m=u.match(/archive\.org\/(?:details|embed)\/([^/?#]+)/)))src=`https://archive.org/embed/${m[1]}`;
   if(!src&&!/\.(mp4|webm)(\?|$)/i.test(u)){openLink(u);return}if(ytPlayer){try{ytPlayer.destroy()}catch(e){}ytPlayer=null}
   $("ytPlayerBox").style.display="block";$("ytHolder").innerHTML=src?`<iframe src="${esc(src)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`:`<video src="${esc(u)}" controls autoplay playsinline></video>`;$("ytInfo").innerHTML="";$("ytRel").innerHTML="";window.scrollTo({top:0,behavior:"smooth"})}
-async function ytPlay(v){ytCur=v;$("ytPlayerBox").style.display="block";window.scrollTo({top:0,behavior:"smooth"});haptic();
+let ytPendingSkip=false;
+function ytOnError(e){ytErr=true;ytInfo();if(![100,101,150,152,153].includes(e.data)||!ytAuto())return;
+  if(ytRelated.length){toast("🚫 Відео недоступне тут — вмикаю наступне");const id=ytCur&&ytCur.id;setTimeout(()=>{if(ytErr&&ytCur&&ytCur.id===id)ytNext()},3000)}else ytPendingSkip=true}
+async function ytPlay(v){ytCur=v;ytErr=false;ytPendingSkip=false;$("ytPlayerBox").style.display="block";window.scrollTo({top:0,behavior:"smooth"});haptic();
   const h=ytHist[v.id];const start=h&&h.dur&&h.pos<h.dur-20?Math.floor(h.pos):0;
   await loadScript("https://www.youtube.com/iframe_api");await new Promise(ok=>{const w=()=>window.YT&&YT.Player?ok():setTimeout(w,100);w()});
   if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById({videoId:v.id,startSeconds:start});
   else{$("ytHolder").innerHTML='<div id="ytFrame"></div>';ytPlayer=new YT.Player("ytFrame",{host:"https://www.youtube-nocookie.com",videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,start,modestbranding:1},
-    events:{onStateChange:ytState,onReady:e=>{try{e.target.playVideo()}catch(er){}}}})}
+    events:{onStateChange:ytState,onError:ytOnError,onReady:e=>{try{e.target.setPlaybackRate(ytSpeed);e.target.playVideo()}catch(er){}}}})}
   ytInfo();mem.put("yt",{id:v.id,title:v.title,channel:v.channel,channel_id:v.channel_id,thumb:v.thumb||`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,duration:v.duration,pos:start,dur:(h&&h.dur)||v.duration||0});
-  ytRelated=[];$("ytRel").innerHTML='<div class="skel"></div>';try{const r=await api(`/api/yt/related?id=${v.id}&q=${encodeURIComponent(v.title||"")}`);ytRelated=r.items;$("ytRel").innerHTML=r.items.map(vcard).join("")}catch(e){$("ytRel").innerHTML=""}}
+  ytRelated=[];$("ytRel").innerHTML='<div class="skel"></div>';try{const r=await api(`/api/yt/related?id=${v.id}&q=${encodeURIComponent(v.title||"")}`);ytRelated=r.items;$("ytRel").innerHTML=r.items.map(vcard).join("");ytInfo();
+    if(ytPendingSkip&&ytErr&&ytRelated.length){ytPendingSkip=false;toast("🚫 Відео недоступне тут — вмикаю наступне");setTimeout(()=>{if(ytErr)ytNext()},3000)}}catch(e){$("ytRel").innerHTML=""}}
+let ytSpeed=+(localStorage.getItem("ytspeed")||1),ytErr=false;
+function ytAuto(){return !sset||!sset.kv||sset.kv.yt_autoplay!=="0"}
 function ytInfo(){const v=ytCur;if(!v)return;Promise.all([mem.get("liked"),mem.get("later")]).then(([l,w])=>{const liked=l.some(x=>x.id===v.id),later=w.some(x=>x.id===v.id);
-  $("ytInfo").innerHTML=`<div class="vt" style="font-size:16px;margin:8px 0 4px">${esc(v.title||"")}</div><div class="btns" style="align-items:center">${v.channel?`<button class="btn sm" data-ytch="${esc(v.channel_id||"")}" data-name="${esc(v.channel)}">📺 ${esc(v.channel)}</button>`:""}
-   <button class="btn sm" id="ytLike" style="${liked?"background:var(--a)":""}">👍</button><button class="btn sm" id="ytLater" style="${later?"background:var(--a)":""}">🕒</button><button class="btn sm" data-link="https://youtu.be/${esc(v.id)}">↗ YouTube</button><button class="btn sm" id="ytClose">✕</button></div>
-   <div class="muted small" style="margin:12px 0 6px">▶️ Далі</div>`})}
+  $("ytInfo").innerHTML=`${ytErr?`<div class="yterr">🚫 Автор заборонив дивитися це відео поза YouTube.<div class="btns" style="margin-top:8px"><button class="btn sm pri" data-link="https://youtu.be/${esc(v.id)}">▶ Відкрити в YouTube</button><button class="btn sm" id="ytToSc">🎧 Знайти на SoundCloud</button>${ytRelated.length?'<button class="btn sm" id="ytSkip">⏭ Наступне</button>':""}</div></div>`:""}
+   <div class="ytctl"><button id="ytBack">⏪ 10</button><button id="ytPP">⏯</button><button id="ytFwd">10 ⏩</button><button id="ytSpd">${ytSpeed}×</button><button id="ytNextB">⏭</button><button id="ytAutoB" class="${ytAuto()?"on":""}" title="Автовідтворення">🔁</button><button id="ytFull">⛶</button></div>
+   <div class="vt" style="font-size:16px;margin:10px 0 4px">${esc(v.title||"")}</div><div class="vs" style="margin-bottom:8px">${v.views?views(v.views)+" переглядів":""}</div>
+   <div class="btns" style="align-items:center">${v.channel?`<button class="btn sm" data-ytch="${esc(v.channel_id||"")}" data-name="${esc(v.channel)}">📺 ${esc(v.channel)}</button>`:""}
+   <button class="btn sm" id="ytLike" style="${liked?"background:var(--a)":""}">👍</button><button class="btn sm" id="ytLater" style="${later?"background:var(--a)":""}">🕒</button><button class="btn sm" id="ytShare">📤</button><button class="btn sm" data-link="https://youtu.be/${esc(v.id)}">↗</button><button class="btn sm" id="ytClose">✕</button></div>
+   <div class="muted small" style="margin:12px 0 6px">▶️ Далі ${ytAuto()?"· відтвориться автоматично":""}</div>`})}
+function ytNext(){if(ytRelated.length)ytPlay(ytRelated[0])}
+document.addEventListener("click",e=>{if(!ytCur||!ytPlayer||!ytPlayer.getCurrentTime)return;const t=()=>ytPlayer.getCurrentTime();
+  if(e.target.closest("#ytBack"))ytPlayer.seekTo(Math.max(0,t()-10),true);
+  if(e.target.closest("#ytFwd"))ytPlayer.seekTo(t()+10,true);
+  if(e.target.closest("#ytPP")||e.target.closest("#miniPlay")){ytPlayer.getPlayerState()===1?ytPlayer.pauseVideo():ytPlayer.playVideo()}
+  if(e.target.closest("#ytSpd")){const sp=[1,1.25,1.5,1.75,2,0.75];ytSpeed=sp[(sp.indexOf(ytSpeed)+1)%sp.length];localStorage.setItem("ytspeed",ytSpeed);ytPlayer.setPlaybackRate(ytSpeed);e.target.closest("#ytSpd").textContent=ytSpeed+"×"}
+  if(e.target.closest("#ytNextB")||e.target.closest("#ytSkip")||e.target.closest("#miniNext"))ytNext();
+  if(e.target.closest("#ytAutoB")){const v=ytAuto()?"0":"1";sset&&(sset.kv.yt_autoplay=v);api("/api/settings",{kv:{yt_autoplay:v}}).then(r=>sset=r).catch(()=>{});ytInfo();toast(v==="1"?"🔁 Автовідтворення увімкнено":"Автовідтворення вимкнено")}
+  if(e.target.closest("#ytFull")){const f=$("ytHolder").querySelector("iframe");const el=f||$("ytHolder");(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}
+  if(e.target.closest("#ytToSc")){const q=(ytCur.title||"").replace(/[\[(|].*$/,"").trim();document.querySelector('#mTabs [data-m="sc"]').click();$("scQ").value=q;setTimeout(()=>$("scGo").click(),300)}
+  if(e.target.closest("#ytShare")){const u="https://youtu.be/"+ytCur.id;try{navigator.clipboard.writeText(u);toast("📋 Посилання скопійовано")}catch(er){}}
+  if(e.target.closest("#miniClose")){try{ytPlayer.stopVideo()}catch(er){}$("ytPlayerBox").style.display="none";ytCur=null;$("mini").classList.remove("on")}
+  if(e.target.closest("#mini .grow")||e.target.closest("#miniImg"))go("media")});
+function miniUpdate(){const show=ytCur&&cur!=="media"&&$("ytPlayerBox").style.display!=="none";$("mini").classList.toggle("on",!!show);
+  if(show){$("miniImg").src=ytCur.thumb||`https://i.ytimg.com/vi/${ytCur.id}/mqdefault.jpg`;$("miniTitle").textContent=ytCur.title||"YouTube";$("miniSub").textContent=ytCur.channel||"";
+    try{$("miniPlay").textContent=ytPlayer&&ytPlayer.getPlayerState()===1?"⏸":"▶"}catch(e){}}}
 document.addEventListener("click",async e=>{if(!ytCur)return;const it={id:ytCur.id,title:ytCur.title,channel:ytCur.channel,channel_id:ytCur.channel_id,thumb:ytCur.thumb,duration:ytCur.duration};
   if(e.target.closest("#ytLike")){const l=await mem.get("liked");l.some(x=>x.id===it.id)?await mem.del("liked",it.id):await mem.put("liked",it);ytInfo();haptic()}
   if(e.target.closest("#ytLater")){const l=await mem.get("later");l.some(x=>x.id===it.id)?await mem.del("later",it.id):await mem.put("later",it);ytInfo();toast("🕒 Список «Пізніше» оновлено")}
-  if(e.target.closest("#ytClose")){ytSavePos();try{ytPlayer&&ytPlayer.stopVideo()}catch(er){}$("ytPlayerBox").style.display="none";ytCur=null}});
+  if(e.target.closest("#ytClose")){ytSavePos();try{ytPlayer&&ytPlayer.stopVideo()}catch(er){}$("ytPlayerBox").style.display="none";ytCur=null;$("mini").classList.remove("on")}});
 function ytSavePos(){if(!ytPlayer||!ytCur||!ytPlayer.getCurrentTime)return;const pos=Math.floor(ytPlayer.getCurrentTime()),d=Math.floor(ytPlayer.getDuration()||0);
   const vd=ytPlayer.getVideoData&&ytPlayer.getVideoData();if(vd&&vd.title&&!ytCur.title){ytCur.title=vd.title;ytCur.channel=vd.author;ytInfo()}
   ytHist[ytCur.id]={...(ytHist[ytCur.id]||{}),id:ytCur.id,pos,dur:d};mem.put("yt",{id:ytCur.id,title:ytCur.title,channel:ytCur.channel,channel_id:ytCur.channel_id,thumb:ytCur.thumb||`https://i.ytimg.com/vi/${ytCur.id}/mqdefault.jpg`,pos,dur:d})}
-function ytState(e){if(e.data===1){clearInterval(ytSaveT);ytSaveT=setInterval(ytSavePos,15000)}
+function ytState(e){miniUpdate();if(e.data===1){ytErr=false;try{ytPlayer.setPlaybackRate(ytSpeed)}catch(er){}clearInterval(ytSaveT);ytSaveT=setInterval(ytSavePos,15000)}
   if(e.data===2){clearInterval(ytSaveT);ytSavePos()}
-  if(e.data===0){clearInterval(ytSaveT);ytSavePos();const auto=!sset||!sset.kv||sset.kv.yt_autoplay!=="0";if(auto&&ytRelated.length)ytPlay(ytRelated[0])}}
+  if(e.data===0){clearInterval(ytSaveT);ytSavePos();if(ytAuto()&&ytRelated.length)ytPlay(ytRelated[0])}}
 
 // ---------- SOUNDCLOUD ----------
 let scW=null,scList=[],scIdx=-1,scInited=false,scChip="";
@@ -689,19 +723,22 @@ $("scQ").addEventListener("keydown",e=>{if(e.key==="Enter")$("scGo").click()});
 let fInited=false,fRes={titles:[],free:[]},fMem=[];
 async function filmsInit(){if(fInited)return;fInited=true;fMem=await mem.get("films");fChipsRender("want")}
 function fChipsRender(k){$("fChips").innerHTML=[["want","🔖 Хочу подивитися"],["seen","✅ Переглянуті"],["classic","🏛 Класика безкоштовно"]].map(([a,t])=>`<button class="${a===k?"on":""}" data-fc="${a}">${t}</button>`).join("");
-  if(k==="classic")return fSearch("classic");const items=fMem.filter(x=>x.status===k);
+  if(k==="classic")return fSearch("__classic__");const items=fMem.filter(x=>x.status===k);
   $("fList").innerHTML=items.length?items.map(filmRow).join(""):`<div class="card muted">${k==="want"?"Знайди фільм і натисни «🔖 Хочу»":"Тут будуть переглянуті фільми з оцінками"}</div>`}
 function filmRow(f){const m=fMem.find(x=>x.id===f.id)||{};return `<div class="book" data-film="${esc(f.id)}"><div class="cover" style="background:#1e1b4b${f.poster?`;background-image:url('${esc(f.poster)}');background-size:cover`:""}">${f.poster?"":"🎬"}</div>
   <div class="grow"><b>${esc(f.title)}</b><div class="au">${esc(f.year||"")} ${f.kind?"· "+esc({movie:"фільм",tvSeries:"серіал",tvMiniSeries:"міні-серіал",tvMovie:"ТВ-фільм"}[f.kind]||f.kind):""}</div><p>${esc(f.cast||"")}</p>
   ${m.status?`<span class="pill">${m.status==="want"?"🔖 хочу":"✅ переглянуто"}${m.rate?" · "+"⭐".repeat(m.rate):""}</span>`:""}</div></div>`}
 async function fSearch(q){if(!online)return toast("Потрібне з'єднання з ботом");$("fList").innerHTML='<div class="skel"></div><div class="skel"></div>';try{fRes=await api("/api/films/search?q="+encodeURIComponent(q))}catch(e){$("fList").innerHTML='<div class="card">Помилка пошуку</div>';return}
-  $("fList").innerHTML=(fRes.titles.length?fRes.titles.map(filmRow).join(""):"")+(fRes.free.length?`<div class="card"><h2>🏛 Дивитися безкоштовно (Internet Archive)</h2>${fRes.free.map(a=>`<div class="row"><img src="${esc(a.thumb)}" style="width:64px;height:40px;object-fit:cover;border-radius:6px"><div class="grow"><b>${esc(a.title)}</b><div class="sub">${esc(a.year||"")}</div></div><button class="btn sm" data-arch="${esc(a.id)}">▶</button></div>`).join("")}</div>`:"")||'<div class="card muted">Нічого не знайдено</div>'}
+  $("fList").innerHTML=(fRes.titles.length?fRes.titles.map(filmRow).join(""):"")+(fRes.free.length?`<div class="card"><h2>🏛 Дивитися безкоштовно<span class="sp">Internet Archive · суспільне надбання</span></h2>${fRes.free.map(a=>`<div class="row"><img src="${esc(a.thumb)}" style="width:64px;height:40px;object-fit:cover;border-radius:6px"><div class="grow"><b>${esc(a.title)}</b><div class="sub">${esc(a.year||"")}</div></div><button class="btn sm" data-arch="${esc(a.id)}">▶</button></div>`).join("")}</div>`:"")||'<div class="card muted">Нічого не знайдено</div>'}
 $("fGo").onclick=()=>{const q=$("fQ").value.trim();if(q)fSearch(q)};$("fQ").addEventListener("keydown",e=>{if(e.key==="Enter")$("fGo").click()});
+async function ytSearchPlay(q){document.querySelector('#mTabs [data-m="yt"]').click();$("ytQ").value=q;ytChip="";ytChips();ytSkel();
+  try{const r=await api("/api/yt/search?q="+encodeURIComponent(q));renderYtList(r.items,"🔎 "+q);if(r.items[0])ytPlay(r.items[0])}catch(e){renderYtList([],"⚠️ Помилка пошуку")}}
 function filmSheet(f){const m=fMem.find(x=>x.id===f.id)||{};const tq=encodeURIComponent(f.title);
   $("sheetTitle").textContent=`${f.title}${f.year?" ("+f.year+")":""}`;$("sheet").classList.add("on");
   $("sheetBody").innerHTML=`<div style="display:flex;gap:12px">${f.poster?`<img src="${esc(f.poster)}" style="width:96px;border-radius:10px">`:""}<div class="small muted">${esc(f.cast||"")}</div></div>
    <div class="muted small" style="margin:12px 0 6px">Дивитися в застосунку</div><div class="btns">
-    <button class="btn" data-fyt="${esc(f.title+" "+(f.year||"")+" трейлер")}">🎞 Трейлер</button><button class="btn" data-fyt="${esc(f.title+" "+(f.year||"")+" full movie")}">▶ Повний фільм (YouTube)</button><button class="btn" data-fyt="${esc(f.title+" українською повний фільм")}">🇺🇦 Українською</button></div>
+    <button class="btn pri" data-fyt="${esc(f.title+" "+(f.year||"")+" трейлер українською")}">🎞 Трейлер</button><button class="btn" data-fyt="${esc(f.title+" "+(f.year||"")+" official trailer")}">🎬 Trailer (EN)</button><button class="btn" data-fyt="${esc(f.title+" "+(f.year||"")+" огляд фільму")}">🎙 Огляди</button>${fRes.free.length?'<button class="btn" id="fFreeList">🏛 Безкоштовно</button>':""}</div>
+   <div class="muted small" style="margin-top:6px">Повні нові фільми легально — у стрімінгах нижче. Класику, що стала суспільним надбанням, можна дивитися тут безкоштовно (🏛).</div>
    <div class="muted small" style="margin:12px 0 6px">Де дивитися легально</div><div class="btns">
     <button class="btn sm" data-link="https://www.justwatch.com/ua/search?q=${tq}">🔎 JustWatch</button><button class="btn sm" data-link="https://megogo.net/ua/search-extended?q=${tq}">Megogo</button><button class="btn sm" data-link="https://www.netflix.com/search?q=${tq}">Netflix</button><button class="btn sm" data-link="https://takflix.com/uk">Takflix</button><button class="btn sm" data-link="https://www.imdb.com/title/${esc(f.id)}/">IMDb</button></div>
    <div class="muted small" style="margin:12px 0 6px">Мій список</div><div class="btns"><button class="btn ${m.status==="want"?"pri":""}" data-fst="want">🔖 Хочу</button><button class="btn ${m.status==="seen"?"pri":""}" data-fst="seen">✅ Переглянув</button>${m.status?'<button class="btn" data-fst="">🗑</button>':""}</div>
@@ -711,19 +748,25 @@ document.addEventListener("click",async e=>{const c=e.target.closest("[data-fc]"
   const f=e.target.closest("[data-film]");if(f){const it=fRes.titles.concat(fMem).find(x=>x.id===f.dataset.film);if(it)filmSheet(it)}
   const a=e.target.closest("[data-arch]");if(a){$("fPlayerBox").style.display="block";$("fPlayerBox").innerHTML=`<div class="player"><iframe src="https://archive.org/embed/${esc(a.dataset.arch)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div><button class="btn sm" id="fClose">✕ Закрити</button>`;window.scrollTo({top:0,behavior:"smooth"})}
   if(e.target.closest("#fClose")){$("fPlayerBox").style.display="none";$("fPlayerBox").innerHTML=""}
-  const y=e.target.closest("[data-fyt]");if(y){closeSheet();document.querySelector('#mTabs [data-m="yt"]').click();$("ytQ").value=y.dataset.fyt;$("ytGo").click()}
+  const y=e.target.closest("[data-fyt]");if(y){closeSheet();ytSearchPlay(y.dataset.fyt)}
+  if(e.target.closest("#fFreeList")){closeSheet();const el=document.querySelector("#fList .card");el&&el.scrollIntoView({behavior:"smooth"})}
   const s=e.target.closest("[data-fst]");if(s){const fl=JSON.parse($("sheet").dataset.film);if(s.dataset.fst)await mem.put("films",{...fl,status:s.dataset.fst});else await mem.del("films",fl.id);fMem=await mem.get("films");filmSheet(fl);haptic()}
   const r=e.target.closest("[data-frate]");if(r){const fl=JSON.parse($("sheet").dataset.film);await mem.put("films",{...fl,status:"seen",rate:+r.dataset.frate});fMem=await mem.get("films");filmSheet(fl)}});
 
 // ---------- BOOKS: search + in-app reader with memory & bookmarks ----------
-let bookCat=Object.keys(BOOKS)[0],bookSt={},readerMem=[];
-async function renderBooks(){if(online){try{bookSt=(await api("/api/library")).books}catch(e){}}else bookSt=JSON.parse(localStorage.getItem("books")||"{}");
-  readerMem=await mem.get("reader");
-  $("bShelf").innerHTML=readerMem.length?`<div class="card"><h2>📖 Продовжити читання</h2><div class="shelf">${readerMem.slice(0,12).map(b=>`<div class="sbook" data-read="${esc(b.id)}"><div class="cover" style="width:72px;height:104px;${b.cover?`background-image:url('${esc(b.cover)}');background-size:cover`:"background:linear-gradient(145deg,#7c5cff,#1e1b4b)"}">${b.cover?"":"📘"}</div><div class="small" style="margin-top:4px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(b.title)}</div><div class="bar" style="height:4px;margin-top:3px"><i style="width:${Math.round((b.pct||0)*100)}%"></i></div></div>`).join("")}</div></div>`:"";
+let bookCat=Object.keys(BOOKS)[0],bookSt={},readerMem=[],covers=JSON.parse(localStorage.getItem("covers")||"{}");
+const BOOK_Q={"Чистий код":"Clean Code Robert Martin","Прагматичний програміст":"The Pragmatic Programmer Hunt Thomas","Грокаємо алгоритми":"Grokking Algorithms Bhargava","You Don't Know JS Yet":"You Don't Know JS Yet Kyle Simpson","Eloquent JavaScript":"Eloquent JavaScript Haverbeke","Automate the Boring Stuff with Python":"Automate the Boring Stuff with Python Sweigart","Designing Data-Intensive Applications":"Designing Data-Intensive Applications Kleppmann","AI Engineering":"AI Engineering Chip Huyen","Prompt Engineering for LLMs":"Prompt Engineering for LLMs Berryman","AI 2041":"AI 2041 Kai-Fu Lee","Life 3.0":"Life 3.0 Tegmark","Атомні звички":"Atomic Habits James Clear","Глибока робота":"Deep Work Cal Newport","7 звичок надзвичайно ефективних людей":"The 7 Habits of Highly Effective People Covey","Мислення швидке і повільне":"Thinking, Fast and Slow Kahneman","Сила волі":"The Willpower Instinct McGonigal","Людина в пошуках справжнього сенсу":"Man's Search for Meaning Frankl","Як упоратися зі справами (GTD)":"Getting Things Done David Allen","Їжте жабу!":"Eat That Frog Brian Tracy","Будуємо другий мозок":"Building a Second Brain Tiago Forte","Essentialism":"Essentialism Greg McKeown","Найбагатша людина у Вавилоні":"The Richest Man in Babylon Clason","Психологія грошей":"The Psychology of Money Housel","Rework":"Rework Jason Fried","So Good They Can't Ignore You":"So Good They Can't Ignore You Cal Newport","Чому ми спимо":"Why We Sleep Matthew Walker","Тіло веде лік":"The Body Keeps the Score van der Kolk","Дофамінове покоління":"Dopamine Nation Anna Lembke","Outlive":"Outlive Peter Attia","Кобзар":"Kobzar Shevchenko","Тигролови":"Тигролови Багряний","Місто":"Місто Підмогильний","Ворошиловград":"Voroshilovgrad Serhiy Zhadan","Felix Austria":"Felix Austria Andrukhovych","The Martian":"The Martian Andy Weir","Atomic Habits (EN)":"Atomic Habits James Clear","Project Hail Mary":"Project Hail Mary Andy Weir","1984":"Nineteen Eighty-Four George Orwell","Emil und die Detektive":"Emil und die Detektive Kästner","Lektüren für Jugendliche (A2)":"Lektüren für Jugendliche Hueber","Der kleine Prinz (vereinfacht)":"Der kleine Prinz Saint-Exupéry","Café in Berlin (A1)":"Café in Berlin Andre Klein"};
+async function loadCovers(){if(!online)return;const need={};Object.values(BOOKS).flat().forEach(b=>{if(!(b[0] in covers))need[b[0]]=BOOK_Q[b[0]]||(b[0]+" "+b[1])});
+  if(!Object.keys(need).length)return;try{const r=await api("/api/books/covers",{queries:need});Object.assign(covers,r);localStorage.setItem("covers",JSON.stringify(covers));if(cur==="books")renderBooks(true)}catch(e){}}
+function gcover(title,i,w,h){return `<div class="cover gcover" style="width:${w||56}px;height:${h||80}px;background:linear-gradient(160deg,${COLORS[(i||0)%8]},#1e1b4b 85%)">${esc((title||"").slice(0,40))}</div>`}
+function coverImg(url,title,i,w,h){w=w||56;h=h||80;return url?`<div class="cover" style="width:${w}px;height:${h}px;background:#222 url('${esc(url)}') center/cover no-repeat"></div>`:gcover(title,i,w,h)}
+async function renderBooks(quick){if(!quick){if(online){try{bookSt=(await api("/api/library")).books}catch(e){}}else bookSt=JSON.parse(localStorage.getItem("books")||"{}");
+  readerMem=await mem.get("reader");loadCovers()}
+  $("bShelf").innerHTML=readerMem.length?`<div class="card"><h2>📖 Продовжити читання</h2><div class="shelf">${readerMem.slice(0,12).map((b,i)=>`<div class="sbook" data-read="${esc(b.id)}">${coverImg(b.cover,b.title,i,72,104)}<div class="small" style="margin-top:4px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(b.title)}</div><div class="bar" style="height:4px;margin-top:3px"><i style="width:${Math.round((b.pct||0)*100)}%"></i></div></div>`).join("")}</div></div>`:"";
   $("bookTabs").innerHTML=Object.keys(BOOKS).concat(["📖 Моя полиця"]).map(c=>`<button class="${c===bookCat?"on":""}" data-bc="${esc(c)}">${esc(c)}</button>`).join("");
   let list=bookCat==="📖 Моя полиця"?Object.entries(BOOKS).flatMap(([c,bs])=>bs.filter(b=>bookSt[b[0]])):BOOKS[bookCat];
   $("bookList").innerHTML=list.length?list.map((b,i)=>{const st=bookSt[b[0]]||"";const q=encodeURIComponent(b[0]+" "+b[1]);
-    return `<div class="book"><div class="cover" style="background:linear-gradient(145deg,${COLORS[i%8]},#1e1b4b)">📘</div><div class="grow"><b>${esc(b[0])}</b><div class="au">${esc(b[1])}</div><p>${esc(b[2])}</p>
+    return `<div class="book">${coverImg(covers[b[0]],b[0],i)}<div class="grow"><b>${esc(b[0])}</b><div class="au">${esc(b[1])}</div><p>${esc(b[2])}</p>
     <div class="btns">${[["want","🔖 Хочу"],["reading","📖 Читаю"],["done","✅ Прочитав"]].map(([k,t])=>`<button class="btn sm" data-bk="${esc(b[0])}" data-bs="${k}" style="${st===k?"background:var(--a)":""}">${t}</button>`).join("")}
     <button class="btn sm" data-bsearch="${esc(b[0])}">🔎 Знайти</button><button class="btn sm" data-link="https://www.yakaboo.ua/ua/search?q=${q}">🛒 Yakaboo</button></div></div></div>`}).join(""):'<div class="card muted">Полиця порожня — познач книги кнопками «Хочу / Читаю / Прочитав»</div>'}
 let bRes={free:[],all:[]};
@@ -737,8 +780,8 @@ document.addEventListener("click",async e=>{const c=e.target.closest("[data-bc]"
 async function bSearch(){const q=$("bQ").value.trim();if(!q)return;if(!online)return toast("Потрібне з'єднання з ботом");$("bResults").innerHTML='<div class="card"><div class="skel"></div><div class="skel"></div></div>';
   try{bRes=await api("/api/books/search?q="+encodeURIComponent(q))}catch(e){$("bResults").innerHTML='<div class="card">Помилка пошуку</div>';return}
   const free=bRes.free.slice(0,15),all=bRes.all;
-  $("bResults").innerHTML=`<div class="card"><h2>📗 Читати безкоштовно тут <span class="sp">Project Gutenberg · ${bRes.free.length}</span></h2>${free.length?free.map(b=>`<div class="row"><img src="${esc(b.cover)}" onerror="this.style.visibility='hidden'" style="width:40px;height:58px;object-fit:cover;border-radius:5px"><div class="grow"><b>${esc(b.title)}</b><div class="sub">${esc(b.author)}</div></div><button class="btn sm pri" data-pg="${esc(b.id)}">📖 Читати</button></div>`).join(""):'<div class="muted small">Немає у вільному доступі (сучасні книжки захищені авторським правом)</div>'}</div>
-   <div class="card"><h2>📚 Усі книжки <span class="sp">Open Library · ${all.length}</span></h2>${all.map(b=>{const q2=encodeURIComponent(b.title+" "+b.author);return `<div class="row"><img src="${esc(b.cover||"")}" onerror="this.style.visibility='hidden'" style="width:40px;height:58px;object-fit:cover;border-radius:5px;background:#222"><div class="grow"><b>${esc(b.title)}</b><div class="sub">${esc(b.author)} ${b.year?"· "+b.year:""}</div>
+  $("bResults").innerHTML=`<div class="card"><h2>📗 Читати безкоштовно тут <span class="sp">Project Gutenberg · ${bRes.free.length}</span></h2>${free.length?free.map((b,i)=>`<div class="row"><div style="position:relative;width:44px;height:64px;flex:none">${gcover(b.title,i,44,64)}<img src="${esc(b.cover)}" onerror="this.remove()" style="position:absolute;inset:0;width:44px;height:64px;object-fit:cover;border-radius:8px"></div><div class="grow"><b>${esc(b.title)}</b><div class="sub">${esc(b.author)}</div></div><button class="btn sm pri" data-pg="${esc(b.id)}">📖 Читати</button></div>`).join(""):'<div class="muted small">Немає у вільному доступі (сучасні книжки захищені авторським правом)</div>'}</div>
+   <div class="card"><h2>📚 Усі книжки <span class="sp">Open Library · ${all.length}</span></h2>${all.map((b,i)=>{const q2=encodeURIComponent(b.title+" "+b.author);return `<div class="row" style="align-items:flex-start">${coverImg(b.cover,b.title,i+3,44,64)}<div class="grow"><b>${esc(b.title)}</b><div class="sub">${esc(b.author)} ${b.year?"· "+b.year:""}</div>
      <div class="btns" style="margin-top:4px">${b.ia?`<button class="btn sm pri" data-ia="${esc(b.ia)}">📖 Читати</button>`:""}<button class="btn sm" data-link="https://www.yakaboo.ua/ua/search?q=${q2}">🛒 Купити</button><button class="btn sm" data-link="https://openlibrary.org${esc(b.id)}">📚 Позичити/інфо</button><button class="btn sm" data-link="https://www.goodreads.com/search?q=${q2}">⭐</button></div></div></div>`}).join("")||'<div class="muted small">Нічого</div>'}</div>`}
 $("bGo").onclick=bSearch;$("bQ").addEventListener("keydown",e=>{if(e.key==="Enter")bSearch()});
 $("bFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer();const id="up:"+f.name;await idb.put(id,buf);openBook({id,title:f.name.replace(/\.epub$/i,""),author:"мій файл",src:"up"})};
