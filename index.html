@@ -73,7 +73,7 @@ header h1 i{font-style:normal;background:linear-gradient(135deg,var(--a),var(--b
 .player{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin-bottom:12px}
 .player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .player .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}
-input[type=text],input[type=url],input[type=number],input[type=time],textarea,select{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+input[type=text],input[type=search],input[type=url],input[type=number],input[type=time],textarea,select{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
 textarea{resize:vertical;min-height:70px}
 .inrow{display:flex;gap:8px}.inrow>*{flex:1}.inrow .btn{flex:none}
 .set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
@@ -95,6 +95,34 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
 .offline{background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);border-radius:16px;padding:12px;margin-bottom:12px;font-size:14px}
 .skel{height:14px;border-radius:7px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.12),rgba(255,255,255,.06));background-size:200% 100%;animation:sk 1.2s infinite;margin:8px 0}
 @keyframes sk{to{background-position:-200% 0}}
+.gear{padding:4px 8px!important;font-size:13px!important;opacity:.85}
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex;animation:fade .2s}
+.sheet .panel{width:100%;max-width:640px;max-height:82vh;overflow-y:auto;background:#141a33;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet .ph{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sheet .ph b{font-size:17px;margin-right:auto}
+.tl{position:relative;display:flex;height:24px;border-radius:8px;overflow:hidden;gap:1px;background:rgba(255,255,255,.06)}
+.tl i{flex:1}.tl i.on{background:#22c55e}.tl i.off{background:#334155;background:repeating-linear-gradient(45deg,#1f2937,#1f2937 4px,#374151 4px,#374151 8px)}.tl i.maybe{background:#eab308}
+.tl .now{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff;border-radius:2px;box-shadow:0 0 6px #fff}
+.tlh{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px}
+.pwbig{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;margin-bottom:10px}.pwbig span{font-size:34px}.pwbig b{font-size:18px}
+.pwbig.on{background:rgba(34,197,94,.14)}.pwbig.off{background:rgba(148,163,184,.14)}.pwbig.maybe{background:rgba(234,179,8,.14)}
+.pwday{margin-top:10px}.pwh{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.wlog{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.wlog span{font-size:12px;background:var(--card2);border-radius:99px;padding:3px 4px 3px 9px}.wlog button{color:var(--muted);padding:0 5px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:10px}
+.vcard{cursor:pointer}.vcard .th{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#111}.vcard img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);font-size:11px;padding:1px 5px;border-radius:5px}
+.vcard .prog{position:absolute;left:0;bottom:0;height:3px;background:#ef4444}
+.vt{font-weight:600;font-size:14px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vs{font-size:12px;color:var(--muted)}
+#ytPlayerBox{position:sticky;top:0;z-index:15;background:linear-gradient(180deg,#0b1020 85%,transparent);padding-bottom:6px}
+.track{cursor:pointer}.shelf{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}.sbook{cursor:pointer;flex:none}
+.reader{position:fixed;inset:0;z-index:80;display:none;flex-direction:column}.reader.on{display:flex}
+.reader.dark{background:#0f1226;color:#e6e8f5}.reader.sepia{background:#f4ecd8;color:#3b2f1e}.reader.light{background:#fff;color:#111}
+.rbar{display:flex;align-items:center;gap:6px;padding:10px 10px 6px;padding-top:calc(10px + env(safe-area-inset-top))}.rbar button{font-size:18px;padding:6px 9px;border-radius:10px;color:inherit}
+.rtitle{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rView{flex:1;min-height:0;padding:0 14px}
+.rfoot{display:flex;align-items:center;gap:10px;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}.rfoot button{font-size:22px;padding:4px 12px;color:inherit}.rfoot input{flex:1}
+.rpanel{position:absolute;right:10px;top:56px;width:min(340px,92vw);max-height:65vh;overflow-y:auto;background:#1b2142;color:#eef1ff;border:1px solid var(--line);border-radius:16px;padding:12px;display:none;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.5)}.rpanel.on{display:block}
+nav button{min-width:48px;padding:4px 4px}
 @media(max-width:600px){.grid4{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.more{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -106,16 +134,17 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
   <!-- HOME -->
   <section class="view on" id="v-home">
     <div class="quote" id="quote"><div class="skel"></div></div>
+    <div class="card" id="powerCard"><h2>💡 Світло<span class="sp"><span id="pwUpd"></span> <button class="btn sm gear" data-cfg="power">⚙️</button></span></h2><div id="pwNow"><div class="skel"></div></div><div id="pwDays"></div></div>
     <div class="grid4" id="homeStats"></div>
-    <div class="card" style="margin-top:12px"><h2>💡 <span data-i="idea">Ідея дня</span><span class="sp"><button class="btn sm" id="ideaNew">🔁</button></span></h2><div class="idea" id="idea"><div class="skel"></div></div></div>
-    <div class="card"><h2>🎓 <span data-i="today_lessons">Сьогодні в КПІ</span><span class="sp" id="weekLbl"></span></h2><div id="homeLessons"></div></div>
+    <div class="card" style="margin-top:12px"><h2>💡 <span data-i="idea">Ідея дня</span><span class="sp"><button class="btn sm" id="ideaNew">🔁</button> <button class="btn sm gear" data-cfg="idea">⚙️</button></span></h2><div class="idea" id="idea"><div class="skel"></div></div></div>
+    <div class="card"><h2>🎓 <span data-i="today_lessons">Сьогодні в КПІ</span><span class="sp"><span id="weekLbl"></span> <button class="btn sm gear" data-cfg="kpi">⚙️</button></span></h2><div id="homeLessons"></div></div>
     <div class="grid2">
-      <div class="card"><h2>💧 Вода</h2><div class="water"><div class="glass"><i id="glassFill" style="height:0"></i></div>
+      <div class="card"><h2>💧 Вода<span class="sp"><button class="btn sm gear" data-cfg="water">⚙️</button></span></h2><div class="water"><div class="glass"><i id="glassFill" style="height:0"></i></div>
         <div><b id="waterTxt" style="font-size:22px">0</b><div class="muted small" id="waterGoal"></div>
-        <div class="btns" style="margin-top:8px"><button class="btn sm" data-water="250">+250</button><button class="btn sm" data-water="500">+500</button></div></div></div></div>
-      <div class="card"><h2>🙂 <span data-i="mood">Настрій</span></h2><div class="btns" id="moodBtns"></div><div class="muted small" id="moodTxt" style="margin-top:8px"></div></div>
+        <div class="btns" style="margin-top:8px" id="waterBtns"></div></div></div><div class="wlog" id="waterLog"></div></div>
+      <div class="card"><h2>🙂 <span data-i="mood">Настрій</span><span class="sp"><button class="btn sm gear" data-cfg="mood">⚙️</button></span></h2><div class="btns" id="moodBtns"></div><div class="muted small" id="moodTxt" style="margin-top:8px"></div></div>
     </div>
-    <div class="card"><h2>✅ <span data-i="habits">Звички</span><span class="sp" id="habitsCnt"></span></h2><div id="homeHabits"></div></div>
+    <div class="card"><h2>✅ <span data-i="habits">Звички</span><span class="sp"><span id="habitsCnt"></span> <button class="btn sm gear" data-cfg="habits">⚙️</button></span></h2><div id="homeHabits"></div></div>
     <div class="card"><h2>🎯 <span data-i="goals">Цілі</span></h2><div id="homeGoals"></div></div>
   </section>
 
@@ -123,7 +152,7 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
   <section class="view" id="v-kpi">
     <div class="tabs" id="kpiTabs"><button data-t="today" class="on">Сьогодні</button><button data-t="week">Тиждень</button><button data-t="exams">Сесія</button><button data-t="grades">Оцінки</button><button data-t="moodle">Moodle</button></div>
     <div id="kpiBody"></div>
-    <div class="btns" style="margin-top:6px"><button class="btn" id="kpiSync">🔄 Оновити з КПІ/Campus</button><button class="btn" data-link="https://ecampus.kpi.ua">🎓 Campus</button><button class="btn" data-link="https://do.ipo.kpi.ua">📘 Moodle</button></div>
+    <div class="btns" style="margin-top:6px"><button class="btn" id="kpiSync">🔄 Оновити з КПІ/Campus</button><button class="btn" data-link="https://ecampus.kpi.ua">🎓 Campus</button><button class="btn" data-link="https://do.ipo.kpi.ua">📘 Moodle</button><button class="btn gear" data-cfg="kpi">⚙️</button></div>
   </section>
 
   <!-- HEALTH -->
@@ -131,7 +160,7 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
     <div class="grid4" id="hStats"></div>
     <div class="card" style="margin-top:12px"><h2>💧 Вода за 14 днів</h2><div class="chart" id="hWater"></div><div style="height:16px"></div></div>
     <div class="card"><h2>🙂 Настрій за 14 днів</h2><div class="chart" id="hMood"></div><div style="height:16px"></div></div>
-    <div class="card"><h2>⚡ Швидкі дії</h2>
+    <div class="card"><h2>⚡ Швидкі дії<span class="sp"><button class="btn sm gear" data-cfg="health">⚙️</button></span></h2>
       <div class="btns"><button class="btn" data-sleep="bed">😴 Лягаю</button><button class="btn" data-sleep="wake">☀️ Прокинувся</button></div>
       <div class="inrow" style="margin-top:10px"><input type="number" step="0.1" id="kg" placeholder="Вага, кг"><button class="btn" id="kgSave">⚖️ Зберегти</button></div>
       <div class="inrow" style="margin-top:8px"><input type="text" id="wo" placeholder="Тренування: біг 5 км 30 хв"><button class="btn" id="woSave">🏋️ Додати</button></div>
@@ -142,7 +171,7 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
 
   <!-- LANGS -->
   <section class="view" id="v-langs">
-    <div class="tabs" id="langTabs"><button data-l="en" class="on">🇬🇧 English</button><button data-l="de">🇩🇪 Deutsch</button></div>
+    <div class="tabs" id="langTabs"><button data-l="en" class="on">🇬🇧 English</button><button data-l="de">🇩🇪 Deutsch</button><button class="gear" data-cfg="langs">⚙️</button></div>
     <div class="grid3" id="lStats"></div>
     <div style="height:12px"></div>
     <div id="cardArea"></div>
@@ -157,7 +186,6 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
       <button class="tile" data-open="typing"><span class="e">⌨️</span><b>Друк</b></button>
       <button class="tile" data-go="growth"><span class="e">🚀</span><b>Ріст і код</b></button>
       <button class="tile" data-go="books"><span class="e">📚</span><b>Книги</b></button>
-      <button class="tile" data-go="video"><span class="e">🎬</span><b>Відео</b></button>
       <button class="tile" data-go="quotes"><span class="e">💬</span><b>Цитати</b></button>
       <button class="tile" data-go="news"><span class="e">📰</span><b>Дайджест</b></button>
       <button class="tile" data-go="mail"><span class="e">📬</span><b>Пошта</b></button>
@@ -180,18 +208,36 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
   <!-- BOOKS -->
   <section class="view" id="v-books">
     <button class="btn sm" data-go="more">← Ще</button><div style="height:10px"></div>
+    <div class="inrow"><input type="search" id="bQ" placeholder="🔎 Пошук будь-якої книжки: назва або автор"><button class="btn pri" id="bGo">🔎</button><label class="btn" title="Відкрити свій EPUB">📂<input type="file" id="bFile" accept=".epub,application/epub+zip" style="display:none"></label></div>
+    <div id="bResults" style="margin-top:12px"></div>
+    <div id="bShelf"></div>
+    <div class="muted small" style="margin:6px 0 8px">📚 Добірки</div>
     <div class="tabs" id="bookTabs"></div>
     <div id="bookList"></div>
   </section>
 
-  <!-- VIDEO -->
-  <section class="view" id="v-video">
-    <button class="btn sm" data-go="more">← Ще</button><div style="height:10px"></div>
-    <div class="player" id="player"><div class="ph">🎬 Встав посилання на YouTube / Vimeo / mp4<br>або обери відео зі списку</div></div>
-    <div class="inrow"><input type="url" id="vUrl" placeholder="https://youtu.be/…"><button class="btn pri" id="vPlay">▶</button><button class="btn" id="vSave">💾</button></div>
-    <div style="height:12px"></div>
-    <div class="tabs" id="vTabs"></div>
-    <div id="vList"></div>
+  <!-- MEDIA -->
+  <section class="view" id="v-media">
+    <div class="tabs" id="mTabs"><button data-m="yt" class="on">▶️ YouTube</button><button data-m="sc">☁️ SoundCloud</button><button data-m="films">🎬 Фільми</button></div>
+    <div id="m-yt">
+      <div id="ytPlayerBox" style="display:none"><div class="player" id="ytHolder"></div><div id="ytInfo"></div></div>
+      <div id="ytRelWrap"><div class="vgrid" id="ytRel"></div></div>
+      <div class="inrow" style="margin-top:8px"><input type="search" id="ytQ" placeholder="Пошук на YouTube або посилання"><button class="btn pri" id="ytGo">🔎</button><button class="btn gear" data-cfg="yt">⚙️</button></div>
+      <div class="tabs" id="ytChips" style="margin-top:10px"></div>
+      <div class="vgrid" id="ytList"></div>
+    </div>
+    <div id="m-sc" style="display:none">
+      <div id="scPlayerBox" style="display:none;margin-bottom:10px"><iframe id="scFrame" allow="autoplay" style="width:100%;height:120px;border:0;border-radius:14px"></iframe></div>
+      <div class="inrow"><input type="search" id="scQ" placeholder="Пошук на SoundCloud або посилання"><button class="btn pri" id="scGo">🔎</button></div>
+      <div class="tabs" id="scChips" style="margin-top:10px"></div>
+      <div class="card" id="scList"></div>
+    </div>
+    <div id="m-films" style="display:none">
+      <div id="fPlayerBox" style="display:none;margin-bottom:10px"></div>
+      <div class="inrow"><input type="search" id="fQ" placeholder="Назва фільму або серіалу"><button class="btn pri" id="fGo">🔎</button></div>
+      <div class="tabs" id="fChips" style="margin-top:10px"></div>
+      <div id="fList"></div>
+    </div>
   </section>
 
   <!-- QUOTES -->
@@ -205,7 +251,7 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
   <!-- NEWS DIGEST -->
   <section class="view" id="v-news">
     <button class="btn sm" data-go="more">← Ще</button><div style="height:10px"></div>
-    <div class="card"><h2>📰 Найцікавіше з моїх каналів<span class="sp"><button class="btn sm" id="dNew">🔄 Зібрати</button></span></h2><div id="dBody"><div class="skel"></div></div></div>
+    <div class="card"><h2>📰 Найцікавіше з моїх каналів<span class="sp"><button class="btn sm" id="dNew">🔄 Зібрати</button> <button class="btn sm gear" data-cfg="digest">⚙️</button></span></h2><div id="dBody"><div class="skel"></div></div></div>
     <div class="card"><h2>📺 Канали</h2><div id="chList"></div>
       <div class="inrow" style="margin-top:10px"><input type="text" id="chNew" placeholder="@channel або t.me/channel"><button class="btn" id="chAdd">➕</button></div>
       <div class="muted small" style="margin-top:8px">Або просто перешли боту пост з каналу — він додасться сам. Дайджест приходить щодня о 20:00.</div></div>
@@ -214,13 +260,14 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
   <!-- MAIL -->
   <section class="view" id="v-mail">
     <button class="btn sm" data-go="more">← Ще</button><div style="height:10px"></div>
+    <div class="btns" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sm gear" data-cfg="mail">⚙️ Сповіщення</button></div>
     <div id="mailBody"><div class="skel"></div></div>
   </section>
 
   <!-- AI -->
   <section class="view" id="v-ai">
     <button class="btn sm" data-go="more">← Ще</button><div style="height:10px"></div>
-    <div class="tabs" id="personaTabs"></div>
+    <div style="display:flex;gap:6px;align-items:flex-start"><div class="tabs" id="personaTabs" style="flex:1"></div><button class="btn sm gear" data-cfg="ai">⚙️</button></div>
     <div class="chat" id="chat"></div>
     <div class="inrow"><textarea id="aiIn" rows="2" placeholder="Напиши питання…"></textarea><button class="btn pri" id="aiSend">➤</button></div>
     <div class="muted small" id="aiModelLbl" style="margin-top:6px"></div>
@@ -236,39 +283,23 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
   <!-- SETTINGS -->
   <section class="view" id="v-settings">
     <button class="btn sm" data-go="more">← Ще</button><div style="height:10px"></div>
-    <div class="card"><h2>🤖 AI</h2>
-      <div class="set"><label>Модель</label><select id="sModel"></select></div>
-      <div class="set"><label>Роль за замовчуванням</label><select id="sPersona"></select></div>
-      <div class="set"><label>Стиль відповідей</label><select id="sStyle"><option value="short">Коротко</option><option value="detailed">Детально</option></select></div>
-    </div>
-    <div class="card"><h2>🌐 Мова інтерфейсу</h2><div class="set"><label>Мова</label><select id="sLang"><option value="uk">Українська</option><option value="en">English</option></select></div></div>
-    <div class="card"><h2>🔔 Сповіщення</h2><div id="sNotify"></div></div>
-    <div class="card"><h2>⏰ Час</h2>
-      <div class="set"><label>☀️ Ранковий бриф</label><input type="time" id="tMorning"></div>
-      <div class="set"><label>🌙 Вечірній чек-ін</label><input type="time" id="tEvening"></div>
-      <div class="set"><label>😴 Нагадування спати</label><input type="time" id="tSleep"></div>
-      <div class="set"><label>🤫 Тиха година з</label><input type="time" id="qFrom"></div>
-      <div class="set"><label>🤫 Тиха година до</label><input type="time" id="qTo"></div>
-    </div>
-    <div class="card"><h2>🛠 Розширені</h2>
-      <div class="set"><label>💧 Норма води, мл</label><input type="number" id="sWater" step="100"></div>
-      <div class="set"><label>🔔 Нагадати до пари, хв</label><input type="number" id="sPair"></div>
-      <div class="set"><label>🆕 Нових слів на день</label><input type="number" id="sWords"></div>
-      <div class="set"><label>📨 Куди слати сповіщення</label><select id="sTarget"><option value="dm">Особистий чат</option><option value="forum">Форум-група</option></select></div>
-      <div class="set"><label>🔄 Остання синхронізація КПІ</label><span class="muted small" id="sSync"></span></div>
-    </div>
-    <div class="btns"><button class="btn pri" id="sSave">💾 Зберегти налаштування</button></div>
+    <div class="muted small" style="margin-bottom:10px">Усе зберігається одразу. Те саме ⚙️ є біля кожного блоку в застосунку.</div>
+    <div id="setAll"><div class="skel"></div></div>
   </section>
 </div>
 
 <nav id="nav">
   <button data-go="home" class="on"><span class="e">🏠</span><span data-i="nav_home">Головна</span></button>
   <button data-go="kpi"><span class="e">🎓</span><span>КПІ</span></button>
+  <button data-go="media"><span class="e">🎬</span><span>Медіа</span></button>
   <button data-go="health"><span class="e">💪</span><span data-i="nav_health">Здоров'я</span></button>
   <button data-go="langs"><span class="e">🌍</span><span data-i="nav_langs">Мови</span></button>
   <button data-go="more"><span class="e">☰</span><span data-i="nav_more">Ще</span></button>
 </nav>
 <div class="toast" id="toast"></div>
+<div class="sheet" id="sheet"><div class="panel"><div class="ph"><b id="sheetTitle"></b><button class="btn sm" id="sheetClose">✕</button></div><div id="sheetBody"></div></div></div>
+<div class="reader" id="reader"><div class="rbar"><button id="rClose">←</button><div class="rtitle" id="rTitle"></div><button id="rToc">☰</button><button id="rBm">🔖</button><button id="rAa">Aa</button></div>
+  <div id="rView"></div><div class="rfoot" id="rFoot"><button id="rPrev">‹</button><input type="range" id="rSlider" min="0" max="1000" value="0"><span id="rPct" class="small">0%</span><button id="rNext">›</button></div><div class="rpanel" id="rPanel"></div></div>
 
 <script>
 "use strict";
@@ -301,20 +332,20 @@ function setConn(ok,msg){online=ok;$("conn").innerHTML=`<span class="dot ${ok?"o
   $("offline").style.display=ok?"none":"block";if(!ok)$("offline").innerHTML=msg}
 async function ping(){
   if(!API){setConn(false,"⚠️ Відкрий застосунок кнопкою <b>📱 Мій хаб</b> у чаті з ботом — так він отримає доступ до твоїх даних. Книги, відео, цитати та тренажер працюють і без цього.");return false}
-  try{await api("/api/dashboard").then(renderHome);setConn(true);return true}
+  try{await api("/api/dashboard").then(renderHome);setConn(true);loadPower();return true}
   catch(e){setConn(false,e.message==="auth"?"🔒 Доступ лише з твого Telegram-акаунта.":"😴 Бот зараз недоступний (Mac спить або бот вимкнений). Офлайн-розділи працюють.");return false}
 }
 
 // ---------- navigation ----------
 let cur="home";
 function go(v){cur=v;document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("v-"+v).classList.add("on");
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v||(v!=="home"&&v!=="kpi"&&v!=="health"&&v!=="langs"&&b.dataset.go==="more")));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v||(!["home","kpi","health","langs","media"].includes(v)&&b.dataset.go==="more")));
   window.scrollTo(0,0);haptic();if(tg&&tg.BackButton){v==="home"?tg.BackButton.hide():tg.BackButton.show()}
-  ({home:()=>online&&api("/api/dashboard").then(renderHome),kpi:loadKpi,health:loadHealth,langs:loadLangs,growth:loadGrowth,books:renderBooks,video:renderVideos,
+  ({home:()=>online&&loadHome(),media:loadMedia,kpi:loadKpi,health:loadHealth,langs:loadLangs,growth:loadGrowth,books:renderBooks,
     quotes:renderQuotes,news:loadNews,mail:loadMail,ai:renderAi,notes:loadNotes,settings:loadSettings}[v]||(()=>{}))()}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);
   const o=e.target.closest("[data-open]");if(o)location.href="typing.html"+(API?"#api="+API:"")});
-if(tg&&tg.BackButton)tg.BackButton.onClick(()=>go(["growth","books","video","quotes","news","mail","ai","notes","settings"].includes(cur)?"more":"home"));
+if(tg&&tg.BackButton)tg.BackButton.onClick(()=>{if($("reader").classList.contains("on"))return closeReader();if($("sheet").classList.contains("on"))return closeSheet();go(["growth","books","quotes","news","mail","ai","notes","settings"].includes(cur)?"more":"home")});
 
 // ---------- QUOTES (offline) ----------
 const QUOTES=[["Єдиний спосіб робити велику роботу — любити те, що ти робиш.","Стів Джобс"],["Не бійся рухатися повільно, бійся стояти на місці.","Китайське прислів'я"],["Освіта — найпотужніша зброя, якою можна змінити світ.","Нельсон Мандела"],["Борітеся — поборете!","Тарас Шевченко"],["Учітеся, читайте, і чужому научайтесь, й свого не цурайтесь.","Тарас Шевченко"],["Без надії сподіваюсь!","Леся Українка"],["Життя — як їзда на велосипеді: щоб тримати рівновагу, треба рухатися.","Альберт Ейнштейн"],["Уява важливіша за знання.","Альберт Ейнштейн"],["Найкращий час посадити дерево був 20 років тому. Наступний найкращий — сьогодні.","Китайське прислів'я"],["Знання — сила.","Френсіс Бекон"],["Talk is cheap. Show me the code.","Лінус Торвальдс"],["Спершу зроби, щоб працювало. Потім — щоб правильно. Потім — щоб швидко.","Кент Бек"],["Будь-хто напише код, який зрозуміє комп'ютер. Хороші програмісти пишуть код, який зрозуміють люди.","Мартін Фаулер"],["Дисципліна — це міст між цілями і досягненнями.","Джим Рон"],["Мотивація допомагає почати. Звичка допомагає продовжувати.","Джим Рюн"],["Межі моєї мови означають межі мого світу.","Людвіг Вітгенштайн"],["Сміливість — це не відсутність страху, а перемога над ним.","Нельсон Мандела"],["Подорож у тисячу лі починається з першого кроку.","Лао-цзи"],["Не рахуй дні — зроби так, щоб дні рахувалися.","Мухаммед Алі"],["Роби, що можеш, з тим, що маєш, там, де ти є.","Теодор Рузвельт"],["Фокус — це вміння сказати «ні».","Стів Джобс"],["Stay hungry. Stay foolish.","Стів Джобс"],["Маленькі щоденні покращення з часом дають приголомшливі результати.","Робін Шарма"],["Не треба бути великим, щоб почати, але треба почати, щоб стати великим.","Зіг Зіглар"],["Читання для розуму — те саме, що фізичні вправи для тіла.","Джозеф Аддісон"],["Ми страждаємо частіше в уяві, ніж у реальності.","Сенека"],["Поки ми відкладаємо, життя минає.","Сенека"],["Щастя твого життя залежить від якості твоїх думок.","Марк Аврелій"],["Хто має «навіщо» жити, витримає майже будь-яке «як».","Фрідріх Ніцше"],["Немає нічого практичнішого за хорошу теорію.","Курт Левін"]];
@@ -342,6 +373,8 @@ function renderHome(d){
   lh+=d.lessons.map(l=>`<div class="row"><div class="t">${l.start}</div><div class="grow"><b>${esc(l.name)}</b><div class="sub">${esc(l.type)} ${l.place?"· 📍"+esc(l.place):""}</div></div></div>`).join("");
   $("homeLessons").innerHTML=lh;
   const pct=Math.min(100,100*d.water/d.water_goal);$("glassFill").style.height=pct+"%";$("waterTxt").textContent=d.water+" мл";$("waterGoal").textContent="з "+d.water_goal+" мл";
+  $("waterBtns").innerHTML=(d.water_btns&&d.water_btns.length?d.water_btns:[250,500]).map(v=>`<button class="btn sm" data-water="${v}">+${v}</button>`).join("");
+  $("waterLog").innerHTML=(d.water_log||[]).map(w=>`<span>${w.t} · ${w.ml} мл<button data-wdel="${w.id}" title="Видалити">✕</button></span>`).join("");
   $("moodBtns").innerHTML=MOODS.map((m,i)=>`<button class="btn sm" data-mood="${i+1}" style="font-size:20px">${m}</button>`).join("");
   $("moodTxt").textContent=d.mood?`Сьогодні: ${MOODS[d.mood.mood-1]} настрій ${d.mood.mood}/5 · енергія ${d.mood.energy}/5`:"Ще не відмічено";
   $("habitsCnt").textContent=`${d.habits.filter(h=>h.done).length}/${d.habits.length}`;
@@ -349,12 +382,12 @@ function renderHome(d){
   $("homeGoals").innerHTML=d.goals.length?d.goals.map(g=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><span>${esc(g.title)}</span><b>${g.progress}%</b></div><div class="bar"><i style="width:${g.progress}%"></i></div></div>`).join(""):'<div class="muted">Додай ціль у розділі «Ріст і код»</div>';
 }
 document.addEventListener("click",async e=>{
-  const w=e.target.closest("[data-water]");if(w){haptic("medium");await act({a:"water",ml:+w.dataset.water});toast("💧 +"+w.dataset.water+" мл")}
-  const h=e.target.closest("[data-habit]");if(h){haptic();await act({a:"habit",id:+h.dataset.habit})}
-  const m=e.target.closest("[data-mood]");if(m){haptic();await act({a:"mood",mood:+m.dataset.mood,energy:+m.dataset.mood});toast("Записав настрій "+MOODS[m.dataset.mood-1])}
-  const s=e.target.closest("[data-sleep]");if(s){await act({a:"sleep",kind:s.dataset.sleep});toast(s.dataset.sleep==="bed"?"Добраніч 🌙":"Доброго ранку ☀️")}
+  const w=e.target.closest("[data-water]");if(w){haptic("medium");await act({a:"water",ml:+w.dataset.water},"💧 +"+w.dataset.water+" мл")}
+  const wd=e.target.closest("[data-wdel]");if(wd){await act({a:"water_del",id:+wd.dataset.wdel},"🗑 Запис видалено")}
+  const h=e.target.closest("[data-habit]");if(h){haptic();await act({a:"habit",id:+h.dataset.habit},"✅ Звичку відмічено")}
+  const m=e.target.closest("[data-mood]");if(m){haptic();await act({a:"mood",mood:+m.dataset.mood,energy:+m.dataset.mood},"Записав настрій "+MOODS[m.dataset.mood-1])}
+  const s=e.target.closest("[data-sleep]");if(s){await act({a:"sleep",kind:s.dataset.sleep},s.dataset.sleep==="bed"?"Добраніч 🌙":"Доброго ранку ☀️")}
 });
-async function act(p){if(!online)return toast("Потрібне з'єднання з ботом");try{await api("/api/action",p);const d=await api("/api/dashboard");renderHome(d)}catch(e){toast("Помилка: "+e.message)}}
 $("ideaNew").onclick=async()=>{if(!online)return toast("Потрібне з'єднання з ботом");$("idea").innerHTML='<div class="skel"></div><div class="skel"></div>';try{const r=await api("/api/idea?new=1");$("idea").textContent=r.idea}catch(e){$("idea").textContent="Не вийшло 😕"}};
 
 // ---------- KPI ----------
@@ -389,8 +422,8 @@ async function loadHealth(){if(!online)return;try{const h=await api("/api/health
     ["🏋️",last7.reduce((s,d)=>s+d.workout,0)+" хв","спорт/тиждень"],["⚖️",h.weights.length?h.weights[h.weights.length-1].kg+" кг":"—","вага"]].map(s=>`<div class="stat"><b>${s[0]} ${s[1]}</b><span>${s[2]}</span></div>`).join("");
   $("hWorkouts").innerHTML=h.workouts.length?h.workouts.map(w=>`<div class="row"><div class="t small">${w.ts.slice(5,10)}</div><div class="grow">${esc(w.text)}</div></div>`).join(""):'<div class="muted">Ще немає</div>';
   $("hPills").innerHTML=h.pills.length?h.pills.map(p=>`<div class="row"><div class="grow">💊 ${esc(p.name)}</div><span class="pill">${esc(p.times)}</span></div>`).join(""):'<div class="muted">Немає</div>'}catch(e){}}
-$("kgSave").onclick=async()=>{const v=parseFloat($("kg").value);if(!v)return;await act({a:"weight",kg:v});$("kg").value="";toast("⚖️ Збережено");loadHealth()};
-$("woSave").onclick=async()=>{const t=$("wo").value.trim();if(!t)return;const m=(t.match(/(\d+)\s*хв/)||[])[1]||0;await act({a:"workout",text:t,minutes:+m});$("wo").value="";toast("💪 Додано");loadHealth()};
+$("kgSave").onclick=async()=>{const v=parseFloat($("kg").value);if(!v)return;await act({a:"weight",kg:v},"⚖️ Вагу збережено");$("kg").value=""};
+$("woSave").onclick=async()=>{const t=$("wo").value.trim();if(!t)return;const m=(t.match(/(\d+)\s*хв/)||[])[1]||0;await act({a:"workout",text:t,minutes:+m},"💪 Тренування додано");$("wo").value=""};
 
 // ---------- LANGS ----------
 let lang="en",ldata=null;
@@ -438,45 +471,6 @@ const BOOKS={
  "🇬🇧 English (B2+)":[["The Martian","Andy Weir","Живий технічний англійський з гумором."],["Atomic Habits (EN)","James Clear","Простий і корисний текст для читання в оригіналі."],["Project Hail Mary","Andy Weir","Науково-фантастична пригода."],["1984","George Orwell","Класика, яку варто прочитати в оригіналі."]],
  "🇩🇪 Deutsch (A1–A2)":[["Easy Readers: Oh, diese Kinder!","—","Адаптоване читання для A1."],["Lektüren für Jugendliche (A2)","Hueber","Серія коротких адаптованих історій."],["Der kleine Prinz (vereinfacht)","Antoine de Saint-Exupéry","Відома історія простою мовою."],["Café in Berlin (A1)","Andre Klein","Серія «Dino lernt Deutsch»."]],
 };
-let bookCat=Object.keys(BOOKS)[0],bookSt={};
-async function renderBooks(){if(online){try{bookSt=(await api("/api/library")).books}catch(e){}}else bookSt=JSON.parse(localStorage.getItem("books")||"{}");
-  $("bookTabs").innerHTML=Object.keys(BOOKS).concat(["📖 Моя полиця"]).map(c=>`<button class="${c===bookCat?"on":""}" data-bc="${esc(c)}">${esc(c)}</button>`).join("");
-  let list=bookCat==="📖 Моя полиця"?Object.entries(BOOKS).flatMap(([c,bs])=>bs.filter(b=>bookSt[b[0]])):BOOKS[bookCat];
-  $("bookList").innerHTML=list.length?list.map((b,i)=>{const st=bookSt[b[0]]||"";const q=encodeURIComponent(b[0]+" "+b[1]);
-    return `<div class="book"><div class="cover" style="background:linear-gradient(145deg,${COLORS[i%8]},#1e1b4b)">📘</div><div class="grow"><b>${esc(b[0])}</b><div class="au">${esc(b[1])}</div><p>${esc(b[2])}</p>
-    <div class="btns">${[["want","🔖 Хочу"],["reading","📖 Читаю"],["done","✅ Прочитав"]].map(([k,t])=>`<button class="btn sm" data-bk="${esc(b[0])}" data-bs="${k}" style="${st===k?"background:var(--a)":""}">${t}</button>`).join("")}
-    <button class="btn sm" data-link="https://www.yakaboo.ua/ua/search?q=${q}">🛒 Yakaboo</button><button class="btn sm" data-link="https://www.goodreads.com/search?q=${q}">⭐ Goodreads</button></div></div></div>`}).join(""):'<div class="card muted">Полиця порожня — познач книги кнопками «Хочу / Читаю / Прочитав»</div>'}
-document.addEventListener("click",async e=>{const c=e.target.closest("[data-bc]");if(c){bookCat=c.dataset.bc;renderBooks()}
-  const b=e.target.closest("[data-bk]");if(b){const id=b.dataset.bk,s=bookSt[id]===b.dataset.bs?"":b.dataset.bs;haptic();
-    if(online){bookSt=(await api("/api/library",{kind:"book",id,status:s})).books}else{if(s)bookSt[id]=s;else delete bookSt[id];localStorage.setItem("books",JSON.stringify(bookSt))}renderBooks()}});
-
-// ---------- VIDEO ----------
-const VCATS={
- "🤖 n8n та AI":[["n8n — офіційний канал","https://www.youtube.com/@n8n-io"],["Anthropic","https://www.youtube.com/@anthropic-ai"],["Fireship — коротко про техно","https://www.youtube.com/@Fireship"]],
- "💻 Програмування":[["freeCodeCamp","https://www.youtube.com/@freecodecamp"],["Traversy Media","https://www.youtube.com/@TraversyMedia"],["Web Dev Simplified","https://www.youtube.com/@WebDevSimplified"],["Matt Pocock — TypeScript","https://www.youtube.com/@mattpocockuk"]],
- "🇬🇧 English":[["BBC Learning English","https://www.youtube.com/@bbclearningenglish"],["English with Lucy","https://www.youtube.com/@EnglishwithLucy"],["TED","https://www.youtube.com/@TED"]],
- "🇩🇪 Deutsch":[["Easy German","https://www.youtube.com/@EasyGerman"],["Deutsch für Euch","https://www.youtube.com/@DeutschFuerEuch"],["DW Learn German","https://www.youtube.com/@dwlearngerman"]],
- "🧠 Наука й розвиток":[["Kurzgesagt","https://www.youtube.com/@kurzgesagt"],["Veritasium","https://www.youtube.com/@veritasium"],["Ali Abdaal — продуктивність","https://www.youtube.com/@aliabdaal"]],
- "🎬 Фільми (легально)":[["Takflix — українське кіно","https://takflix.com"],["Megogo","https://megogo.net"],["Sweet.tv","https://sweet.tv"],["Netflix","https://www.netflix.com"]],
-};
-let vcat="📌 Збережені",vids=[];
-function embed(u){u=u.trim();let m;
-  if((m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  if((m=u.match(/youtube\.com\/.*[?&]list=([\w-]+)/)))return `<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${m[1]}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
-  if((m=u.match(/vimeo\.com\/(\d+)/)))return `<iframe src="https://player.vimeo.com/video/${m[1]}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-  if(/\.(mp4|webm|m3u8)(\?|$)/i.test(u))return `<video src="${esc(u)}" controls autoplay playsinline></video>`;
-  return null}
-function play(u){const h=embed(u);if(!h){openLink(u);return}$("player").innerHTML=h;window.scrollTo({top:0,behavior:"smooth"})}
-async function renderVideos(){if(online){try{vids=(await api("/api/library")).videos}catch(e){}}else vids=JSON.parse(localStorage.getItem("vids")||"[]");
-  $("vTabs").innerHTML=["📌 Збережені"].concat(Object.keys(VCATS)).map(c=>`<button class="${c===vcat?"on":""}" data-vc="${esc(c)}">${esc(c)}</button>`).join("");
-  if(vcat==="📌 Збережені"){$("vList").innerHTML=vids.length?vids.map(v=>`<div class="row"><div class="grow"><b>${esc(v.title)}</b><div class="sub">${esc(v.url)}</div></div><button class="btn sm" data-vp="${esc(v.url)}">▶</button><button class="btn sm" data-vd="${esc(v.url)}">🗑</button></div>`).join(""):'<div class="card muted">Встав посилання вгорі і натисни 💾, щоб зберегти відео на потім</div>'}
-  else $("vList").innerHTML=VCATS[vcat].map(([t,u])=>`<div class="row"><div class="grow"><b>${esc(t)}</b><div class="sub">${esc(u.replace("https://",""))}</div></div><button class="btn sm" data-link="${esc(u)}">Відкрити ↗</button></div>`).join("")+'<div class="muted small" style="margin-top:8px">Знайшов відео на каналі — скопіюй посилання і встав у плеєр вгорі ▶</div>'}
-$("vPlay").onclick=()=>{const u=$("vUrl").value.trim();if(u)play(u)};
-$("vSave").onclick=async()=>{const u=$("vUrl").value.trim();if(!u)return;if(online){vids=(await api("/api/library",{kind:"video_add",url:u,title:u})).videos}else{vids.unshift({url:u,title:u});localStorage.setItem("vids",JSON.stringify(vids))}toast("💾 Збережено");vcat="📌 Збережені";renderVideos()};
-document.addEventListener("click",async e=>{const c=e.target.closest("[data-vc]");if(c){vcat=c.dataset.vc;renderVideos()}
-  const p=e.target.closest("[data-vp]");if(p)play(p.dataset.vp);
-  const d=e.target.closest("[data-vd]");if(d){if(online)vids=(await api("/api/library",{kind:"video_del",url:d.dataset.vd})).videos;else{vids=vids.filter(v=>v.url!==d.dataset.vd);localStorage.setItem("vids",JSON.stringify(vids))}renderVideos()}});
-
 // ---------- NEWS DIGEST ----------
 function renderDigest(d){if(!d){$("dBody").innerHTML='<div class="muted">Сьогоднішній дайджест ще не зібраний — натисни 🔄 Зібрати</div>';return}
   if(d.empty){$("dBody").innerHTML='<div class="muted">Додай канали нижче 👇</div>';return}
@@ -516,19 +510,277 @@ async function loadNotes(){if(!online)return;try{const g=await api("/api/growth"
 $("noteSave").onclick=async()=>{const t=$("noteIn").value.trim();if(!t||!online)return;await api("/api/action",{a:"note",text:t});$("noteIn").value="";toast("📝 В Obsidian → Inbox")};
 $("jSave").onclick=async()=>{const t=$("jIn").value.trim();if(!t||!online)return;await api("/api/action",{a:"journal",text:t});$("jIn").value="";toast("📓 Записано");loadNotes()};
 
-// ---------- SETTINGS ----------
-async function loadSettings(){if(!online){toast("Потрібне з'єднання з ботом");return}sset=await api("/api/settings");const s=sset;
-  $("sModel").innerHTML=Object.entries(s.models).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");$("sModel").value=s.ai_model;
-  $("sPersona").innerHTML=Object.entries(s.personas).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");$("sPersona").value=s.ai_persona;
-  $("sStyle").value=s.ai_style;$("sLang").value=s.lang;
-  $("sNotify").innerHTML=Object.entries(s.notify_labels).map(([k,v])=>`<div class="set"><label>${esc(v)}</label><label class="sw"><input type="checkbox" data-n="${k}" ${s.notify[k]?"checked":""}><span></span></label></div>`).join("");
-  $("tMorning").value=s.times.morning_brief;$("tEvening").value=s.times.evening_checkin;$("tSleep").value=s.times.sleep_time;$("qFrom").value=s.quiet_from;$("qTo").value=s.quiet_to;
-  $("sWater").value=s.water_goal;$("sPair").value=s.pair_reminder_min;$("sWords").value=s.new_words_per_day;$("sTarget").value=s.target;$("sSync").textContent=(s.last_sync||"—").replace("T"," ").slice(0,16)}
-$("sSave").onclick=async()=>{const notify={};document.querySelectorAll("[data-n]").forEach(c=>notify[c.dataset.n]=c.checked);
-  sset=await api("/api/settings",{ai_model:$("sModel").value,ai_persona:$("sPersona").value,ai_style:$("sStyle").value,lang:$("sLang").value,notify,
-    times:{morning_brief:$("tMorning").value,evening_checkin:$("tEvening").value,sleep_time:$("tSleep").value},quiet_from:$("qFrom").value,quiet_to:$("qTo").value,
-    water_goal:+$("sWater").value,pair_reminder_min:+$("sPair").value,new_words_per_day:+$("sWords").value,target:$("sTarget").value});
-  localStorage.setItem("lang",$("sLang").value);applyLang($("sLang").value);haptic("medium");toast("✅ Збережено")};
+// ---------- UNDO ----------
+function toastUndo(text,undo){const e=$("toast");e.innerHTML=`${esc(text)} <button class="btn sm" id="undoBtn" style="margin-left:8px">↩️ Скасувати</button>`;e.style.display="block";clearTimeout(e._t);
+  e._t=setTimeout(()=>e.style.display="none",6000);
+  $("undoBtn").onclick=async()=>{e.style.display="none";try{await api("/api/undo",undo);toast("↩️ Скасовано");haptic("medium");refreshAfterAct()}catch(er){toast("Не вийшло скасувати")}}}
+function refreshAfterAct(){api("/api/dashboard").then(renderHome).catch(()=>{});if(cur==="health")loadHealth()}
+async function act(p,label){if(!online)return toast("Потрібне з'єднання з ботом");
+  try{const r=await api("/api/action",p);refreshAfterAct();if(label){r.undo?toastUndo(label,r.undo):toast(label)}return r}catch(e){toast("Помилка: "+e.message)}}
+
+// ---------- SETTINGS SHEETS (⚙️ near every block) ----------
+const NUM=(k,label,step)=>({t:"num",k,label,step:step||1}),SW=(k,label,note)=>({t:"sw",k,label,note}),TM=(k,label)=>({t:"time",k,label}),TX=(k,label,ph)=>({t:"text",k,label,ph}),SEL=(k,label,opts)=>({t:"sel",k,label,opts});
+const GROUPS=[];for(let a=1;a<=6;a++)for(let b=1;b<=2;b++)GROUPS.push(a+"."+b);
+const CFG={
+ power:{title:"💡 Світло",f:[SEL("kv.power_group","Черга (група)",GROUPS),TX("kv.power_address","Адреса (підпис)","Требухів, вул. Гоголівська"),SEL("kv.power_region","Регіон",{"kyiv-region":"ДТЕК Київські регіональні","kyiv":"Київ (місто)"}),
+   SW("notify.power_change","⚡ Сповіщати про зміни графіка"),SW("notify.power_soon","🔌 Попереджати перед відключенням"),SEL("kv.power_before_min","За скільки хвилин",["10","15","30","45","60","90","120"]),SW("notify.power_back","💡 Коли світло має з'явитися"),SW("kv.power_quiet","🤫 Без попереджень у тиху годину","Зміни графіка приходять завжди")]},
+ water:{title:"💧 Вода",f:[NUM("water_goal","Денна норма, мл",100),TX("kv.water_btns","Кнопки швидкого додавання, мл","150,250,500"),SW("notify.water","Нагадування пити воду (кожні 2 год)")]},
+ mood:{title:"🙂 Настрій і вечір",f:[SW("notify.evening","🌙 Вечірній чек-ін"),TM("times.evening_checkin","Час чек-іну")]},
+ habits:{title:"✅ Звички",custom:"habits"},
+ idea:{title:"💡 Ідея й цитата дня",f:[SW("notify.idea","💡 Надсилати ідею дня"),TM("kv.idea_time","Час ідеї"),SW("notify.morning","☀️ Ранковий бриф"),TM("times.morning_brief","Час брифу"),SW("notify.quote","💬 Цитата в ранковому брифі")]},
+ kpi:{title:"🎓 КПІ",f:[NUM("pair_reminder_min","Нагадати до пари, хв",5),SW("notify.pairs","🔔 Нагадування про пари"),SW("notify.exams","📝 Нагадування про екзамени"),SW("notify.sync","🔄 Повідомляти про зміни в розкладі/Campus")]},
+ langs:{title:"🌍 Мови",f:[NUM("new_words_per_day","Нових слів на день"),SW("notify.words","Нагадування повторити слова"),TM("kv.words_time","Час нагадування")]},
+ health:{title:"💪 Здоров'я",f:[SW("notify.sleep","😴 Нагадування лягати спати"),TM("times.sleep_time","Час сну"),SW("notify.pills","💊 Таблетки"),SW("notify.weekly","📊 Тижневий звіт (нд 20:30)")]},
+ digest:{title:"📰 Дайджест каналів",f:[SW("notify.digest","Надсилати дайджест щодня"),TM("kv.digest_time","Час дайджесту")]},
+ yt:{title:"▶️ YouTube",f:[SW("kv.yt_autoplay","Автовідтворення наступного відео"),TX("kv.yt_interests","Інтереси для «Для тебе» (через кому)","n8n, AI agents, English listening"),
+   SW("kv.yt_account","👤 Мій акаунт YouTube","Рекомендації, підписки, історія й «Переглянути пізніше» з твого акаунта. Бот бере вхід з Chrome на Mac — macOS один раз попросить дозвіл Keychain, натисни «Дозволити»")]},
+ ai:{title:"🤖 AI",f:[SEL("ai_model","Модель",{}),SEL("ai_persona","Роль за замовчуванням",{}),SEL("ai_style","Стиль",{short:"Коротко",detailed:"Детально"})]},
+ mail:{title:"📬 Пошта",f:[SW("notify.mail","Сповіщати про важливі листи")]},
+ typing:{title:"⌨️ Друк",f:[SW("notify.typing","Нагадування потренуватись"),TM("kv.typing_time","Час нагадування")]},
+ general:{title:"🔔 Загальне",f:[TM("quiet_from","🤫 Тиха година з"),TM("quiet_to","🤫 Тиха година до"),SEL("target","Куди слати сповіщення",{dm:"Особистий чат",forum:"Форум-група"}),SEL("lang","Мова інтерфейсу",{uk:"Українська",en:"English"})]},
+};
+function cfgGet(k){if(!sset)return "";const [a,b]=k.split(".");if(b===undefined)return sset[a];return (sset[a]||{})[b]}
+function cfgPayload(k,v){const [a,b]=k.split(".");if(b===undefined)return {[a]:v};return {[a]:{[b]:v}}}
+function fieldHtml(f){const v=cfgGet(f.k);const id="cf_"+f.k.replace(/\W/g,"_");
+  if(f.t==="sw"){const on=f.k.startsWith("kv.")?String(v)==="1":!!v;return `<div class="set"><label for="${id}">${esc(f.label)}${f.note?`<div class="muted small">${esc(f.note)}</div>`:""}</label><label class="sw"><input type="checkbox" id="${id}" data-cf="${f.k}" data-t="sw" ${on?"checked":""}><span></span></label></div>`}
+  if(f.t==="sel"){let o=f.opts;if(f.k==="ai_model")o=sset.models;if(f.k==="ai_persona")o=sset.personas;const ent=Array.isArray(o)?o.map(x=>[x,x]):Object.entries(o||{});
+    return `<div class="set"><label for="${id}">${esc(f.label)}</label><select id="${id}" data-cf="${f.k}" data-t="sel">${ent.map(([a,b])=>`<option value="${esc(a)}" ${String(v)===String(a)?"selected":""}>${esc(b)}</option>`).join("")}</select></div>`}
+  if(f.t==="num")return `<div class="set"><label for="${id}">${esc(f.label)}</label><input type="number" id="${id}" step="${f.step}" value="${esc(v)}" data-cf="${f.k}" data-t="num"></div>`;
+  if(f.t==="time")return `<div class="set"><label for="${id}">${esc(f.label)}</label><input type="time" id="${id}" value="${esc(v)}" data-cf="${f.k}" data-t="time"></div>`;
+  return `<div class="set" style="flex-wrap:wrap"><label for="${id}" style="flex-basis:100%">${esc(f.label)}</label><input type="text" id="${id}" placeholder="${esc(f.ph||"")}" value="${esc(v)}" data-cf="${f.k}" data-t="text" style="width:100%"></div>`}
+async function habitsCfgHtml(){const d=await api("/api/dashboard");return d.habits.map(h=>`<div class="set"><label>${esc(h.name)}</label><button class="btn sm" data-hdel="${h.id}">🗑</button></div>`).join("")+
+  `<div class="inrow" style="margin-top:10px"><input type="text" id="habNew" placeholder="Нова звичка (напр. 📖 Читати 20 хв)"><button class="btn" id="habAdd">➕</button></div>`}
+async function cfgBody(name){const c=CFG[name];if(c.custom==="habits")return await habitsCfgHtml();return c.f.map(fieldHtml).join("")}
+async function openCfg(name){if(!online)return toast("Потрібне з'єднання з ботом");if(!sset)sset=await api("/api/settings");
+  $("sheetTitle").textContent=CFG[name].title;$("sheetBody").innerHTML='<div class="skel"></div>';$("sheet").classList.add("on");$("sheetBody").innerHTML=await cfgBody(name);$("sheet").dataset.name=name;haptic()}
+function closeSheet(){$("sheet").classList.remove("on")}
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"||e.target.closest("#sheetClose"))closeSheet()});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-cfg]");if(g){e.stopPropagation();openCfg(g.dataset.cfg)}});
+document.addEventListener("change",async e=>{const el=e.target.closest("[data-cf]");if(!el)return;const k=el.dataset.cf,t=el.dataset.t;
+  let v=t==="sw"?el.checked:t==="num"?+el.value:el.value;if(t==="sw"&&k.startsWith("kv."))v=v?"1":"0";
+  try{sset=await api("/api/settings",cfgPayload(k,v));toast("✅ Збережено");haptic();
+    if(k==="lang"){localStorage.setItem("lang",v);applyLang(v)}
+    if(k.startsWith("kv.power")||k==="kv.water_btns"||k==="water_goal")loadHome();
+    if(k==="kv.yt_account"&&v==="1")toast("👤 Акаунт увімкнено — відкрий «Для тебе». Якщо Mac попросить доступ до Keychain — дозволь")}catch(er){toast("Помилка збереження")}});
+document.addEventListener("click",async e=>{const d=e.target.closest("[data-hdel]");if(d){await act({a:"habit_del",id:+d.dataset.hdel});$("sheetBody").innerHTML=await habitsCfgHtml()}
+  if(e.target.closest("#habAdd")){const n=$("habNew").value.trim();if(!n)return;await act({a:"habit_add",name:n});$("sheetBody").innerHTML=await habitsCfgHtml()}});
+async function loadSettings(){if(!online){$("setAll").innerHTML='<div class="card muted">Потрібне з\'єднання з ботом</div>';return}sset=await api("/api/settings");
+  const order=["general","power","water","health","mood","habits","idea","kpi","langs","digest","yt","ai","mail","typing"];
+  $("setAll").innerHTML=(await Promise.all(order.map(async n=>`<div class="card"><h2>${esc(CFG[n].title)}</h2>${await cfgBody(n)}</div>`))).join("")+
+    `<div class="card"><h2>🔄 Синхронізація</h2><div class="set"><label>Остання синхронізація КПІ</label><span class="muted small">${esc((sset.last_sync||"—").replace("T"," ").slice(0,16))}</span></div></div>`}
+
+// ---------- POWER ----------
+let power=null;const PW={on:["🟢","Світло є"],off:["⚫","Світла немає"],maybe:["🟡","Можливе відключення"]};
+function pwStatus(p){if(!p||!p.days.length)return null;const n=new Date(),idx=n.getHours()*2+(n.getMinutes()>=30?1:0);
+  const seq=p.days.slice(0,2).flatMap(d=>d.slots);const curS=seq[idx];
+  for(let j=idx+1;j<seq.length;j++)if(seq[j]!==curS){const t=new Date(n);t.setHours(0,0,0,0);t.setMinutes(30*j);return {state:curS,next:seq[j],at:t,mins:Math.round((t-n)/6e4)}}
+  return {state:curS}}
+const fmtMin=m=>m>=60?`${Math.floor(m/60)} год ${m%60} хв`:`${m} хв`;
+function timeline(d,isToday){const n=new Date(),idx=n.getHours()*2+n.getMinutes()/30;
+  return `<div class="tl">${d.slots.map((s,i)=>`<i class="${s}" title="${String(i>>1).padStart(2,"0")}:${i%2?"30":"00"}"></i>`).join("")}${isToday?`<b class="now" style="left:${100*idx/48}%"></b>`:""}</div>
+  <div class="tlh"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`}
+let pwWeek=false;
+function renderPower(){const p=power;if(!p){$("pwNow").innerHTML='<div class="muted">Графік недоступний</div>';return}
+  const st=pwStatus(p);$("pwUpd").textContent=`черга ${p.group}`;
+  $("pwNow").innerHTML=st?`<div class="pwbig ${st.state}"><span>${PW[st.state][0]}</span><div><b>${PW[st.state][1]}</b>${st.at?`<div class="small">${st.next==="off"?"Відключення":st.next==="on"?"Світло з'явиться":"Можливе відключення"} о <b>${st.at.toTimeString().slice(0,5)}</b>${st.at.getDate()!==new Date().getDate()?" (завтра)":""} · через ${fmtMin(st.mins)}</div>`:""}</div></div>`:"";
+  const dn=["Нд","Пн","Вт","Ср","Чт","Пт","Сб"];
+  $("pwDays").innerHTML=p.days.slice(0,pwWeek?7:2).map((d,i)=>{const dt=new Date(d.date+"T12:00");const offs=d.intervals.filter(x=>x.state!=="on");
+    return `<div class="pwday"><div class="pwh"><b>${i===0?"Сьогодні":i===1?"Завтра":dn[dt.getDay()]} · ${dt.getDate()}.${String(dt.getMonth()+1).padStart(2,"0")}</b><span class="pill">${d.source==="fact"?"графік ДТЕК":"прогноз"}</span><span class="muted small" style="margin-left:auto">${d.source==="fact"?`⚫ ${d.off_hours} год`:`🟡 ${d.slots.filter(s=>s==="maybe").length/2} год`}</span></div>
+      ${timeline(d,i===0)}<div class="small" style="margin-top:4px">${offs.length?offs.map(x=>`${PW[x.state][0]} ${x.from}–${x.to}`).join(" &nbsp; "):"🟢 Без відключень"}</div></div>`}).join("")+
+    `<div class="btns" style="margin-top:8px"><button class="btn sm" id="pwWeekBtn">${pwWeek?"Згорнути":"📅 Тиждень"}</button><button class="btn sm" id="pwRefresh">🔄</button><button class="btn sm" data-link="https://www.dtek-krem.com.ua/ua/shutdowns">🌐 ДТЕК</button></div>`+
+    (p.attention?`<div class="muted small" style="margin-top:8px">⚠️ ${esc(p.attention)}</div>`:"")+`<div class="muted small" style="margin-top:4px">📍 ${esc(p.address)} · оновлено ДТЕК ${esc(p.updated)}</div>`}
+async function loadPower(force){try{power=await api("/api/power"+(force?"?new=1":""));renderPower()}catch(e){$("pwNow").innerHTML='<div class="muted small">Не вдалося завантажити графік</div>'}}
+document.addEventListener("click",e=>{if(e.target.closest("#pwWeekBtn")){pwWeek=!pwWeek;renderPower()}if(e.target.closest("#pwRefresh")){loadPower(true);toast("🔄 Оновлюю графік")}});
+setInterval(()=>{if(power&&cur==="home")renderPower()},30000);
+function loadHome(){api("/api/dashboard").then(renderHome).catch(()=>{});loadPower()}
+
+// ---------- IndexedDB (offline cache for books) ----------
+const idb={db:null,async open(){if(this.db)return this.db;return this.db=await new Promise((ok,no)=>{const r=indexedDB.open("lifehub",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+  async get(k){const d=await this.open();return new Promise(ok=>{const r=d.transaction("files").objectStore("files").get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)})},
+  async put(k,v){const d=await this.open();return new Promise(ok=>{const t=d.transaction("files","readwrite");t.objectStore("files").put(v,k);t.oncomplete=()=>ok(true);t.onerror=()=>ok(false)})}};
+function loadScript(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)&&(src.includes("iframe_api")?window.YT:true))return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+const mem={async get(kind){try{return (await api("/api/memory?kind="+kind)).items}catch(e){return JSON.parse(localStorage.getItem("mem_"+kind)||"[]")}},
+  async put(kind,item){const prev=JSON.parse(localStorage.getItem("mem_"+kind)||"[]");const old=prev.find(x=>x.id===item.id)||{};const it=[{...old,...item}].concat(prev.filter(x=>x.id!==item.id));
+    localStorage.setItem("mem_"+kind,JSON.stringify(it.slice(0,300)));if(online){try{return (await api("/api/memory",{kind,item})).items}catch(e){}}return it},
+  async del(kind,id){const it=JSON.parse(localStorage.getItem("mem_"+kind)||"[]").filter(x=>x.id!==id);localStorage.setItem("mem_"+kind,JSON.stringify(it));if(online){try{return (await api("/api/memory",{kind,forget:id})).items}catch(e){}}return it}};
+
+// ---------- MEDIA: tabs ----------
+let mtab="yt";
+document.querySelectorAll("#mTabs button").forEach(b=>b.onclick=()=>{mtab=b.dataset.m;document.querySelectorAll("#mTabs button").forEach(x=>x.classList.toggle("on",x===b));
+  ["yt","sc","films"].forEach(t=>$("m-"+t).style.display=t===mtab?"block":"none");({yt:ytInit,sc:scInit,films:filmsInit})[mtab]()});
+function loadMedia(){({yt:ytInit,sc:scInit,films:filmsInit})[mtab]()}
+const dur=s=>!s?"":s>=3600?`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`:`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const views=v=>!v?"":v>=1e6?(v/1e6).toFixed(1)+" млн":v>=1e3?Math.round(v/1e3)+" тис":v;
+
+// ---------- YOUTUBE ----------
+let ytPlayer=null,ytCur=null,ytList=[],ytChip="home",ytInited=false,ytHist={},ytSaveT=0,ytRelated=[];
+function vcard(v){const h=ytHist[v.id];const p=h&&h.dur?Math.min(100,100*h.pos/h.dur):0;
+  return `<div class="vcard" data-yt="${esc(v.id)}"><div class="th"><img loading="lazy" src="${esc(v.thumb||`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`)}" alt="">${v.duration?`<span class="dur">${dur(v.duration)}</span>`:v.live?'<span class="dur" style="background:#e11d48">LIVE</span>':""}${p?`<i class="prog" style="width:${p}%"></i>`:""}</div>
+  <div class="vt">${esc(v.title)}</div><div class="vs">${esc(v.channel||"")}${v.views?" · "+views(v.views):""}</div></div>`}
+function renderYtList(items,title){ytList=items;$("ytList").innerHTML=(title?`<div class="muted small" style="grid-column:1/-1">${esc(title)}</div>`:"")+(items.length?items.map(vcard).join(""):'<div class="muted" style="grid-column:1/-1">Нічого немає</div>')}
+function ytSkel(){$("ytList").innerHTML=Array(6).fill('<div class="vcard"><div class="th skel" style="height:auto;aspect-ratio:16/9;margin:0"></div><div class="skel"></div></div>').join("")}
+function ytChips(){const acc=sset&&sset.kv&&sset.kv.yt_account==="1";const ints=((sset&&sset.kv&&sset.kv.yt_interests)||"n8n автоматизація, AI agents, English listening, Deutsch lernen, Kurzgesagt").split(",").map(s=>s.trim()).filter(Boolean);
+  const chips=[["home","✨ Для тебе"],...(acc?[["subs","📺 Підписки"],["acc_history","👤 Історія YouTube"],["acc_later","👤 Пізніше (YouTube)"]]:[]),["history","🕘 Історія"],["later","🕒 Пізніше"],["liked","👍 Вподобані"],...ints.map(i=>["q:"+i,"🔎 "+i])];
+  $("ytChips").innerHTML=chips.map(([k,t])=>`<button class="${k===ytChip?"on":""}" data-ytc="${esc(k)}">${esc(t)}</button>`).join("")}
+async function ytLoadChip(k){ytChip=k;ytChips();ytSkel();
+  try{if(k==="home"){const r=await api("/api/yt/home");renderYtList(r.items)}
+    else if(k==="subs"||k==="acc_history"||k==="acc_later"){const r=await api("/api/yt/"+({subs:"subs",acc_history:"history",acc_later:"later"})[k]);renderYtList(r.items,r.error?"⚠️ "+r.error.slice(0,160):"")}
+    else if(k.startsWith("q:")){const r=await api("/api/yt/search?q="+encodeURIComponent(k.slice(2)));renderYtList(r.items)}
+    else{const items=await mem.get(k==="history"?"yt":k);renderYtList(items)}}catch(e){renderYtList([],"⚠️ Не вдалося завантажити")}}
+async function ytInit(){if(ytInited)return;if(!online){renderYtList([],"Потрібне з'єднання з ботом");return}ytInited=true;
+  if(!sset)sset=await api("/api/settings").catch(()=>null);(await mem.get("yt")).forEach(h=>ytHist[h.id]=h);ytLoadChip("home")}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-ytc]");if(c)ytLoadChip(c.dataset.ytc);
+  const v=e.target.closest("[data-yt]");if(v){const it=ytList.concat(ytRelated).find(x=>x.id===v.dataset.yt)||ytHist[v.dataset.yt]||{id:v.dataset.yt,title:""};ytPlay(it)}
+  const ch=e.target.closest("[data-ytch]");if(ch&&ch.dataset.ytch){ytChip="";ytChips();ytSkel();api("/api/yt/channel?id="+ch.dataset.ytch).then(r=>renderYtList(r.items,"📺 "+ch.dataset.name))}});
+$("ytGo").onclick=()=>{const q=$("ytQ").value.trim();if(!q)return;const m=q.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+  if(m)return ytPlay({id:m[1],title:""});if(/^https?:\/\//.test(q))return genericPlay(q);ytChip="";ytChips();ytSkel();api("/api/yt/search?q="+encodeURIComponent(q)).then(r=>renderYtList(r.items,"🔎 "+q)).catch(()=>renderYtList([],"⚠️ Помилка пошуку"))};
+$("ytQ").addEventListener("keydown",e=>{if(e.key==="Enter")$("ytGo").click()});
+function genericPlay(u){let m,src=null;if((m=u.match(/vimeo\.com\/(\d+)/)))src=`https://player.vimeo.com/video/${m[1]}?autoplay=1`;else if((m=u.match(/archive\.org\/(?:details|embed)\/([^/?#]+)/)))src=`https://archive.org/embed/${m[1]}`;
+  if(!src&&!/\.(mp4|webm)(\?|$)/i.test(u)){openLink(u);return}if(ytPlayer){try{ytPlayer.destroy()}catch(e){}ytPlayer=null}
+  $("ytPlayerBox").style.display="block";$("ytHolder").innerHTML=src?`<iframe src="${esc(src)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`:`<video src="${esc(u)}" controls autoplay playsinline></video>`;$("ytInfo").innerHTML="";$("ytRel").innerHTML="";window.scrollTo({top:0,behavior:"smooth"})}
+async function ytPlay(v){ytCur=v;$("ytPlayerBox").style.display="block";window.scrollTo({top:0,behavior:"smooth"});haptic();
+  const h=ytHist[v.id];const start=h&&h.dur&&h.pos<h.dur-20?Math.floor(h.pos):0;
+  await loadScript("https://www.youtube.com/iframe_api");await new Promise(ok=>{const w=()=>window.YT&&YT.Player?ok():setTimeout(w,100);w()});
+  if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById({videoId:v.id,startSeconds:start});
+  else{$("ytHolder").innerHTML='<div id="ytFrame"></div>';ytPlayer=new YT.Player("ytFrame",{host:"https://www.youtube-nocookie.com",videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,start,modestbranding:1},
+    events:{onStateChange:ytState,onReady:e=>{try{e.target.playVideo()}catch(er){}}}})}
+  ytInfo();mem.put("yt",{id:v.id,title:v.title,channel:v.channel,channel_id:v.channel_id,thumb:v.thumb||`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,duration:v.duration,pos:start,dur:(h&&h.dur)||v.duration||0});
+  ytRelated=[];$("ytRel").innerHTML='<div class="skel"></div>';try{const r=await api(`/api/yt/related?id=${v.id}&q=${encodeURIComponent(v.title||"")}`);ytRelated=r.items;$("ytRel").innerHTML=r.items.map(vcard).join("")}catch(e){$("ytRel").innerHTML=""}}
+function ytInfo(){const v=ytCur;if(!v)return;Promise.all([mem.get("liked"),mem.get("later")]).then(([l,w])=>{const liked=l.some(x=>x.id===v.id),later=w.some(x=>x.id===v.id);
+  $("ytInfo").innerHTML=`<div class="vt" style="font-size:16px;margin:8px 0 4px">${esc(v.title||"")}</div><div class="btns" style="align-items:center">${v.channel?`<button class="btn sm" data-ytch="${esc(v.channel_id||"")}" data-name="${esc(v.channel)}">📺 ${esc(v.channel)}</button>`:""}
+   <button class="btn sm" id="ytLike" style="${liked?"background:var(--a)":""}">👍</button><button class="btn sm" id="ytLater" style="${later?"background:var(--a)":""}">🕒</button><button class="btn sm" data-link="https://youtu.be/${esc(v.id)}">↗ YouTube</button><button class="btn sm" id="ytClose">✕</button></div>
+   <div class="muted small" style="margin:12px 0 6px">▶️ Далі</div>`})}
+document.addEventListener("click",async e=>{if(!ytCur)return;const it={id:ytCur.id,title:ytCur.title,channel:ytCur.channel,channel_id:ytCur.channel_id,thumb:ytCur.thumb,duration:ytCur.duration};
+  if(e.target.closest("#ytLike")){const l=await mem.get("liked");l.some(x=>x.id===it.id)?await mem.del("liked",it.id):await mem.put("liked",it);ytInfo();haptic()}
+  if(e.target.closest("#ytLater")){const l=await mem.get("later");l.some(x=>x.id===it.id)?await mem.del("later",it.id):await mem.put("later",it);ytInfo();toast("🕒 Список «Пізніше» оновлено")}
+  if(e.target.closest("#ytClose")){ytSavePos();try{ytPlayer&&ytPlayer.stopVideo()}catch(er){}$("ytPlayerBox").style.display="none";ytCur=null}});
+function ytSavePos(){if(!ytPlayer||!ytCur||!ytPlayer.getCurrentTime)return;const pos=Math.floor(ytPlayer.getCurrentTime()),d=Math.floor(ytPlayer.getDuration()||0);
+  const vd=ytPlayer.getVideoData&&ytPlayer.getVideoData();if(vd&&vd.title&&!ytCur.title){ytCur.title=vd.title;ytCur.channel=vd.author;ytInfo()}
+  ytHist[ytCur.id]={...(ytHist[ytCur.id]||{}),id:ytCur.id,pos,dur:d};mem.put("yt",{id:ytCur.id,title:ytCur.title,channel:ytCur.channel,channel_id:ytCur.channel_id,thumb:ytCur.thumb||`https://i.ytimg.com/vi/${ytCur.id}/mqdefault.jpg`,pos,dur:d})}
+function ytState(e){if(e.data===1){clearInterval(ytSaveT);ytSaveT=setInterval(ytSavePos,15000)}
+  if(e.data===2){clearInterval(ytSaveT);ytSavePos()}
+  if(e.data===0){clearInterval(ytSaveT);ytSavePos();const auto=!sset||!sset.kv||sset.kv.yt_autoplay!=="0";if(auto&&ytRelated.length)ytPlay(ytRelated[0])}}
+
+// ---------- SOUNDCLOUD ----------
+let scW=null,scList=[],scIdx=-1,scInited=false,scChip="";
+const SC_CHIPS=["lofi study","focus music","deep house","phonk","українська музика","jazz","classical piano","english podcast","deutsch podcast"];
+function scChips(){$("scChips").innerHTML=[["hist","🕘 Історія"],["liked","❤️ Вподобані"],...SC_CHIPS.map(c=>["q:"+c,c])].map(([k,t])=>`<button class="${k===scChip?"on":""}" data-scc="${esc(k)}">${esc(t)}</button>`).join("")}
+function scRender(items,title){scList=items;$("scList").innerHTML=(title?`<div class="muted small">${esc(title)}</div>`:"")+(items.length?items.map((t,i)=>`<div class="row track" data-sci="${i}"><button class="btn sm">${scW&&i===scIdx?"🔊":"▶"}</button><div class="grow"><b>${esc(t.title)}</b><div class="sub">${esc(t.artist||"")} ${t.duration?"· "+dur(Math.round(t.duration)):""}</div></div><button class="btn sm" data-sclike="${i}">❤️</button></div>`).join(""):'<div class="muted">Нічого немає</div>')}
+async function scLoad(k){scChip=k;scChips();$("scList").innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  try{if(k==="hist")scRender(await mem.get("sc"));else if(k==="liked")scRender(await mem.get("liked_sc"));else{const r=await api("/api/sc/search?q="+encodeURIComponent(k.slice(2)));scRender(r.items,r.error?"⚠️ "+r.error.slice(0,100):"")}}catch(e){scRender([],"⚠️ Помилка")}}
+async function scInit(){if(scInited)return;if(!online){scRender([],"Потрібне з'єднання з ботом");return}scInited=true;scLoad("q:lofi study")}
+async function scPlay(i){const t=scList[i];if(!t)return;scIdx=i;$("scPlayerBox").style.display="block";haptic();
+  await loadScript("https://w.soundcloud.com/player/api.js");
+  if(!scW){$("scFrame").src=`https://w.soundcloud.com/player/?url=${encodeURIComponent(t.url)}&auto_play=true&visual=false&color=%237c5cff&show_comments=false&hide_related=true`;
+    scW=SC.Widget($("scFrame"));scW.bind(SC.Widget.Events.FINISH,()=>{if(scIdx+1<scList.length)scPlay(scIdx+1)})}
+  else scW.load(t.url,{auto_play:true,visual:false,color:"#7c5cff",show_comments:false,hide_related:true});
+  mem.put("sc",{id:t.id,title:t.title,artist:t.artist,duration:t.duration,url:t.url});scRender(scList)}
+document.addEventListener("click",async e=>{const c=e.target.closest("[data-scc]");if(c)scLoad(c.dataset.scc);
+  const l=e.target.closest("[data-sclike]");if(l){e.stopPropagation();const t=scList[+l.dataset.sclike];await mem.put("liked_sc",t);toast("❤️ Додано у вподобані");return}
+  const r=e.target.closest("[data-sci]");if(r)scPlay(+r.dataset.sci)});
+$("scGo").onclick=()=>{const q=$("scQ").value.trim();if(!q)return;if(/soundcloud\.com\//.test(q)){scRender([{id:q,title:q,url:q}]);return scPlay(0)}scLoad("q:"+q)};
+$("scQ").addEventListener("keydown",e=>{if(e.key==="Enter")$("scGo").click()});
+
+// ---------- FILMS ----------
+let fInited=false,fRes={titles:[],free:[]},fMem=[];
+async function filmsInit(){if(fInited)return;fInited=true;fMem=await mem.get("films");fChipsRender("want")}
+function fChipsRender(k){$("fChips").innerHTML=[["want","🔖 Хочу подивитися"],["seen","✅ Переглянуті"],["classic","🏛 Класика безкоштовно"]].map(([a,t])=>`<button class="${a===k?"on":""}" data-fc="${a}">${t}</button>`).join("");
+  if(k==="classic")return fSearch("classic");const items=fMem.filter(x=>x.status===k);
+  $("fList").innerHTML=items.length?items.map(filmRow).join(""):`<div class="card muted">${k==="want"?"Знайди фільм і натисни «🔖 Хочу»":"Тут будуть переглянуті фільми з оцінками"}</div>`}
+function filmRow(f){const m=fMem.find(x=>x.id===f.id)||{};return `<div class="book" data-film="${esc(f.id)}"><div class="cover" style="background:#1e1b4b${f.poster?`;background-image:url('${esc(f.poster)}');background-size:cover`:""}">${f.poster?"":"🎬"}</div>
+  <div class="grow"><b>${esc(f.title)}</b><div class="au">${esc(f.year||"")} ${f.kind?"· "+esc({movie:"фільм",tvSeries:"серіал",tvMiniSeries:"міні-серіал",tvMovie:"ТВ-фільм"}[f.kind]||f.kind):""}</div><p>${esc(f.cast||"")}</p>
+  ${m.status?`<span class="pill">${m.status==="want"?"🔖 хочу":"✅ переглянуто"}${m.rate?" · "+"⭐".repeat(m.rate):""}</span>`:""}</div></div>`}
+async function fSearch(q){if(!online)return toast("Потрібне з'єднання з ботом");$("fList").innerHTML='<div class="skel"></div><div class="skel"></div>';try{fRes=await api("/api/films/search?q="+encodeURIComponent(q))}catch(e){$("fList").innerHTML='<div class="card">Помилка пошуку</div>';return}
+  $("fList").innerHTML=(fRes.titles.length?fRes.titles.map(filmRow).join(""):"")+(fRes.free.length?`<div class="card"><h2>🏛 Дивитися безкоштовно (Internet Archive)</h2>${fRes.free.map(a=>`<div class="row"><img src="${esc(a.thumb)}" style="width:64px;height:40px;object-fit:cover;border-radius:6px"><div class="grow"><b>${esc(a.title)}</b><div class="sub">${esc(a.year||"")}</div></div><button class="btn sm" data-arch="${esc(a.id)}">▶</button></div>`).join("")}</div>`:"")||'<div class="card muted">Нічого не знайдено</div>'}
+$("fGo").onclick=()=>{const q=$("fQ").value.trim();if(q)fSearch(q)};$("fQ").addEventListener("keydown",e=>{if(e.key==="Enter")$("fGo").click()});
+function filmSheet(f){const m=fMem.find(x=>x.id===f.id)||{};const tq=encodeURIComponent(f.title);
+  $("sheetTitle").textContent=`${f.title}${f.year?" ("+f.year+")":""}`;$("sheet").classList.add("on");
+  $("sheetBody").innerHTML=`<div style="display:flex;gap:12px">${f.poster?`<img src="${esc(f.poster)}" style="width:96px;border-radius:10px">`:""}<div class="small muted">${esc(f.cast||"")}</div></div>
+   <div class="muted small" style="margin:12px 0 6px">Дивитися в застосунку</div><div class="btns">
+    <button class="btn" data-fyt="${esc(f.title+" "+(f.year||"")+" трейлер")}">🎞 Трейлер</button><button class="btn" data-fyt="${esc(f.title+" "+(f.year||"")+" full movie")}">▶ Повний фільм (YouTube)</button><button class="btn" data-fyt="${esc(f.title+" українською повний фільм")}">🇺🇦 Українською</button></div>
+   <div class="muted small" style="margin:12px 0 6px">Де дивитися легально</div><div class="btns">
+    <button class="btn sm" data-link="https://www.justwatch.com/ua/search?q=${tq}">🔎 JustWatch</button><button class="btn sm" data-link="https://megogo.net/ua/search-extended?q=${tq}">Megogo</button><button class="btn sm" data-link="https://www.netflix.com/search?q=${tq}">Netflix</button><button class="btn sm" data-link="https://takflix.com/uk">Takflix</button><button class="btn sm" data-link="https://www.imdb.com/title/${esc(f.id)}/">IMDb</button></div>
+   <div class="muted small" style="margin:12px 0 6px">Мій список</div><div class="btns"><button class="btn ${m.status==="want"?"pri":""}" data-fst="want">🔖 Хочу</button><button class="btn ${m.status==="seen"?"pri":""}" data-fst="seen">✅ Переглянув</button>${m.status?'<button class="btn" data-fst="">🗑</button>':""}</div>
+   ${m.status==="seen"?`<div class="btns" style="margin-top:8px">${[1,2,3,4,5].map(r=>`<button class="btn sm" data-frate="${r}" style="${m.rate>=r?"background:var(--warn);color:#111":""}">⭐</button>`).join("")}</div>`:""}`;
+  $("sheet").dataset.film=JSON.stringify(f)}
+document.addEventListener("click",async e=>{const c=e.target.closest("[data-fc]");if(c)fChipsRender(c.dataset.fc);
+  const f=e.target.closest("[data-film]");if(f){const it=fRes.titles.concat(fMem).find(x=>x.id===f.dataset.film);if(it)filmSheet(it)}
+  const a=e.target.closest("[data-arch]");if(a){$("fPlayerBox").style.display="block";$("fPlayerBox").innerHTML=`<div class="player"><iframe src="https://archive.org/embed/${esc(a.dataset.arch)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div><button class="btn sm" id="fClose">✕ Закрити</button>`;window.scrollTo({top:0,behavior:"smooth"})}
+  if(e.target.closest("#fClose")){$("fPlayerBox").style.display="none";$("fPlayerBox").innerHTML=""}
+  const y=e.target.closest("[data-fyt]");if(y){closeSheet();document.querySelector('#mTabs [data-m="yt"]').click();$("ytQ").value=y.dataset.fyt;$("ytGo").click()}
+  const s=e.target.closest("[data-fst]");if(s){const fl=JSON.parse($("sheet").dataset.film);if(s.dataset.fst)await mem.put("films",{...fl,status:s.dataset.fst});else await mem.del("films",fl.id);fMem=await mem.get("films");filmSheet(fl);haptic()}
+  const r=e.target.closest("[data-frate]");if(r){const fl=JSON.parse($("sheet").dataset.film);await mem.put("films",{...fl,status:"seen",rate:+r.dataset.frate});fMem=await mem.get("films");filmSheet(fl)}});
+
+// ---------- BOOKS: search + in-app reader with memory & bookmarks ----------
+let bookCat=Object.keys(BOOKS)[0],bookSt={},readerMem=[];
+async function renderBooks(){if(online){try{bookSt=(await api("/api/library")).books}catch(e){}}else bookSt=JSON.parse(localStorage.getItem("books")||"{}");
+  readerMem=await mem.get("reader");
+  $("bShelf").innerHTML=readerMem.length?`<div class="card"><h2>📖 Продовжити читання</h2><div class="shelf">${readerMem.slice(0,12).map(b=>`<div class="sbook" data-read="${esc(b.id)}"><div class="cover" style="width:72px;height:104px;${b.cover?`background-image:url('${esc(b.cover)}');background-size:cover`:"background:linear-gradient(145deg,#7c5cff,#1e1b4b)"}">${b.cover?"":"📘"}</div><div class="small" style="margin-top:4px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(b.title)}</div><div class="bar" style="height:4px;margin-top:3px"><i style="width:${Math.round((b.pct||0)*100)}%"></i></div></div>`).join("")}</div></div>`:"";
+  $("bookTabs").innerHTML=Object.keys(BOOKS).concat(["📖 Моя полиця"]).map(c=>`<button class="${c===bookCat?"on":""}" data-bc="${esc(c)}">${esc(c)}</button>`).join("");
+  let list=bookCat==="📖 Моя полиця"?Object.entries(BOOKS).flatMap(([c,bs])=>bs.filter(b=>bookSt[b[0]])):BOOKS[bookCat];
+  $("bookList").innerHTML=list.length?list.map((b,i)=>{const st=bookSt[b[0]]||"";const q=encodeURIComponent(b[0]+" "+b[1]);
+    return `<div class="book"><div class="cover" style="background:linear-gradient(145deg,${COLORS[i%8]},#1e1b4b)">📘</div><div class="grow"><b>${esc(b[0])}</b><div class="au">${esc(b[1])}</div><p>${esc(b[2])}</p>
+    <div class="btns">${[["want","🔖 Хочу"],["reading","📖 Читаю"],["done","✅ Прочитав"]].map(([k,t])=>`<button class="btn sm" data-bk="${esc(b[0])}" data-bs="${k}" style="${st===k?"background:var(--a)":""}">${t}</button>`).join("")}
+    <button class="btn sm" data-bsearch="${esc(b[0])}">🔎 Знайти</button><button class="btn sm" data-link="https://www.yakaboo.ua/ua/search?q=${q}">🛒 Yakaboo</button></div></div></div>`}).join(""):'<div class="card muted">Полиця порожня — познач книги кнопками «Хочу / Читаю / Прочитав»</div>'}
+let bRes={free:[],all:[]};
+document.addEventListener("click",async e=>{const c=e.target.closest("[data-bc]");if(c){bookCat=c.dataset.bc;renderBooks()}
+  const b=e.target.closest("[data-bk]");if(b){const id=b.dataset.bk,s=bookSt[id]===b.dataset.bs?"":b.dataset.bs;haptic();
+    if(online){bookSt=(await api("/api/library",{kind:"book",id,status:s})).books}else{if(s)bookSt[id]=s;else delete bookSt[id];localStorage.setItem("books",JSON.stringify(bookSt))}renderBooks()}
+  const bs=e.target.closest("[data-bsearch]");if(bs){$("bQ").value=bs.dataset.bsearch;bSearch();window.scrollTo({top:0,behavior:"smooth"})}
+  const r=e.target.closest("[data-read]");if(r){const m=readerMem.find(x=>x.id===r.dataset.read);if(m)openBook(m)}
+  const pg=e.target.closest("[data-pg]");if(pg){const it=bRes.free.find(x=>x.id===pg.dataset.pg);openBook({id:"pg:"+it.id,title:it.title,author:it.author,cover:it.cover,src:"pg"})}
+  const ia=e.target.closest("[data-ia]");if(ia){const it=bRes.all.find(x=>x.ia===ia.dataset.ia);openBook({id:"ia:"+it.ia,title:it.title,author:it.author,cover:it.cover,src:"ia"})}});
+async function bSearch(){const q=$("bQ").value.trim();if(!q)return;if(!online)return toast("Потрібне з'єднання з ботом");$("bResults").innerHTML='<div class="card"><div class="skel"></div><div class="skel"></div></div>';
+  try{bRes=await api("/api/books/search?q="+encodeURIComponent(q))}catch(e){$("bResults").innerHTML='<div class="card">Помилка пошуку</div>';return}
+  const free=bRes.free.slice(0,15),all=bRes.all;
+  $("bResults").innerHTML=`<div class="card"><h2>📗 Читати безкоштовно тут <span class="sp">Project Gutenberg · ${bRes.free.length}</span></h2>${free.length?free.map(b=>`<div class="row"><img src="${esc(b.cover)}" onerror="this.style.visibility='hidden'" style="width:40px;height:58px;object-fit:cover;border-radius:5px"><div class="grow"><b>${esc(b.title)}</b><div class="sub">${esc(b.author)}</div></div><button class="btn sm pri" data-pg="${esc(b.id)}">📖 Читати</button></div>`).join(""):'<div class="muted small">Немає у вільному доступі (сучасні книжки захищені авторським правом)</div>'}</div>
+   <div class="card"><h2>📚 Усі книжки <span class="sp">Open Library · ${all.length}</span></h2>${all.map(b=>{const q2=encodeURIComponent(b.title+" "+b.author);return `<div class="row"><img src="${esc(b.cover||"")}" onerror="this.style.visibility='hidden'" style="width:40px;height:58px;object-fit:cover;border-radius:5px;background:#222"><div class="grow"><b>${esc(b.title)}</b><div class="sub">${esc(b.author)} ${b.year?"· "+b.year:""}</div>
+     <div class="btns" style="margin-top:4px">${b.ia?`<button class="btn sm pri" data-ia="${esc(b.ia)}">📖 Читати</button>`:""}<button class="btn sm" data-link="https://www.yakaboo.ua/ua/search?q=${q2}">🛒 Купити</button><button class="btn sm" data-link="https://openlibrary.org${esc(b.id)}">📚 Позичити/інфо</button><button class="btn sm" data-link="https://www.goodreads.com/search?q=${q2}">⭐</button></div></div></div>`}).join("")||'<div class="muted small">Нічого</div>'}</div>`}
+$("bGo").onclick=bSearch;$("bQ").addEventListener("keydown",e=>{if(e.key==="Enter")bSearch()});
+$("bFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer();const id="up:"+f.name;await idb.put(id,buf);openBook({id,title:f.name.replace(/\.epub$/i,""),author:"мій файл",src:"up"})};
+
+let rBook=null,rRend=null,rItem=null,rSaveT=null;
+const RTHEMES={dark:{body:{background:"#0f1226",color:"#e6e8f5"},a:{color:"#8ab4ff"}},sepia:{body:{background:"#f4ecd8",color:"#3b2f1e"},a:{color:"#7a4b12"}},light:{body:{background:"#ffffff",color:"#111"},a:{color:"#1d4ed8"}}};
+function rTheme(){return localStorage.getItem("rtheme")||"dark"}function rFont(){return +(localStorage.getItem("rfont")||110)}
+async function openBook(item){rItem={...(readerMem.find(x=>x.id===item.id)||{}),...item};$("reader").className="reader on "+rTheme();$("rTitle").textContent=rItem.title;$("rPanel").classList.remove("on");$("rView").innerHTML='<div class="muted" style="padding:30px;text-align:center">📖 Завантажую книгу…</div>';$("rFoot").style.display="flex";
+  if(item.src==="ia"){$("rFoot").style.display="none";$("rView").innerHTML=`<iframe src="https://archive.org/embed/${esc(item.id.slice(3))}" style="width:100%;height:100%;border:0" allowfullscreen></iframe>`;mem.put("reader",{...rItem,pct:rItem.pct||0});return}
+  let buf=await idb.get(item.id);
+  if(!buf&&item.src==="pg"){try{const r=await fetch(API+"/api/books/epub/"+item.id.slice(3),{headers:{"X-Init-Data":(tg&&tg.initData)||""}});if(!r.ok||!(r.headers.get("content-type")||"").includes("epub"))throw 0;buf=await r.arrayBuffer();idb.put(item.id,buf)}catch(e){$("rView").innerHTML='<div class="muted" style="padding:30px">Не вдалося завантажити книгу (потрібне з\'єднання з ботом)</div>';return}}
+  if(!buf){$("rView").innerHTML='<div class="muted" style="padding:30px">Файл не знайдено на цьому пристрої — завантаж EPUB ще раз</div>';return}
+  await loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js");await loadScript("https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js");
+  if(rBook){try{rBook.destroy()}catch(e){}}$("rView").innerHTML="";
+  rBook=ePub(buf);rRend=rBook.renderTo("rView",{width:"100%",height:"100%",flow:"paginated",spread:"none"});
+  Object.entries(RTHEMES).forEach(([k,v])=>rRend.themes.register(k,v));rRend.themes.select(rTheme());rRend.themes.fontSize(rFont()+"%");
+  rRend.hooks.content.register(c=>{let x0=null;c.document.addEventListener("touchstart",e=>{x0=e.changedTouches[0].clientX},{passive:true});
+    c.document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)dx<0?rRend.next():rRend.prev();x0=null},{passive:true});
+    c.document.addEventListener("keydown",rKeys)});
+  await rRend.display(rItem.cfi||undefined);
+  rRend.on("relocated",loc=>{rItem.cfi=loc.start.cfi;const p=rBook.locations.length()?rBook.locations.percentageFromCfi(rItem.cfi):(loc.start.percentage||0);if(p)rItem.pct=p;
+    $("rPct").textContent=Math.round((rItem.pct||0)*100)+"%";$("rSlider").value=Math.round((rItem.pct||0)*1000);clearTimeout(rSaveT);rSaveT=setTimeout(()=>mem.put("reader",rItem),1200)});
+  rBook.ready.then(()=>rBook.locations.generate(1600)).then(()=>{if(rItem.cfi){rItem.pct=rBook.locations.percentageFromCfi(rItem.cfi);$("rPct").textContent=Math.round(rItem.pct*100)+"%"}});
+  if(rItem.src==="up")rBook.loaded.metadata.then(m=>{if(m.title){rItem.title=m.title;rItem.author=m.creator||rItem.author;$("rTitle").textContent=m.title}});
+  mem.put("reader",rItem)}
+function rKeys(e){if(!rRend)return;if(e.key==="ArrowRight")rRend.next();if(e.key==="ArrowLeft")rRend.prev()}
+document.addEventListener("keydown",e=>{if($("reader").classList.contains("on"))rKeys(e)});
+function closeReader(){$("reader").classList.remove("on");if(rItem)mem.put("reader",rItem);renderBooks()}
+$("rClose").onclick=closeReader;$("rPrev").onclick=()=>rRend&&rRend.prev();$("rNext").onclick=()=>rRend&&rRend.next();
+$("rSlider").onchange=e=>{if(rBook&&rBook.locations.length())rRend.display(rBook.locations.cfiFromPercentage(e.target.value/1000))};
+function rPanel(o){const p=$("rPanel");if(p.classList.contains("on")&&p.dataset.kind===o.kind){p.classList.remove("on");return}p.dataset.kind=o.kind;p.innerHTML=o.html;p.classList.add("on")}
+$("rToc").onclick=async()=>{if(!rBook)return;const nav=await rBook.loaded.navigation;const flat=(a,l=0)=>a.flatMap(t=>[{...t,l}].concat(flat(t.subitems||[],l+1)));
+  rPanel({kind:"toc",html:`<b>☰ Зміст</b>`+flat(nav.toc).map(t=>`<div class="row" data-rhref="${esc(t.href)}" style="padding-left:${t.l*14}px;cursor:pointer">${esc(t.label.trim())}</div>`).join("")})};
+function bmPanel(){const bms=rItem.bookmarks||[];return {kind:"bm",html:`<b>🔖 Закладки</b><div class="btns" style="margin:8px 0"><button class="btn sm pri" id="rBmAdd">➕ Додати тут (${Math.round((rItem.pct||0)*100)}%)</button></div>`+(bms.length?bms.map((b,i)=>`<div class="row"><div class="grow" data-rcfi="${esc(b.cfi)}" style="cursor:pointer">🔖 ${esc(b.label)}<div class="sub">${esc(b.at)}</div></div><button class="btn sm" data-rbdel="${i}">✕</button></div>`).join(""):'<div class="muted small">Закладок ще немає</div>')}}
+$("rBm").onclick=()=>{if(rItem)rPanel(bmPanel())};
+function aaPanel(){return {kind:"aa",html:`<b>Aa Вигляд</b><div class="btns" style="margin:10px 0"><button class="btn" data-rfont="-10">A−</button><span style="align-self:center">${rFont()}%</span><button class="btn" data-rfont="10">A+</button></div>
+  <div class="btns">${[["dark","🌙 Темна"],["sepia","📜 Сепія"],["light","☀️ Світла"]].map(([k,t])=>`<button class="btn ${rTheme()===k?"pri":""}" data-rtheme="${k}">${t}</button>`).join("")}</div>`}}
+$("rAa").onclick=()=>rPanel(aaPanel());
+function rPanelSet(o){const p=$("rPanel");p.dataset.kind=o.kind;p.innerHTML=o.html;p.classList.add("on")}
+document.addEventListener("click",async e=>{const h=e.target.closest("[data-rhref]");if(h){rRend.display(h.dataset.rhref);$("rPanel").classList.remove("on")}
+  const c=e.target.closest("[data-rcfi]");if(c){rRend.display(c.dataset.rcfi);$("rPanel").classList.remove("on")}
+  if(e.target.closest("#rBmAdd")){let label=Math.round((rItem.pct||0)*100)+"%";try{const loc=rRend.currentLocation();const it=rBook.navigation&&rBook.navigation.get(loc.start.href);if(it)label=it.label.trim()+" · "+label}catch(er){}
+    rItem.bookmarks=[{cfi:rItem.cfi,label,at:new Date().toLocaleString("uk-UA").slice(0,17)}].concat(rItem.bookmarks||[]);await mem.put("reader",rItem);rPanelSet(bmPanel());toast("🔖 Закладку додано")}
+  const d=e.target.closest("[data-rbdel]");if(d){rItem.bookmarks.splice(+d.dataset.rbdel,1);await mem.put("reader",rItem);rPanelSet(bmPanel())}
+  const f=e.target.closest("[data-rfont]");if(f){localStorage.setItem("rfont",Math.max(70,Math.min(200,rFont()+ +f.dataset.rfont)));rRend&&rRend.themes.fontSize(rFont()+"%");rPanelSet(aaPanel())}
+  const t=e.target.closest("[data-rtheme]");if(t){localStorage.setItem("rtheme",t.dataset.rtheme);$("reader").className="reader on "+t.dataset.rtheme;rRend&&rRend.themes.select(t.dataset.rtheme);rPanelSet(aaPanel())}});
 
 // ---------- init ----------
 ping().then(ok=>{if(ok)api("/api/settings").then(s=>{sset=s;if(s.lang){localStorage.setItem("lang",s.lang);applyLang(s.lang)}}).catch(()=>{})});
