@@ -101,6 +101,8 @@ nav button.on{color:#fff}nav button.on .e{filter:none;transform:translateY(-2px)
 .mini.on{display:flex}.mini img{width:72px;height:40px;object-fit:cover;border-radius:8px}.mini .grow{min-width:0}.mini b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini button{font-size:20px;padding:4px 8px}
 .gcover{display:flex;align-items:flex-end;padding:6px;font-size:10px;font-weight:800;line-height:1.15;color:#fff;text-align:left;overflow:hidden;word-break:break-word;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .hrow{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;grid-column:1/-1}.hrow .vcard{flex:0 0 200px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.cgrid .vcard .th img{object-fit:cover}.badge{position:absolute;left:6px;top:6px;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.75)}
 .gear{padding:4px 8px!important;font-size:13px!important;opacity:.85}
 .sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex;animation:fade .2s}
@@ -240,7 +242,7 @@ nav button{min-width:48px;padding:4px 4px}
     </div>
     <div id="m-films" style="display:none">
       <div id="fPlayerBox" style="display:none;margin-bottom:10px"></div>
-      <div class="inrow"><input type="search" id="fQ" placeholder="Назва фільму або серіалу"><button class="btn pri" id="fGo">🔎</button></div>
+      <div class="inrow"><input type="search" id="fQ" placeholder="🔎 Назва фільму"><button class="btn pri" id="fGo">🔎</button></div>
       <div class="tabs" id="fChips" style="margin-top:10px"></div>
       <div id="fList"></div>
     </div>
@@ -719,17 +721,32 @@ document.addEventListener("click",async e=>{const c=e.target.closest("[data-scc]
 $("scGo").onclick=()=>{const q=$("scQ").value.trim();if(!q)return;if(/soundcloud\.com\//.test(q)){scRender([{id:q,title:q,url:q}]);return scPlay(0)}scLoad("q:"+q)};
 $("scQ").addEventListener("keydown",e=>{if(e.key==="Enter")$("scGo").click()});
 
-// ---------- FILMS ----------
-let fInited=false,fRes={titles:[],free:[]},fMem=[];
-async function filmsInit(){if(fInited)return;fInited=true;fMem=await mem.get("films");fChipsRender("want")}
-function fChipsRender(k){$("fChips").innerHTML=[["want","🔖 Хочу подивитися"],["seen","✅ Переглянуті"],["classic","🏛 Класика безкоштовно"]].map(([a,t])=>`<button class="${a===k?"on":""}" data-fc="${a}">${t}</button>`).join("");
-  if(k==="classic")return fSearch("__classic__");const items=fMem.filter(x=>x.status===k);
-  $("fList").innerHTML=items.length?items.map(filmRow).join(""):`<div class="card muted">${k==="want"?"Знайди фільм і натисни «🔖 Хочу»":"Тут будуть переглянуті фільми з оцінками"}</div>`}
+// ---------- FILMS: free legal cinema in-app ----------
+let fInited=false,fRes={titles:[],free:[]},fMem=[],cin=[],fCat="new",fCur=null;
+const FCATS=[["new","🍿 Нове"],["ua","🇺🇦 Українська класика"],["classic","🏛 Класика"],["comedy","😂 Комедії"],["action","💥 Бойовики"],["scifi","🚀 Фантастика"],["thriller","🔪 Трилери"],["horror","👻 Жахи"],["drama","💔 Драми"],["animation","🎨 Анімація"],["western","🤠 Вестерни"],["doc","📽 Документальні"],["want","🔖 Хочу"],["seen","✅ Переглянуті"]];
+async function filmsInit(){if(fInited)return;fInited=true;fMem=await mem.get("films");fChipsRender("new")}
+function ccard(m,i){const seen=fMem.find(x=>x.id===m.src+":"+m.id);return `<div class="vcard" data-cin="${i}"><div class="th"><img loading="lazy" src="${esc(m.thumb)}" onerror="this.style.opacity=0" alt=""><span class="badge">${m.src==="yt"?"▶ "+esc(m.by):"🏛 Archive"}</span>${m.duration?`<span class="dur">${dur(m.duration)}</span>`:""}${seen&&seen.pos&&seen.dur?`<i class="prog" style="width:${Math.min(100,100*seen.pos/seen.dur)}%"></i>`:""}</div><div class="vt">${esc(m.title)}</div><div class="vs">${m.year?esc(m.year)+" · ":""}${seen?(seen.status==="seen"?"✅ переглянуто":"⏯ почато"):"безкоштовно"}</div></div>`}
+function cinRender(items,title){cin=items;$("fList").innerHTML=(title?`<div class="muted small">${esc(title)}</div>`:"")+(items.length?`<div class="cgrid">${items.map(ccard).join("")}</div>`:'<div class="card muted">Нічого не знайдено</div>')}
+async function fChipsRender(k){fCat=k;$("fChips").innerHTML=FCATS.map(([a,t])=>`<button class="${a===k?"on":""}" data-fc="${a}">${t}</button>`).join("");
+  if(k==="want"||k==="seen"){const items=fMem.filter(x=>x.status===k);const free=items.filter(x=>x.src).map(x=>({...x,id:x.vid})),info=items.filter(x=>!x.src);cin=free;$("fList").innerHTML=items.length?(free.length?`<div class="cgrid">${free.map(ccard).join("")}</div>`:"")+info.map(filmRow).join(""):`<div class="card muted">${k==="want"?"Знайди фільм і натисни «🔖 Хочу»":"Тут будуть переглянуті фільми"}</div>`;return}
+  if(!online){$("fList").innerHTML='<div class="card muted">Потрібне з\'єднання з ботом</div>';return}
+  $("fList").innerHTML='<div class="cgrid">'+Array(6).fill('<div class="vcard"><div class="th skel" style="height:auto;aspect-ratio:16/9;margin:0"></div><div class="skel"></div></div>').join("")+"</div>";
+  try{const r=await api("/api/cinema?cat="+k);cinRender(r.items,r.error?"⚠️ "+r.error:"")}catch(e){$("fList").innerHTML='<div class="card">Помилка</div>'}}
+function cinPlay(m){fCur=m;const box=$("fPlayerBox");box.style.display="block";
+  const src=m.src==="yt"?`https://www.youtube-nocookie.com/embed/${m.id}?autoplay=1&rel=0&playsinline=1${m.pos?"&start="+Math.floor(m.pos):""}`:`https://archive.org/embed/${m.id}`;
+  box.innerHTML=`<div class="player"><iframe src="${esc(src)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <div class="vt" style="font-size:16px;margin:8px 0 4px">${esc(m.title)}</div><div class="vs">${m.year?esc(m.year)+" · ":""}${esc(m.by||"")} · легально й безкоштовно</div>
+   <div class="btns" style="margin-top:8px"><button class="btn sm" data-cst="want">🔖 Хочу</button><button class="btn sm" data-cst="seen">✅ Переглянув</button><button class="btn sm" data-fyt="${esc(m.title+" "+(m.year||"")+" трейлер")}">🎞 Трейлер</button><button class="btn sm" id="fClose">✕</button></div>`;
+  mem.put("films",{id:m.src+":"+m.id,src:m.src,vid:m.id,title:m.title,year:m.year,thumb:m.thumb,by:m.by,duration:m.duration,status:(fMem.find(x=>x.id===m.src+":"+m.id)||{}).status||"started"}).then(r=>{if(Array.isArray(r))fMem=r});
+  window.scrollTo({top:0,behavior:"smooth"});haptic()}
+async function fSearch(q){if(!online)return toast("Потрібне з'єднання з ботом");$("fChips").querySelectorAll("button").forEach(b=>b.classList.remove("on"));$("fList").innerHTML='<div class="skel"></div><div class="skel"></div>';
+  const [c,f]=await Promise.all([api("/api/cinema?q="+encodeURIComponent(q)).catch(()=>({items:[]})),api("/api/films/search?q="+encodeURIComponent(q)).catch(()=>({titles:[],free:[]}))]);
+  fRes={titles:f.titles||[],free:[]};cin=c.items||[];
+  $("fList").innerHTML=(cin.length?`<div class="muted small">▶ Дивитися безкоштовно тут · ${cin.length}</div><div class="cgrid">${cin.map(ccard).join("")}</div>`:`<div class="card muted small">Безкоштовно легально «${esc(q)}» не знайшлося — нові фільми є лише в платних сервісах. Глянь трейлер або де дивитися 👇</div>`)+
+   (fRes.titles.length?`<div class="muted small" style="margin:14px 0 6px">🎬 Про фільм: трейлери й де дивитися</div>`+fRes.titles.map(filmRow).join(""):"")}
 function filmRow(f){const m=fMem.find(x=>x.id===f.id)||{};return `<div class="book" data-film="${esc(f.id)}"><div class="cover" style="background:#1e1b4b${f.poster?`;background-image:url('${esc(f.poster)}');background-size:cover`:""}">${f.poster?"":"🎬"}</div>
   <div class="grow"><b>${esc(f.title)}</b><div class="au">${esc(f.year||"")} ${f.kind?"· "+esc({movie:"фільм",tvSeries:"серіал",tvMiniSeries:"міні-серіал",tvMovie:"ТВ-фільм"}[f.kind]||f.kind):""}</div><p>${esc(f.cast||"")}</p>
   ${m.status?`<span class="pill">${m.status==="want"?"🔖 хочу":"✅ переглянуто"}${m.rate?" · "+"⭐".repeat(m.rate):""}</span>`:""}</div></div>`}
-async function fSearch(q){if(!online)return toast("Потрібне з'єднання з ботом");$("fList").innerHTML='<div class="skel"></div><div class="skel"></div>';try{fRes=await api("/api/films/search?q="+encodeURIComponent(q))}catch(e){$("fList").innerHTML='<div class="card">Помилка пошуку</div>';return}
-  $("fList").innerHTML=(fRes.titles.length?fRes.titles.map(filmRow).join(""):"")+(fRes.free.length?`<div class="card"><h2>🏛 Дивитися безкоштовно<span class="sp">Internet Archive · суспільне надбання</span></h2>${fRes.free.map(a=>`<div class="row"><img src="${esc(a.thumb)}" style="width:64px;height:40px;object-fit:cover;border-radius:6px"><div class="grow"><b>${esc(a.title)}</b><div class="sub">${esc(a.year||"")}</div></div><button class="btn sm" data-arch="${esc(a.id)}">▶</button></div>`).join("")}</div>`:"")||'<div class="card muted">Нічого не знайдено</div>'}
 $("fGo").onclick=()=>{const q=$("fQ").value.trim();if(q)fSearch(q)};$("fQ").addEventListener("keydown",e=>{if(e.key==="Enter")$("fGo").click()});
 async function ytSearchPlay(q){document.querySelector('#mTabs [data-m="yt"]').click();$("ytQ").value=q;ytChip="";ytChips();ytSkel();
   try{const r=await api("/api/yt/search?q="+encodeURIComponent(q));renderYtList(r.items,"🔎 "+q);if(r.items[0])ytPlay(r.items[0])}catch(e){renderYtList([],"⚠️ Помилка пошуку")}}
@@ -744,7 +761,10 @@ function filmSheet(f){const m=fMem.find(x=>x.id===f.id)||{};const tq=encodeURICo
    <div class="muted small" style="margin:12px 0 6px">Мій список</div><div class="btns"><button class="btn ${m.status==="want"?"pri":""}" data-fst="want">🔖 Хочу</button><button class="btn ${m.status==="seen"?"pri":""}" data-fst="seen">✅ Переглянув</button>${m.status?'<button class="btn" data-fst="">🗑</button>':""}</div>
    ${m.status==="seen"?`<div class="btns" style="margin-top:8px">${[1,2,3,4,5].map(r=>`<button class="btn sm" data-frate="${r}" style="${m.rate>=r?"background:var(--warn);color:#111":""}">⭐</button>`).join("")}</div>`:""}`;
   $("sheet").dataset.film=JSON.stringify(f)}
-document.addEventListener("click",async e=>{const c=e.target.closest("[data-fc]");if(c)fChipsRender(c.dataset.fc);
+document.addEventListener("click",async e=>{const cc=e.target.closest("[data-cin]");if(cc){const i=+cc.dataset.cin;const m=i>=0?cin[i]:null;
+    if(m)cinPlay(m.vid?{...m,id:m.vid}:m);else{const x=fMem.find(y=>y.src&&cc.querySelector(".vt").textContent===y.title);if(x)cinPlay({...x,id:x.vid})}return}
+  const cs=e.target.closest("[data-cst]");if(cs&&fCur){fMem=await mem.put("films",{id:fCur.src+":"+fCur.id,src:fCur.src,vid:fCur.id,title:fCur.title,year:fCur.year,thumb:fCur.thumb,by:fCur.by,status:cs.dataset.cst});toast(cs.dataset.cst==="seen"?"✅ Позначено як переглянуте":"🔖 Додано в «Хочу»")}
+  const c=e.target.closest("[data-fc]");if(c)fChipsRender(c.dataset.fc);
   const f=e.target.closest("[data-film]");if(f){const it=fRes.titles.concat(fMem).find(x=>x.id===f.dataset.film);if(it)filmSheet(it)}
   const a=e.target.closest("[data-arch]");if(a){$("fPlayerBox").style.display="block";$("fPlayerBox").innerHTML=`<div class="player"><iframe src="https://archive.org/embed/${esc(a.dataset.arch)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div><button class="btn sm" id="fClose">✕ Закрити</button>`;window.scrollTo({top:0,behavior:"smooth"})}
   if(e.target.closest("#fClose")){$("fPlayerBox").style.display="none";$("fPlayerBox").innerHTML=""}
