@@ -448,7 +448,8 @@ function confetti(){const cols=["#7c5cff","#22d3ee","#fbbf24","#34d399","#fb7185
   document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}}
 
 // ---------- send results to bot ----------
-const API=(location.hash.match(/api=([^&]+)/)||[])[1]||sessionStorage.getItem("api")||"";
+let API=(location.hash.match(/api=([^&]+)/)||[])[1]||sessionStorage.getItem("api")||"";
+fetch("api.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d.api&&d.api!==API){API=d.api;sessionStorage.setItem("api",API)}}).catch(()=>{});
 if(API)sessionStorage.setItem("api",API);
 document.getElementById("hubLink").href="index.html"+(API?"#api="+API:"");
 async function apiSave(){if(!API||!tg||!tg.initData)return false;const p=S.pending;if(!p.length)return true;

@@ -307,7 +307,7 @@ const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#0b1020");tg.setBackgroundColor("#0b1020")}catch(e){}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const API=(location.hash.match(/api=([^&]+)/)||[])[1]||sessionStorage.getItem("api")||"";
+let API=(location.hash.match(/api=([^&]+)/)||[])[1]||sessionStorage.getItem("api")||"";
 if(API)sessionStorage.setItem("api",API);
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2400)}
 function haptic(k){try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(k||"light")}catch(e){}}
@@ -330,10 +330,13 @@ async function api(path,data){
 }
 function setConn(ok,msg){online=ok;$("conn").innerHTML=`<span class="dot ${ok?"on":"off"}"></span>${ok?"онлайн":"офлайн"}`;
   $("offline").style.display=ok?"none":"block";if(!ok)$("offline").innerHTML=msg}
-async function ping(){
+async function discoverApi(){try{const r=await fetch("api.json?t="+Date.now(),{cache:"no-store"});const d=await r.json();
+  if(d.api&&d.api!==API){API=d.api;sessionStorage.setItem("api",API);return true}}catch(e){}return false}
+async function ping(retry){
+  if(!API&&!retry&&await discoverApi())return ping(true);
   if(!API){setConn(false,"⚠️ Відкрий застосунок кнопкою <b>📱 Мій хаб</b> у чаті з ботом — так він отримає доступ до твоїх даних. Книги, відео, цитати та тренажер працюють і без цього.");return false}
   try{await api("/api/dashboard").then(renderHome);setConn(true);loadPower();return true}
-  catch(e){setConn(false,e.message==="auth"?"🔒 Доступ лише з твого Telegram-акаунта.":"😴 Бот зараз недоступний (Mac спить або бот вимкнений). Офлайн-розділи працюють.");return false}
+  catch(e){if(!retry&&e.message!=="auth"&&await discoverApi())return ping(true);setConn(false,e.message==="auth"?"🔒 Доступ лише з твого Telegram-акаунта.":"😴 Бот зараз недоступний (Mac спить або бот вимкнений). Офлайн-розділи працюють.");return false}
 }
 
 // ---------- navigation ----------
