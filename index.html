@@ -173,6 +173,11 @@ nav button.on{color:var(--fg)}nav button.on .ic{stroke-width:2}
 .qbox{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--muted);display:grid;place-items:center;flex:none;font-size:12px;color:var(--oninv)}.qbox.on{background:var(--fg);border-color:var(--fg)}
 .editor{display:block;width:100%;min-height:260px;border:0!important;border-radius:0!important;background:var(--card)!important;font:13px/1.55 ui-monospace,"SF Mono",Menlo,monospace!important;padding:14px!important;tab-size:2;white-space:pre;overflow:auto;resize:vertical}
 pre.code{font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre;margin:8px 0}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.ach{border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--muted);font-size:11.5px;display:flex;flex-direction:column;gap:2px}.ach b{font-size:13px;color:var(--muted);font-weight:600}
+.ach.on{border-color:var(--fg)}.ach.on b{color:var(--fg)}.ach-i{margin-bottom:4px}.ach.on .ach-i{color:var(--warn)}
+.selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:90;display:none;align-items:center;gap:8px;background:var(--inv);color:var(--oninv);border-radius:12px;padding:6px 6px 6px 12px;max-width:92%;font-size:14px}
+.selbar.on{display:flex}.selbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}.selbar button{background:transparent;color:var(--oninv);border:1px solid color-mix(in srgb,var(--oninv) 30%,transparent);border-radius:9px;padding:6px 10px;font-weight:600;font-size:13px}
 @media(max-width:600px){.grid4{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.app{padding:14px 14px 104px}}
 </style>
 </head>
@@ -391,7 +396,7 @@ pre.code{font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:var(-
 <div class="toast" id="toast"></div>
 <div class="sheet" id="sheet"><div class="panel"><div class="ph"><b id="sheetTitle"></b><button class="btn sm" id="sheetClose">✕</button></div><div id="sheetBody"></div></div></div>
 <div class="reader" id="reader"><div class="rbar"><button id="rClose">←</button><div class="rtitle" id="rTitle"></div><button id="rToc">☰</button><button id="rBm">🔖</button><button id="rAa">Aa</button></div>
-  <div id="rView"></div><div class="rfoot" id="rFoot"><button id="rPrev">‹</button><input type="range" id="rSlider" min="0" max="1000" value="0"><span id="rPct" class="small">0%</span><button id="rNext">›</button></div><div class="rpanel" id="rPanel"></div></div>
+  <div id="rView"></div><div class="rfoot" id="rFoot"><button id="rPrev">‹</button><input type="range" id="rSlider" min="0" max="1000" value="0"><span id="rPct" class="small">0%</span><button id="rNext">›</button></div><div class="rpanel" id="rPanel"></div><div class="selbar" id="selBar"><b id="selTxt"></b><button id="selAdd">+ У словник</button><button id="selSay">🔊</button><button id="selX">✕</button></div></div>
 
 <script>
 "use strict";
@@ -499,7 +504,7 @@ const EM={"🏠":"home","🎓":"cap","🎬":"media","▶️":"play","▶":"play"
 const icSvg=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||""}</svg>`;
 const icEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const ICRE=new RegExp("(?:"+Object.keys(EM).sort((a,b)=>b.length-a.length).map(icEsc).join("|")+"|\\p{Extended_Pictographic}(?:\\u200D\\p{Extended_Pictographic})*|\\p{Regional_Indicator}{2})\\uFE0F?","gu");
-const IC_OK="button,h2,nav,.sub,.vs,.pill,.muted,.toast,.small,.set,.pwbig,.stat,.t,.offline,.chip,label.btn,.rbar,.rfoot,.mini,.sp,.ph,.habit .st,.yterr,.badge,.tlh,.wlog,.pwh,.au,.score,header";
+const IC_OK=".ach-i,button,h2,nav,.sub,.vs,.pill,.muted,.toast,.small,.set,.pwbig,.stat,.t,.offline,.chip,label.btn,.rbar,.rfoot,.mini,.sp,.ph,.habit .st,.yterr,.badge,.tlh,.wlog,.pwh,.au,.score,header";
 const IC_NO="#chat,#dBody,.idea,#quote,#qBig,#qList,#mailBody,#jList,#addRes,.vt,#rView,#miniTitle,textarea,input,select,option,script,style,svg,.msg,.nm,.rtitle,.scnow b,[data-noic]";
 const IC_STRIP=".tabs,.set label,.pill,select";
 const icTpl=document.createElement("template");
@@ -861,6 +866,9 @@ let xpPrevLevel=+localStorage.getItem("xp_level")||0;
 function renderXp(){const x=xpData;if(!x)return;const p=x.today/x.goal;
   if(xpPrevLevel&&x.level>xpPrevLevel){toast(`Новий рівень ${x.level} — ${x.title}!`);try{tg.HapticFeedback.notificationOccurred("success")}catch(e){}}
   xpPrevLevel=x.level;localStorage.setItem("xp_level",x.level);
+  const got=(x.achievements||[]).filter(a=>a.done).map(a=>a.id),seen=JSON.parse(localStorage.getItem("ach_seen")||"null");
+  if(seen){const fresh=(x.achievements||[]).filter(a=>a.done&&!seen.includes(a.id));if(fresh.length){setTimeout(()=>toast("Досягнення: "+fresh.map(a=>a.title).join(", ")),900);try{tg.HapticFeedback.notificationOccurred("success")}catch(e){}}}
+  localStorage.setItem("ach_seen",JSON.stringify(got));
   $("xpCard").innerHTML=`<div style="display:flex;align-items:center;gap:14px">
     <div style="position:relative;width:64px;height:64px;flex:none">${ring(p,64,5)}<div style="position:absolute;inset:0;display:grid;place-items:center"><b style="font-size:20px">${x.level}</b></div></div>
     <div style="flex:1;min-width:0"><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:16px">${esc(x.title)}</b><span class="muted small">рівень ${x.level}</span></div>
@@ -877,6 +885,8 @@ document.addEventListener("click",e=>{if(!e.target.closest("#xpMore")||!xpData)r
   $("sheetBody").innerHTML=`<div class="grid3" style="margin:6px 0 14px"><div class="stat"><b>${x.total}</b><span>XP усього</span></div><div class="stat"><b>${x.level}</b><span>рівень</span></div><div class="stat"><b>${x.streak}</b><span>днів поспіль</span></div></div>
     <div class="muted small" style="margin-bottom:6px">Сьогодні</div>${Object.entries(x.parts).map(([k,v])=>`<div class="set"><label>${esc(k)}</label><b>+${v}</b></div>`).join("")||'<div class="muted">Ще нічого — почни з будь-якого квесту</div>'}
     <div class="muted small" style="margin:16px 0 8px">14 днів · пунктир — денна ціль</div><div class="chart" style="position:relative">${x.history.map(h=>`<div style="height:${100*h.xp/mx}%;${h.xp>=x.goal?"":"opacity:.35"}"><span>${h.d.slice(8)}</span></div>`).join("")}<i style="position:absolute;left:0;right:0;bottom:${100*x.goal/mx}%;border-top:1px dashed var(--muted)"></i></div><div style="height:22px"></div>
+    <div class="muted small" style="margin-bottom:8px">Досягнення · ${(x.achievements||[]).filter(a=>a.done).length}/${(x.achievements||[]).length}</div>
+    <div class="achs">${(x.achievements||[]).map(a=>`<div class="ach ${a.done?"on":""}"><div class="ach-i">${a.done?"⭐":"🔒"}</div><b>${esc(a.title)}</b><span>${esc(a.desc)}</span>${a.done?"":`<div class="bar" style="height:3px;margin-top:6px"><i style="width:${100*a.value/a.target}%"></i></div><span>${a.value}/${a.target}</span>`}</div>`).join("")}</div><div style="height:16px"></div>
     <div class="muted small">Як заробляти XP: вода (5 за 250 мл), звички (15), слова (2 за повтор), навчання й фокус (1 за хв), тренування (2 за хв), друк (10 за заїзд), настрій (10), щоденник (15) і бонуси за квести. Стрік росте, коли набираєш денну ціль.</div>`});
 
 // ---------- MCQ runner (grammar exercises, code quizzes) ----------
@@ -1341,12 +1351,18 @@ async function openBook(item){rItem={...(readerMem.find(x=>x.id===item.id)||{}),
   rRend.hooks.content.register(c=>{let x0=null;c.document.addEventListener("touchstart",e=>{x0=e.changedTouches[0].clientX},{passive:true});
     c.document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)dx<0?rRend.next():rRend.prev();x0=null},{passive:true});
     c.document.addEventListener("keydown",rKeys)});
+  rRend.on("selected",(cfi,contents)=>{const t=String(contents.window.getSelection()||"").trim().replace(/\s+/g," ").replace(/^[^\p{L}]+|[^\p{L}]+$/gu,"");
+    if(!t||t.length>40||t.split(" ").length>4){$("selBar").classList.remove("on");return}$("selTxt").textContent=t;$("selBar").classList.add("on")});
   await rRend.display(rItem.cfi||undefined);
   rRend.on("relocated",loc=>{rItem.cfi=loc.start.cfi;const p=rBook.locations.length()?rBook.locations.percentageFromCfi(rItem.cfi):(loc.start.percentage||0);if(p)rItem.pct=p;
     $("rPct").textContent=Math.round((rItem.pct||0)*100)+"%";$("rSlider").value=Math.round((rItem.pct||0)*1000);clearTimeout(rSaveT);rSaveT=setTimeout(()=>mem.put("reader",rItem),1200)});
   rBook.ready.then(()=>rBook.locations.generate(1600)).then(()=>{if(rItem.cfi){rItem.pct=rBook.locations.percentageFromCfi(rItem.cfi);$("rPct").textContent=Math.round(rItem.pct*100)+"%"}});
   if(rItem.src==="up")rBook.loaded.metadata.then(m=>{if(m.title){rItem.title=m.title;rItem.author=m.creator||rItem.author;$("rTitle").textContent=m.title}});
   mem.put("reader",rItem)}
+document.addEventListener("click",async e=>{if(e.target.closest("#selX"))$("selBar").classList.remove("on");
+  if(e.target.closest("#selSay"))speak($("selTxt").textContent,/[äöüß]/i.test($("selTxt").textContent)?"de":"en");
+  if(e.target.closest("#selAdd")){const t=$("selTxt").textContent;$("selBar").classList.remove("on");if(!online)return toast("Потрібне з'єднання з ботом");toast("AI перекладає «"+t+"»…");
+    try{const r=await api("/api/langs/add",{text:t});lwords={};toast(r.result.replace(/[*_]/g,"").split("\n")[0])}catch(er){toast("Не вдалося додати")}}});
 function rKeys(e){if(!rRend)return;if(e.key==="ArrowRight")rRend.next();if(e.key==="ArrowLeft")rRend.prev()}
 document.addEventListener("keydown",e=>{if($("reader").classList.contains("on"))rKeys(e)});
 function closeReader(){$("reader").classList.remove("on");if(rItem)mem.put("reader",rItem);renderBooks()}
