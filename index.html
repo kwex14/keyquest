@@ -170,6 +170,9 @@ nav button.on{color:var(--fg)}nav button.on .ic{stroke-width:2}
 #rView{flex:1;min-height:0;padding:0 14px}
 .rfoot{display:flex;align-items:center;gap:10px;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}.rfoot button{display:inline-grid;place-items:center;width:40px;height:36px;color:inherit}.rfoot input{flex:1}
 .rpanel{position:absolute;right:10px;top:56px;width:min(340px,92vw);max-height:65vh;overflow-y:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px;display:none;z-index:2}.rpanel.on{display:block}
+.qbox{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--muted);display:grid;place-items:center;flex:none;font-size:12px;color:var(--oninv)}.qbox.on{background:var(--fg);border-color:var(--fg)}
+.editor{display:block;width:100%;min-height:260px;border:0!important;border-radius:0!important;background:var(--card)!important;font:13px/1.55 ui-monospace,"SF Mono",Menlo,monospace!important;padding:14px!important;tab-size:2;white-space:pre;overflow:auto;resize:vertical}
+pre.code{font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre;margin:8px 0}
 @media(max-width:600px){.grid4{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.app{padding:14px 14px 104px}}
 </style>
 </head>
@@ -181,10 +184,11 @@ nav button.on{color:var(--fg)}nav button.on .ic{stroke-width:2}
   <!-- HOME -->
   <section class="view on" id="v-home">
     <div class="quote" id="quote"><div class="skel"></div></div>
+    <div class="card" id="xpCard"><div class="skel"></div><div class="skel"></div></div>
     <div class="card" id="powerCard"><h2>💡 Світло<span class="sp"><span id="pwUpd"></span> <button class="btn sm gear" data-cfg="power">⚙️</button></span></h2><div id="pwNow"><div class="skel"></div></div><div id="pwDays"></div></div>
     <div class="grid4" id="homeStats"></div>
-    <div class="card" style="margin-top:12px"><h2>💡 <span data-i="idea">Ідея дня</span><span class="sp"><button class="btn sm" id="ideaNew">🔁</button> <button class="btn sm gear" data-cfg="idea">⚙️</button></span></h2><div class="idea" id="idea"><div class="skel"></div></div></div>
-    <div class="card"><h2>🎓 <span data-i="today_lessons">Сьогодні в КПІ</span><span class="sp"><span id="weekLbl"></span> <button class="btn sm gear" data-cfg="kpi">⚙️</button></span></h2><div id="homeLessons"></div></div>
+    <div class="card" id="ideaCard" style="margin-top:12px"><h2>💡 <span data-i="idea">Ідея дня</span><span class="sp"><button class="btn sm" id="ideaNew">🔁</button> <button class="btn sm gear" data-cfg="idea">⚙️</button></span></h2><div class="idea" id="idea"><div class="skel"></div></div></div>
+    <div class="card" id="kpiCard"><h2>🎓 <span data-i="today_lessons">Сьогодні в КПІ</span><span class="sp"><span id="weekLbl"></span> <button class="btn sm gear" data-cfg="kpi">⚙️</button></span></h2><div id="homeLessons"></div></div>
     <div class="grid2">
       <div class="card"><h2>💧 Вода<span class="sp"><button class="btn sm gear" data-cfg="water">⚙️</button></span></h2><div class="water"><div class="glass"><i id="glassFill" style="height:0"></i></div>
         <div><b id="waterTxt" style="font-size:22px">0</b><div class="muted small" id="waterGoal"></div>
@@ -192,7 +196,7 @@ nav button.on{color:var(--fg)}nav button.on .ic{stroke-width:2}
       <div class="card"><h2>🙂 <span data-i="mood">Настрій</span><span class="sp"><button class="btn sm gear" data-cfg="mood">⚙️</button></span></h2><div id="moodBtns"></div><div class="muted small" id="moodTxt" style="margin-top:8px"></div></div>
     </div>
     <div class="card"><h2>✅ <span data-i="habits">Звички</span><span class="sp"><span id="habitsCnt"></span> <button class="btn sm gear" data-cfg="habits">⚙️</button></span></h2><div id="homeHabits"></div></div>
-    <div class="card"><h2>🎯 <span data-i="goals">Цілі</span></h2><div id="homeGoals"></div></div>
+    <div class="card" id="goalsCard"><h2>🎯 <span data-i="goals">Цілі</span></h2><div id="homeGoals"></div></div>
   </section>
 
   <!-- KPI -->
@@ -212,25 +216,28 @@ nav button.on{color:var(--fg)}nav button.on .ic{stroke-width:2}
       <div class="inrow" style="margin-top:10px"><input type="number" step="0.1" id="kg" placeholder="Вага, кг"><button class="btn" id="kgSave">⚖️ Зберегти</button></div>
       <div class="inrow" style="margin-top:8px"><input type="text" id="wo" placeholder="Тренування: біг 5 км 30 хв"><button class="btn" id="woSave">🏋️ Додати</button></div>
     </div>
-    <div class="card"><h2>🏋️ Останні тренування</h2><div id="hWorkouts"></div></div>
+    <div class="card"><h2>🏋️ Тренування<span class="sp"><button class="btn sm pri" data-go="train">▶ Почати</button></span></h2><div class="muted small" style="margin-bottom:6px">7 програм з таймером і голосовими підказками</div><div id="hWorkouts"></div></div>
     <div class="card"><h2>💊 Таблетки</h2><div id="hPills"></div><div class="muted small">Додати/видалити — у боті: Здоров'я → Таблетки</div></div>
   </section>
 
   <!-- LANGS -->
   <section class="view" id="v-langs">
-    <div class="tabs" id="langTabs"><button data-l="en" class="on">🇬🇧 English</button><button data-l="de">🇩🇪 Deutsch</button><button class="gear" data-cfg="langs">⚙️</button></div>
+    <div class="tabs" id="langTabs"><button data-l="en" class="on">English</button><button data-l="de">Deutsch</button><button class="gear" data-cfg="langs">⚙️</button></div>
     <div class="grid3" id="lStats"></div>
     <div style="height:12px"></div>
+    <div class="tabs" id="lModes"><button data-lm="cards" class="on">Картки</button><button data-lm="quiz">Квіз</button><button data-lm="write">Письмо</button><button data-lm="listen">На слух</button><button data-lm="grammar">Граматика</button><button data-lm="dict">Словник</button></div>
     <div id="cardArea"></div>
-    <div class="card"><h2>➕ Нові слова</h2><textarea id="newWords" placeholder="Кожне слово з нового рядка — AI сам додасть переклад і приклад"></textarea>
+    <div class="card" id="addWordsCard"><h2>➕ Нові слова</h2><textarea id="newWords" placeholder="Кожне слово з нового рядка — AI сам додасть переклад і приклад"></textarea>
       <div class="btns" style="margin-top:8px"><button class="btn pri" id="addWords">Додати</button></div><div id="addRes" class="small" style="margin-top:8px;white-space:pre-wrap"></div></div>
-    <div class="card"><h2>💬 Практика з AI</h2><div class="btns"><button class="btn" data-persona-chat="en">🇬🇧 Розмова EN</button><button class="btn" data-persona-chat="de">🇩🇪 Gespräch DE</button></div></div>
+    <div class="card"><h2>💬 Практика з AI</h2><div class="btns"><button class="btn" data-persona-chat="en">Розмова EN</button><button class="btn" data-persona-chat="de">Gespräch DE</button></div></div>
   </section>
 
   <!-- MORE -->
   <section class="view" id="v-more">
     <div class="more">
-      <button class="tile" data-open="typing"><span class="e">⌨️</span><b>Друк</b></button>
+      <button class="tile" data-open="typing"><span class="e">⌨️</span><b>Сліпий друк</b></button>
+      <button class="tile" data-go="code"><span class="e">⌨️</span><b>Кодинг</b></button>
+      <button class="tile" data-go="train"><span class="e">🏋️</span><b>Тренування</b></button>
       <button class="tile" data-go="focus"><span class="e">⏱</span><b>Фокус-таймер</b></button>
       <button class="tile" data-go="growth"><span class="e">🚀</span><b>Ріст і код</b></button>
       <button class="tile" data-go="books"><span class="e">📚</span><b>Книги</b></button>
@@ -257,9 +264,28 @@ nav button.on{color:var(--fg)}nav button.on .ic{stroke-width:2}
     <div class="card"><h2>📊 Сьогодні</h2><div id="fcStats" class="muted small">Ще не було фокус-сесій</div></div>
   </section>
 
+  <!-- CODE -->
+  <section class="view" id="v-code">
+    <button class="btn sm" data-go="more">← Ще</button><div style="height:10px"></div>
+    <div style="display:flex;gap:6px;align-items:flex-start"><div class="tabs" id="cModes" style="flex:1"><button data-cm="task" class="on">Задача дня</button><button data-cm="quiz">Квіз</button><button data-cm="play">Пісочниця JS</button></div><button class="btn sm gear" data-cfg="code">⚙️</button></div>
+    <div id="cBody"></div>
+  </section>
+
+  <!-- TRAINING -->
+  <section class="view" id="v-train">
+    <button class="btn sm" data-go="health">← Здоров'я</button><div style="height:10px"></div>
+    <div id="trSession" style="display:none"></div>
+    <div id="trHome">
+      <div class="grid3" id="trStats"></div><div style="height:12px"></div>
+      <div class="card"><h2>🏋️ Програми<span class="sp"><button class="btn sm gear" data-cfg="train">⚙️</button></span></h2><div id="trList"></div></div>
+      <div class="card"><h2>📅 Останні тренування</h2><div id="trLog"></div></div>
+    </div>
+  </section>
+
   <!-- GROWTH -->
   <section class="view" id="v-growth">
     <button class="btn sm" data-go="more">← Ще</button><div style="height:10px"></div>
+    <div class="btns" style="margin-bottom:12px"><button class="btn" data-go="code">⌨️ Задача дня з кодингу</button><button class="btn" data-go="focus">⏱ Фокус-таймер</button></div>
     <div class="card"><h2>⏱ Скіли цього тижня</h2><div id="gSkills"></div></div>
     <div class="card"><h2>🎯 Цілі</h2><div id="gGoals"></div>
       <div class="inrow" style="margin-top:10px"><input type="text" id="goalNew" placeholder="Нова ціль (напр. Німецька A2)"><button class="btn" id="goalAdd">➕</button></div></div>
@@ -375,7 +401,7 @@ function applyTheme(){const t=localStorage.getItem("theme")||"auto";const sys=tg
   document.documentElement.classList.toggle("light",t==="light"||(t==="auto"&&sys==="light"));
   const bg=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();try{tg.setHeaderColor(bg);tg.setBackgroundColor(bg);tg.setBottomBarColor&&tg.setBottomBarColor(bg)}catch(e){}}
 applyTheme();try{tg&&tg.onEvent("themeChanged",applyTheme)}catch(e){}
-document.addEventListener("DOMContentLoaded",()=>{const d=new Date().toLocaleDateString("uk-UA",{weekday:"long",day:"numeric",month:"long"});$("today").textContent=d[0].toUpperCase()+d.slice(1)});
+document.addEventListener("DOMContentLoaded",()=>{try{applyLocal()}catch(e){}const d=new Date().toLocaleDateString("uk-UA",{weekday:"long",day:"numeric",month:"long"});$("today").textContent=d[0].toUpperCase()+d.slice(1)});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // ---------- ICONS (hand-drawn line set; replaces emoji in UI chrome) ----------
@@ -493,7 +519,7 @@ icWalk(document.body);
 let API=(location.hash.match(/api=([^&]+)/)||[])[1]||sessionStorage.getItem("api")||"";
 if(API)sessionStorage.setItem("api",API);
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2400)}
-function haptic(k){try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(k||"light")}catch(e){}}
+function haptic(k){if(localStorage.getItem("ls_haptic")==="0")return;try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(k||"light")}catch(e){}}
 function openLink(u){if(tg&&tg.openLink)tg.openLink(u);else window.open(u,"_blank")}
 document.addEventListener("click",e=>{const l=e.target.closest("[data-link]");if(l)openLink(l.dataset.link)});
 
@@ -518,7 +544,8 @@ async function discoverApi(){try{const r=await fetch("api.json?t="+Date.now(),{c
 async function ping(retry){
   if(!API&&!retry&&await discoverApi())return ping(true);
   if(!API){setConn(false,"⚠️ Відкрий застосунок кнопкою <b>📱 Мій хаб</b> у чаті з ботом — так він отримає доступ до твоїх даних. Книги, відео, цитати та тренажер працюють і без цього.");return false}
-  try{await api("/api/dashboard").then(renderHome);setConn(true);loadPower();return true}
+  try{await api("/api/dashboard").then(renderHome);setConn(true);loadPower();loadXp();
+    if(!window.__started){window.__started=1;const st=LS("start");if(st&&st!=="home"&&$("v-"+st))go(st)}return true}
   catch(e){if(!retry&&e.message!=="auth"&&await discoverApi())return ping(true);setConn(false,e.message==="auth"?"🔒 Доступ лише з твого Telegram-акаунта.":"😴 Бот зараз недоступний (Mac спить або бот вимкнений). Офлайн-розділи працюють.");return false}
 }
 
@@ -528,10 +555,10 @@ function go(v){cur=v;setTimeout(()=>typeof miniUpdate==="function"&&miniUpdate()
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v||(!["home","kpi","health","langs","media"].includes(v)&&b.dataset.go==="more")));
   window.scrollTo(0,0);haptic();if(tg&&tg.BackButton){v==="home"?tg.BackButton.hide():tg.BackButton.show()}
   ({home:()=>online&&loadHome(),media:loadMedia,kpi:loadKpi,health:loadHealth,langs:loadLangs,growth:loadGrowth,books:renderBooks,
-    quotes:renderQuotes,focus:loadFocus,news:loadNews,mail:loadMail,ai:renderAi,notes:loadNotes,settings:loadSettings}[v]||(()=>{}))()}
+    quotes:renderQuotes,focus:loadFocus,code:loadCode,train:loadTrain,news:loadNews,mail:loadMail,ai:renderAi,notes:loadNotes,settings:loadSettings}[v]||(()=>{}))()}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);
   const o=e.target.closest("[data-open]");if(o)location.href="typing.html"+(API?"#api="+API:"")});
-if(tg&&tg.BackButton)tg.BackButton.onClick(()=>{if($("reader").classList.contains("on"))return closeReader();if($("sheet").classList.contains("on"))return closeSheet();go(["focus","growth","books","quotes","news","mail","ai","notes","settings"].includes(cur)?"more":"home")});
+if(tg&&tg.BackButton)tg.BackButton.onClick(()=>{if($("reader").classList.contains("on"))return closeReader();if($("sheet").classList.contains("on"))return closeSheet();if(cur==="train")return go("health");go(["focus","code","growth","books","quotes","news","mail","ai","notes","settings"].includes(cur)?"more":"home")});
 
 // ---------- QUOTES (offline) ----------
 const QUOTES=[["Єдиний спосіб робити велику роботу — любити те, що ти робиш.","Стів Джобс"],["Не бійся рухатися повільно, бійся стояти на місці.","Китайське прислів'я"],["Освіта — найпотужніша зброя, якою можна змінити світ.","Нельсон Мандела"],["Борітеся — поборете!","Тарас Шевченко"],["Учітеся, читайте, і чужому научайтесь, й свого не цурайтесь.","Тарас Шевченко"],["Без надії сподіваюсь!","Леся Українка"],["Життя — як їзда на велосипеді: щоб тримати рівновагу, треба рухатися.","Альберт Ейнштейн"],["Уява важливіша за знання.","Альберт Ейнштейн"],["Найкращий час посадити дерево був 20 років тому. Наступний найкращий — сьогодні.","Китайське прислів'я"],["Знання — сила.","Френсіс Бекон"],["Talk is cheap. Show me the code.","Лінус Торвальдс"],["Спершу зроби, щоб працювало. Потім — щоб правильно. Потім — щоб швидко.","Кент Бек"],["Будь-хто напише код, який зрозуміє комп'ютер. Хороші програмісти пишуть код, який зрозуміють люди.","Мартін Фаулер"],["Дисципліна — це міст між цілями і досягненнями.","Джим Рон"],["Мотивація допомагає почати. Звичка допомагає продовжувати.","Джим Рюн"],["Межі моєї мови означають межі мого світу.","Людвіг Вітгенштайн"],["Сміливість — це не відсутність страху, а перемога над ним.","Нельсон Мандела"],["Подорож у тисячу лі починається з першого кроку.","Лао-цзи"],["Не рахуй дні — зроби так, щоб дні рахувалися.","Мухаммед Алі"],["Роби, що можеш, з тим, що маєш, там, де ти є.","Теодор Рузвельт"],["Фокус — це вміння сказати «ні».","Стів Джобс"],["Stay hungry. Stay foolish.","Стів Джобс"],["Маленькі щоденні покращення з часом дають приголомшливі результати.","Робін Шарма"],["Не треба бути великим, щоб почати, але треба почати, щоб стати великим.","Зіг Зіглар"],["Читання для розуму — те саме, що фізичні вправи для тіла.","Джозеф Аддісон"],["Ми страждаємо частіше в уяві, ніж у реальності.","Сенека"],["Поки ми відкладаємо, життя минає.","Сенека"],["Щастя твого життя залежить від якості твоїх думок.","Марк Аврелій"],["Хто має «навіщо» жити, витримає майже будь-яке «як».","Фрідріх Ніцше"],["Немає нічого практичнішого за хорошу теорію.","Курт Левін"]];
@@ -614,17 +641,18 @@ $("woSave").onclick=async()=>{const t=$("wo").value.trim();if(!t)return;const m=
 
 // ---------- LANGS ----------
 let lang="en",ldata=null;
-document.querySelectorAll("#langTabs button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;document.querySelectorAll("#langTabs button").forEach(x=>x.classList.toggle("on",x===b));renderLangs()});
-async function loadLangs(){if(!online){$("cardArea").innerHTML='<div class="card muted">Потрібне з\'єднання з ботом</div>';return}try{ldata=await api("/api/langs");renderLangs()}catch(e){}}
-function renderLangs(){if(!ldata)return;const L=ldata[lang],s=L.stats;
-  $("lStats").innerHTML=[["✅",s.learned,"вивчено"],["🔁",s.due,"на повтор"],["🆕",s.new,"нових"]].map(x=>`<div class="stat"><b>${x[0]} ${x[1]}</b><span>${x[2]}</span></div>`).join("");
-  const c=L.card;$("cardArea").innerHTML=c?`<div class="flash" id="flash"><div class="in"><div class="f"><span class="pill">${c.reps?"повторення":"нове слово"}</span><b style="margin-top:10px">${esc(c.word)}</b><i>торкнись, щоб перевернути</i></div>
-    <div class="bk"><b style="font-size:22px">${esc(c.translation)}</b><i>${esc(c.example||"")}</i></div></div></div>
+document.querySelectorAll("#langTabs button[data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;document.querySelectorAll("#langTabs button[data-l]").forEach(x=>x.classList.toggle("on",x===b));if(ldata)renderStats();renderMode()});
+async function loadLangs(){if(!online){$("cardArea").innerHTML='<div class="card muted">Потрібне з\'єднання з ботом</div>';return}try{ldata=await api("/api/langs");renderStats();renderMode()}catch(e){}}
+function renderStats(){const s=ldata[lang].stats;$("lStats").innerHTML=[["✅",s.learned,"вивчено"],["🔁",s.due,"на повтор"],["🆕",s.new,"нових"]].map(x=>`<div class="stat"><b>${x[0]} ${x[1]}</b><span>${x[2]}</span></div>`).join("")}
+function renderLangs(){if(!ldata)return;const L=ldata[lang],s=L.stats;renderStats();
+  const c=L.card,rev=c&&(LS("dir")==="bw"||(LS("dir")==="mix"&&c.id%2));const front=c?(rev?c.translation:c.word):"",back=c?(rev?c.word:c.translation):"";
+  $("cardArea").innerHTML=c?`<div class="flash" id="flash"><div class="in"><div class="f"><span class="pill">${c.reps?"повторення":"нове слово"}</span><b style="margin-top:10px">${esc(front)}</b><i>торкнись, щоб перевернути · пробіл</i></div>
+    <div class="bk"><b style="font-size:22px">${esc(back)}</b><i>${esc(c.example||"")}</i></div></div></div><div class="btns" style="justify-content:center;margin:-4px 0 10px">${sayBtn(c.word)}${c.example?`<button class="btn sm ghost" data-say="${esc(c.example)}">Приклад</button>`:""}</div>
     <div class="rate"><button data-q="1" style="color:var(--err)">Не знав</button><button data-q="3" style="color:var(--warn)">Важко</button><button data-q="4">Знав</button><button data-q="5" style="color:var(--ok)">Легко</button></div><div style="height:12px"></div>`
     :`<div class="card" style="text-align:center"><div style="font-size:40px">🎉</div><b>На сьогодні все!</b><div class="muted small">Пройдено: ${s.today}</div></div>`;
-  const f=$("flash");if(f)f.onclick=()=>{f.classList.toggle("flip");haptic()};
-  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=async()=>{haptic("medium");ldata=await api("/api/langs/rate",{id:c.id,q:+b.dataset.q});renderLangs()})}
-$("addWords").onclick=async()=>{const t=$("newWords").value.trim();if(!t||!online)return;$("addRes").textContent="🤖 Додаю…";try{const r=await api("/api/langs/add",{text:t});$("addRes").textContent=r.result.replace(/[*_]/g,"");$("newWords").value="";loadLangs()}catch(e){$("addRes").textContent="Помилка"}};
+  const f=$("flash");if(f)f.onclick=()=>{f.classList.toggle("flip");haptic();if(rev&&f.classList.contains("flip"))speak(c.word,lang)};if(c&&!rev&&LS("speak")==="1")setTimeout(()=>speak(c.word,lang),200);
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=async()=>{haptic("medium");ldata=await api("/api/langs/rate",{id:c.id,q:+b.dataset.q});renderLangs();xpSoon()})}
+$("addWords").onclick=async()=>{const t=$("newWords").value.trim();if(!t||!online)return;$("addRes").textContent="🤖 Додаю…";try{const r=await api("/api/langs/add",{text:t});$("addRes").textContent=r.result.replace(/[*_]/g,"");$("newWords").value="";lwords={};loadLangs()}catch(e){$("addRes").textContent="Помилка"}};
 document.addEventListener("click",e=>{const p=e.target.closest("[data-persona-chat]");if(p){persona=p.dataset.personaChat;chatHist=[];go("ai")}});
 
 // ---------- GROWTH ----------
@@ -708,7 +736,7 @@ $("jSave").onclick=async()=>{const t=$("jIn").value.trim();if(!t||!online)return
 function toastUndo(text,undo){const e=$("toast");e.innerHTML=`${esc(text)} <button class="btn sm" id="undoBtn" style="margin-left:8px">↩️ Скасувати</button>`;e.style.display="block";clearTimeout(e._t);
   e._t=setTimeout(()=>e.style.display="none",6000);
   $("undoBtn").onclick=async()=>{e.style.display="none";try{await api("/api/undo",undo);toast("↩️ Скасовано");haptic("medium");refreshAfterAct()}catch(er){toast("Не вийшло скасувати")}}}
-function refreshAfterAct(){api("/api/dashboard").then(renderHome).catch(()=>{});if(cur==="health")loadHealth()}
+function refreshAfterAct(){xpSoon();api("/api/dashboard").then(renderHome).catch(()=>{});if(cur==="health")loadHealth()}
 async function act(p,label){if(!online)return toast("Потрібне з'єднання з ботом");
   try{const r=await api("/api/action",p);refreshAfterAct();if(label){r.undo?toastUndo(label,r.undo):toast(label)}return r}catch(e){toast("Помилка: "+e.message)}}
 
@@ -723,7 +751,15 @@ const CFG={
  habits:{title:"✅ Звички",custom:"habits"},
  idea:{title:"💡 Ідея й цитата дня",f:[SW("notify.idea","💡 Надсилати ідею дня"),TM("kv.idea_time","Час ідеї"),SW("notify.morning","☀️ Ранковий бриф"),TM("times.morning_brief","Час брифу"),SW("notify.quote","💬 Цитата в ранковому брифі")]},
  kpi:{title:"🎓 КПІ",f:[NUM("pair_reminder_min","Нагадати до пари, хв",5),SW("notify.pairs","🔔 Нагадування про пари"),SW("notify.exams","📝 Нагадування про екзамени"),SW("notify.sync","🔄 Повідомляти про зміни в розкладі/Campus")]},
- langs:{title:"🌍 Мови",f:[NUM("new_words_per_day","Нових слів на день"),SW("notify.words","Нагадування повторити слова"),TM("kv.words_time","Час нагадування")]},
+ langs:{title:"🌍 Мови",f:[NUM("new_words_per_day","Нових слів на день"),SW("notify.words","Нагадування повторити слова"),TM("kv.words_time","Час нагадування"),
+   SEL("ls.dir","Напрям карток і квізу",{fw:"Слово → переклад",bw:"Переклад → слово",mix:"Змішано"}),SW("ls.speak","Озвучувати слово на картці автоматично"),
+   SEL("ls.tts_rate","Швидкість озвучки",{"0.7":"Повільно","0.9":"Нормально","1.1":"Швидко"}),SEL("ls.quiz_n","Питань у квізі",["10","15","20","30"])]},
+ xp:{title:"🎯 Рівень і квести",f:[SEL("ls.xp_goal","Денна ціль XP",["60","100","150","200","300"]),SW("ls.h_xp","Показувати на головній")]},
+ code:{title:"⌨️ Кодинг",f:[SEL("ls.code_track","Мова задач",{js:"JavaScript (з тестами)",python:"Python",sql:"SQL",n8n:"n8n"}),SEL("ls.code_level","Рівень",{"початківець":"Початківець","середній":"Середній","просунутий":"Просунутий"}),SW("ls.code_autolog","Записувати час у навичку після розв'язку")]},
+ train:{title:"🏋️ Тренування",f:[SEL("ls.tr_work","Робота, секунд",["20","30","40","45","60"]),SEL("ls.tr_rest","Відпочинок, секунд",["10","15","20","30","45"]),SEL("ls.tr_rounds","Кіл",["1","2","3","4"]),
+   SW("ls.tr_voice","Голосові підказки"),SW("ls.tr_beep","Звукові сигнали"),SEL("ls.tr_goal","Ціль на тиждень, хв",["60","90","120","150","200"])]},
+ app:{title:"📱 Застосунок",f:[SEL("ls.start","Стартовий екран",{home:"Головна",kpi:"КПІ",media:"Медіа",health:"Здоров'я",langs:"Мови",code:"Кодинг"}),SEL("ls.font","Розмір тексту",{"14":"Дрібний","15":"Звичайний","16":"Великий","17":"Дуже великий"}),SW("ls.haptic","Вібровідгук"),
+   SW("ls.h_quote","Головна: цитата"),SW("ls.h_power","Головна: світло"),SW("ls.h_idea","Головна: ідея дня"),SW("ls.h_kpi","Головна: пари"),SW("ls.h_goals","Головна: цілі")]},
  health:{title:"💪 Здоров'я",f:[SW("notify.sleep","😴 Нагадування лягати спати"),TM("times.sleep_time","Час сну"),SW("notify.pills","💊 Таблетки"),SW("notify.weekly","📊 Тижневий звіт (нд 20:30)")]},
  digest:{title:"📰 Дайджест каналів",f:[SW("notify.digest","Надсилати дайджест щодня"),TM("kv.digest_time","Час дайджесту")]},
  yt:{title:"▶️ YouTube",f:[SW("kv.yt_autoplay","Автовідтворення наступного відео"),TX("kv.yt_interests","Інтереси для «Для тебе» (через кому)","n8n, AI agents, English listening"),
@@ -733,10 +769,10 @@ const CFG={
  typing:{title:"⌨️ Друк",f:[SW("notify.typing","Нагадування потренуватись"),TM("kv.typing_time","Час нагадування")]},
  general:{title:"🔔 Загальне",f:[TM("quiet_from","🤫 Тиха година з"),TM("quiet_to","🤫 Тиха година до"),SEL("target","Куди слати сповіщення",{dm:"Особистий чат",forum:"Форум-група"}),SEL("lang","Мова інтерфейсу",{uk:"Українська",en:"English"})]},
 };
-function cfgGet(k){if(!sset)return "";const [a,b]=k.split(".");if(b===undefined)return sset[a];return (sset[a]||{})[b]}
+function cfgGet(k){if(k.startsWith("ls."))return LS(k.slice(3));if(!sset)return "";const [a,b]=k.split(".");if(b===undefined)return sset[a];return (sset[a]||{})[b]}
 function cfgPayload(k,v){const [a,b]=k.split(".");if(b===undefined)return {[a]:v};return {[a]:{[b]:v}}}
 function fieldHtml(f){const v=cfgGet(f.k);const id="cf_"+f.k.replace(/\W/g,"_");
-  if(f.t==="sw"){const on=f.k.startsWith("kv.")?String(v)==="1":!!v;return `<div class="set"><label for="${id}">${esc(f.label)}${f.note?`<div class="muted small">${esc(f.note)}</div>`:""}</label><label class="sw"><input type="checkbox" id="${id}" data-cf="${f.k}" data-t="sw" ${on?"checked":""}><span></span></label></div>`}
+  if(f.t==="sw"){const on=/^(kv|ls)\./.test(f.k)?String(v)==="1":!!v;return `<div class="set"><label for="${id}">${esc(f.label)}${f.note?`<div class="muted small">${esc(f.note)}</div>`:""}</label><label class="sw"><input type="checkbox" id="${id}" data-cf="${f.k}" data-t="sw" ${on?"checked":""}><span></span></label></div>`}
   if(f.t==="sel"){let o=f.opts;if(f.k==="ai_model")o=sset.models;if(f.k==="ai_persona")o=sset.personas;const ent=Array.isArray(o)?o.map(x=>[x,x]):Object.entries(o||{});
     return `<div class="set"><label for="${id}">${esc(f.label)}</label><select id="${id}" data-cf="${f.k}" data-t="sel">${ent.map(([a,b])=>`<option value="${esc(a)}" ${String(v)===String(a)?"selected":""}>${esc(b)}</option>`).join("")}</select></div>`}
   if(f.t==="num")return `<div class="set"><label for="${id}">${esc(f.label)}</label><input type="number" id="${id}" step="${f.step}" value="${esc(v)}" data-cf="${f.k}" data-t="num"></div>`;
@@ -745,12 +781,14 @@ function fieldHtml(f){const v=cfgGet(f.k);const id="cf_"+f.k.replace(/\W/g,"_");
 async function habitsCfgHtml(){const d=await api("/api/dashboard");return d.habits.map(h=>`<div class="set"><label>${esc(h.name)}</label><button class="btn sm" data-hdel="${h.id}">🗑</button></div>`).join("")+
   `<div class="inrow" style="margin-top:10px"><input type="text" id="habNew" placeholder="Нова звичка (напр. Читати 20 хв)"><button class="btn" id="habAdd">➕</button></div>`}
 async function cfgBody(name){const c=CFG[name];if(c.custom==="habits")return await habitsCfgHtml();return c.f.map(fieldHtml).join("")}
-async function openCfg(name){if(!online)return toast("Потрібне з'єднання з ботом");if(!sset)sset=await api("/api/settings");
+async function openCfg(name){const local=CFG[name].f&&CFG[name].f.every(f=>f.k.startsWith("ls."));if(!local){if(!online)return toast("Потрібне з'єднання з ботом");if(!sset)sset=await api("/api/settings")}
   $("sheetTitle").textContent=CFG[name].title;$("sheetBody").innerHTML='<div class="skel"></div>';$("sheet").classList.add("on");$("sheetBody").innerHTML=await cfgBody(name);$("sheet").dataset.name=name;haptic()}
 function closeSheet(){$("sheet").classList.remove("on")}
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"||e.target.closest("#sheetClose"))closeSheet()});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-cfg]");if(g){e.stopPropagation();openCfg(g.dataset.cfg)}});
 document.addEventListener("change",async e=>{const el=e.target.closest("[data-cf]");if(!el)return;const k=el.dataset.cf,t=el.dataset.t;
+  if(k.startsWith("ls.")){const v=t==="sw"?(el.checked?"1":"0"):String(el.value);localStorage.setItem("ls_"+k.slice(3),v);applyLocal();toast("✅ Збережено");haptic();
+    if(k==="ls.xp_goal")loadXp();if(cur==="train")loadTrain();if(cur==="code"&&/code_/.test(k))loadCode();if(cur==="langs")renderMode();return}
   let v=t==="sw"?el.checked:t==="num"?+el.value:el.value;if(t==="sw"&&k.startsWith("kv."))v=v?"1":"0";
   try{sset=await api("/api/settings",cfgPayload(k,v));toast("✅ Збережено");haptic();
     if(k==="lang"){localStorage.setItem("lang",v);applyLang(v)}
@@ -759,7 +797,7 @@ document.addEventListener("change",async e=>{const el=e.target.closest("[data-cf
 document.addEventListener("click",async e=>{const d=e.target.closest("[data-hdel]");if(d){await act({a:"habit_del",id:+d.dataset.hdel});$("sheetBody").innerHTML=await habitsCfgHtml()}
   if(e.target.closest("#habAdd")){const n=$("habNew").value.trim();if(!n)return;await act({a:"habit_add",name:n});$("sheetBody").innerHTML=await habitsCfgHtml()}});
 async function loadSettings(){if(!online){$("setAll").innerHTML='<div class="card muted">Потрібне з\'єднання з ботом</div>';return}sset=await api("/api/settings");
-  const order=["general","power","water","health","mood","habits","idea","kpi","langs","digest","yt","ai","mail","typing"];
+  const order=["app","xp","general","power","water","health","mood","habits","idea","kpi","langs","digest","yt","ai","mail","typing","code","train"];
   const th=localStorage.getItem("theme")||"auto";
   $("setAll").innerHTML=`<div class="card"><h2>☀️ Вигляд</h2><div class="set"><label>Тема</label><div class="seg" style="min-width:220px">${[["auto","Авто"],["dark","Темна"],["light","Світла"]].map(([k,t])=>`<button data-theme="${k}" class="${k===th?"on":""}">${t}</button>`).join("")}</div></div></div>`+(await Promise.all(order.map(async n=>`<div class="card"><h2>${esc(CFG[n].title)}</h2>${await cfgBody(n)}</div>`))).join("")+
     `<div class="card"><h2>🔄 Синхронізація</h2><div class="set"><label>Остання синхронізація КПІ</label><span class="muted small">${esc((sset.last_sync||"—").replace("T"," ").slice(0,16))}</span></div></div>`}
@@ -790,6 +828,239 @@ document.addEventListener("click",e=>{const pr=e.target.closest("[data-fm]");if(
   if(e.target.closest("#fcReset")){fc.end=0;fc.left=0;fcSave();clearInterval(fcT);fcT=0;fcTick()}});
 document.addEventListener("change",e=>{if(e.target.id==="fcSkill")localStorage.setItem("fcskill",e.target.value)});
 if(fc.end){fcT=setInterval(fcTick,500)}
+
+// ---------- LOCAL (device) SETTINGS ----------
+const LSD={start:"home",haptic:"1",font:"15",h_quote:"1",h_power:"1",h_xp:"1",h_idea:"1",h_kpi:"1",h_goals:"1",xp_goal:"100",
+  dir:"fw",speak:"0",tts_rate:"0.9",quiz_n:"10",code_track:"js",code_level:"початківець",code_autolog:"1",
+  tr_work:"40",tr_rest:"20",tr_rounds:"2",tr_voice:"1",tr_beep:"1",tr_goal:"90"};
+function LS(k){const v=localStorage.getItem("ls_"+k);return v==null?LSD[k]:v}
+function applyLocal(){document.body.style.fontSize=LS("font")+"px";
+  const vis={h_quote:"#quote",h_power:"#powerCard",h_xp:"#xpCard",h_idea:"#ideaCard",h_kpi:"#kpiCard",h_goals:"#goalsCard"};
+  for(const[k,sel]of Object.entries(vis)){const el=document.querySelector(sel);if(el)el.style.display=LS(k)==="1"?"":"none"}}
+
+// ---------- SPEECH & SOUND ----------
+const TTS_LANG={en:"en-US",de:"de-DE",uk:"uk-UA"};
+function speak(text,lng,rate){try{if(!window.speechSynthesis)return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=TTS_LANG[lng]||lng;u.rate=rate||+LS("tts_rate");
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(u.lang.slice(0,2).toLowerCase()));if(v)u.voice=v;speechSynthesis.speak(u);return true}catch(e){return false}}
+let actx=null;function beep(f,ms){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f||880;o.connect(g);g.connect(actx.destination);
+  g.gain.setValueAtTime(.18,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+(ms||150)/1000);o.start();o.stop(actx.currentTime+(ms||150)/1000)}catch(e){}}
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/^(to|der|die|das|the|a|an)\s+/,"").replace(/[^\p{L}\p{N} ]/gu,"").trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m||!n)return m||n;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let skillsCache=null;
+async function logSkill(name,minutes){if(!online||minutes<1)return;try{if(!skillsCache)skillsCache=(await api("/api/growth")).skills;
+  const s=skillsCache.find(x=>x.name.toLowerCase()===name.toLowerCase());if(s){await api("/api/action",{a:"log",skill_id:s.id,minutes:Math.round(minutes),note:"app"});xpSoon()}}catch(e){}}
+
+// ---------- XP / LEVEL / QUESTS (signature feature) ----------
+let xpData=null,xpT=0;
+const QK={words:"langs",focus:"focus",workout:"train",water:"home",habits:"home",typing:"more",journal:"notes",code:"code",lesson:"langs"};
+async function loadXp(){if(!online)return;try{xpData=await api("/api/xp?goal="+LS("xp_goal"));renderXp()}catch(e){}}
+function xpSoon(){clearTimeout(xpT);xpT=setTimeout(loadXp,700)}
+function ring(p,size,stroke){const r=(size-stroke)/2,c=2*Math.PI*r;return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg)"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--bar)" stroke-width="${stroke}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--fg)" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.max(0,Math.min(1,p)))}" style="transition:stroke-dashoffset .6s"/></svg>`}
+let xpPrevLevel=+localStorage.getItem("xp_level")||0;
+function renderXp(){const x=xpData;if(!x)return;const p=x.today/x.goal;
+  if(xpPrevLevel&&x.level>xpPrevLevel){toast(`Новий рівень ${x.level} — ${x.title}!`);try{tg.HapticFeedback.notificationOccurred("success")}catch(e){}}
+  xpPrevLevel=x.level;localStorage.setItem("xp_level",x.level);
+  $("xpCard").innerHTML=`<div style="display:flex;align-items:center;gap:14px">
+    <div style="position:relative;width:64px;height:64px;flex:none">${ring(p,64,5)}<div style="position:absolute;inset:0;display:grid;place-items:center"><b style="font-size:20px">${x.level}</b></div></div>
+    <div style="flex:1;min-width:0"><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:16px">${esc(x.title)}</b><span class="muted small">рівень ${x.level}</span></div>
+      <div class="muted small" style="margin:2px 0 6px">${x.today} / ${x.goal} XP сьогодні${x.today>=x.goal?" · ціль виконано":""}</div>
+      <div class="bar"><i style="width:${100*x.into/x.need}%"></i></div><div class="muted small" style="margin-top:4px">${x.into} / ${x.need} до рівня ${x.level+1}</div></div>
+    <div style="text-align:center;flex:none"><b style="font-size:20px;display:flex;align-items:center;gap:2px">🔥${x.streak}</b><span class="muted small">днів</span></div></div>
+    <div style="margin-top:10px">${x.quests.map(q=>`<button class="row" data-go="${QK[q.kind]||"home"}" style="width:100%;text-align:left;padding:9px 0">
+      <span class="qbox ${q.done?"on":""}">${q.done?"✓":""}</span>
+      <div class="grow"><div style="${q.done?"color:var(--muted);text-decoration:line-through":""}">${esc(q.title)}</div>${q.done?"":`<div class="bar" style="margin-top:5px;height:4px"><i style="width:${100*q.value/q.target}%"></i></div>`}</div>
+      <span class="pill">+${q.xp} XP</span></button>`).join("")}</div>
+    <div class="btns" style="margin-top:8px"><button class="btn sm" id="xpMore">📊 Деталі</button><button class="btn sm gear" data-cfg="xp">⚙️</button></div>`}
+document.addEventListener("click",e=>{if(!e.target.closest("#xpMore")||!xpData)return;const x=xpData,mx=Math.max(x.goal,...x.history.map(h=>h.xp));
+  $("sheetTitle").textContent="Рівень і XP";$("sheet").classList.add("on");
+  $("sheetBody").innerHTML=`<div class="grid3" style="margin:6px 0 14px"><div class="stat"><b>${x.total}</b><span>XP усього</span></div><div class="stat"><b>${x.level}</b><span>рівень</span></div><div class="stat"><b>${x.streak}</b><span>днів поспіль</span></div></div>
+    <div class="muted small" style="margin-bottom:6px">Сьогодні</div>${Object.entries(x.parts).map(([k,v])=>`<div class="set"><label>${esc(k)}</label><b>+${v}</b></div>`).join("")||'<div class="muted">Ще нічого — почни з будь-якого квесту</div>'}
+    <div class="muted small" style="margin:16px 0 8px">14 днів · пунктир — денна ціль</div><div class="chart" style="position:relative">${x.history.map(h=>`<div style="height:${100*h.xp/mx}%;${h.xp>=x.goal?"":"opacity:.35"}"><span>${h.d.slice(8)}</span></div>`).join("")}<i style="position:absolute;left:0;right:0;bottom:${100*x.goal/mx}%;border-top:1px dashed var(--muted)"></i></div><div style="height:22px"></div>
+    <div class="muted small">Як заробляти XP: вода (5 за 250 мл), звички (15), слова (2 за повтор), навчання й фокус (1 за хв), тренування (2 за хв), друк (10 за заїзд), настрій (10), щоденник (15) і бонуси за квести. Стрік росте, коли набираєш денну ціль.</div>`});
+
+// ---------- MCQ runner (grammar exercises, code quizzes) ----------
+function codeFmt(t){const blocks=[];let s=String(t||"").replace(/```(\w*)\n?([\s\S]*?)```/g,(m,l,c)=>{blocks.push(c);return `\u0000${blocks.length-1}\u0000`});
+  s=mdLite(s).replace(/\n/g,"<br>");return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>`<pre class="code">${esc(blocks[+i])}</pre>`)}
+function mcq(el,qs,onDone){let i=0,ok=0,t0=Date.now();const wrong=[];
+  const draw=()=>{if(i>=qs.length){const pct=Math.round(100*ok/qs.length);el.innerHTML=`<div class="card" style="text-align:center;padding:26px 16px"><div style="font-size:44px;font-weight:300">${ok}/${qs.length}</div><div class="muted">${pct>=90?"Відмінно!":pct>=70?"Добре, ще трохи практики":"Варто повторити тему"}</div>
+      ${wrong.length?`<div style="text-align:left;margin-top:14px">${wrong.map(w=>`<div class="row" style="align-items:flex-start"><div class="grow"><div class="small">${codeFmt(w.q)}</div><div class="sub">Правильно: <b>${esc(w.options[w.answer])}</b> — ${esc(w.why||"")}</div></div></div>`).join("")}</div>`:""}
+      <div class="btns" style="justify-content:center;margin-top:14px"><button class="btn" data-mcq-again>↩️ Ще раз</button></div></div>`;
+      el.querySelector("[data-mcq-again]").onclick=()=>{i=0;ok=0;wrong.length=0;t0=Date.now();draw()};onDone&&onDone(ok,qs.length,(Date.now()-t0)/6e4);return}
+    const q=qs[i];el.innerHTML=`<div class="card"><div class="muted small" style="margin-bottom:8px">Питання ${i+1} з ${qs.length}</div><div class="bar" style="margin-bottom:14px;height:4px"><i style="width:${100*i/qs.length}%"></i></div>
+      <div style="font-size:16px;margin-bottom:14px">${codeFmt(q.q)}</div><div style="display:flex;flex-direction:column;gap:8px">${q.options.map((o,j)=>`<button class="btn" data-opt="${j}" style="justify-content:flex-start;white-space:normal;text-align:left">${esc(o)}</button>`).join("")}</div><div data-why></div></div>`;
+    el.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{if(el.dataset.lock)return;el.dataset.lock=1;const j=+b.dataset.opt,good=j===q.answer;
+      if(good){ok++;haptic("light")}else{wrong.push(q);haptic("heavy")}
+      el.querySelectorAll("[data-opt]").forEach(x=>{const k=+x.dataset.opt;if(k===q.answer)x.style.cssText+=";border-color:var(--ok);color:var(--ok)";else if(k===j)x.style.cssText+=";border-color:var(--err);color:var(--err)"});
+      el.querySelector("[data-why]").innerHTML=`<div class="muted small" style="margin-top:12px">${good?"Правильно. ":"Ні. "}${esc(q.why||"")}</div><button class="btn pri" style="margin-top:12px;width:100%" data-mcq-next>${i+1<qs.length?"Далі":"Результат"}</button>`;
+      el.querySelector("[data-mcq-next]").onclick=()=>{delete el.dataset.lock;i++;draw()}})};
+  delete el.dataset.lock;draw()}
+
+// ---------- LANGUAGES: modes ----------
+let lmode="cards",lwords={},lStart=Date.now();
+const LSKILL={en:"English",de:"Deutsch"};
+async function getWords(){if(!lwords[lang])lwords[lang]=(await api("/api/learn/words?lang="+lang)).items;return lwords[lang]}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lm]");if(!b)return;lmode=b.dataset.lm;document.querySelectorAll("#lModes button").forEach(x=>x.classList.toggle("on",x.dataset.lm===lmode));renderMode()});
+function renderMode(){$("addWordsCard").style.display=lmode==="dict"?"":"none";({cards:renderLangs,quiz:lQuiz,write:()=>lWrite(false),listen:()=>lWrite(true),grammar:lGrammar,dict:lDict})[lmode]()}
+const sayBtn=(t,l)=>`<button class="btn sm ghost" data-say="${esc(t)}" ${l?`data-lang="${l}"`:""} title="Озвучити">🔊</button>`;
+document.addEventListener("click",e=>{const s=e.target.closest("[data-say]");if(s){e.stopPropagation();if(!speak(s.dataset.say,s.dataset.lang||lang))toast("Озвучка недоступна на цьому пристрої")}},true);
+async function lQuiz(){const A=$("cardArea");A.innerHTML='<div class="card"><div class="skel"></div><div class="skel"></div></div>';let w;try{w=await getWords()}catch(e){A.innerHTML='<div class="card">Помилка</div>';return}
+  if(w.length<4){A.innerHTML='<div class="card muted">Додай хоча б 4 слова</div>';return}
+  const n=Math.min(+LS("quiz_n"),w.length),pick=shuffle(w).slice(0,n);
+  const qs=pick.map(x=>{const rev=LS("dir")==="bw"||(LS("dir")==="mix"&&Math.random()<.5);const others=shuffle(w.filter(y=>y.id!==x.id)).slice(0,3);
+    const opts=shuffle([x,...others]);return {q:rev?`**${x.translation}**`:`**${x.word}**`,options:opts.map(o=>rev?o.word:o.translation.split(",")[0]),answer:opts.indexOf(x),why:`${x.word} — ${x.translation}${x.example?". "+x.example:""}`}});
+  mcq(A,qs,(ok,tot,min)=>logSkill(LSKILL[lang],Math.max(1,min)))}
+let wq=[],wi=0,wok=0;
+async function lWrite(listen){const A=$("cardArea");A.innerHTML='<div class="card"><div class="skel"></div></div>';let w;try{w=await getWords()}catch(e){return}
+  if(!w.length){A.innerHTML='<div class="card muted">Словник порожній</div>';return}
+  if(listen&&!window.speechSynthesis){A.innerHTML='<div class="card muted">На цьому пристрої немає озвучки — спробуй режим «Письмо»</div>';return}
+  const seen=w.filter(x=>x.reps>0);wq=shuffle(seen.length>=5?seen:w).slice(0,10);wi=0;wok=0;lStart=Date.now();wDraw(listen)}
+function wDraw(listen){const A=$("cardArea");if(wi>=wq.length){A.innerHTML=`<div class="card" style="text-align:center;padding:26px"><div style="font-size:44px;font-weight:300">${wok}/${wq.length}</div><div class="muted">${listen?"Аудіювання":"Письмо"} завершено</div><div class="btns" style="justify-content:center;margin-top:14px"><button class="btn" data-w-again>↩️ Ще раз</button></div></div>`;
+    logSkill(LSKILL[lang],Math.max(1,(Date.now()-lStart)/6e4));A.querySelector("[data-w-again]").onclick=()=>lWrite(listen);return}
+  const x=wq[wi],re=new RegExp(x.word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"ig");
+  A.innerHTML=`<div class="card" style="text-align:center;padding:24px 16px"><div class="muted small">${wi+1} / ${wq.length} · ${listen?"напиши, що чуєш":"напиши слово іноземною"}</div>
+    ${listen?`<div class="btns" style="justify-content:center;margin:18px 0"><button class="btn pri" id="wPlay">🔊 Слухати</button><button class="btn" id="wSlow">Повільно</button></div>`:`<div style="font-size:22px;font-weight:600;margin:18px 0 4px">${esc(x.translation)}</div><div class="muted small" style="margin-bottom:14px">${esc((x.example||"").replace(re,"___"))}</div>`}
+    <input type="text" id="wIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${listen?"Що прозвучало?":"Твоя відповідь"}" style="text-align:center;font-size:18px">
+    <div id="wRes" style="min-height:24px;margin-top:10px"></div><div class="btns" style="justify-content:center;margin-top:8px"><button class="btn pri" id="wCheck">Перевірити</button><button class="btn" id="wHint">Підказка</button><button class="btn ghost" id="wSkip">Пропустити</button></div></div>`;
+  let hint=0;const inp=$("wIn");setTimeout(()=>inp.focus(),50);if(listen)setTimeout(()=>speak(x.word,lang),300);
+  const next=()=>{wi++;wDraw(listen)};
+  $("wCheck").onclick=()=>{if($("wCheck").dataset.next)return next();const a=norm(inp.value),b=norm(x.word),d=lev(a,b);const good=a===b,close=!good&&a.length>0&&d<=Math.max(1,Math.floor(b.length/6));
+    if(good||close)wok++;haptic(good?"light":"heavy");$("wRes").innerHTML=good?`<span style="color:var(--ok)">Правильно — ${esc(x.word)}</span>`:close?`<span style="color:var(--warn)">Майже! Правильно: <b>${esc(x.word)}</b></span>`:`<span style="color:var(--err)">Правильно: <b>${esc(x.word)}</b></span> <span class="muted">— ${esc(x.translation)}</span>`;
+    speak(x.word,lang);$("wCheck").textContent="Далі";$("wCheck").dataset.next=1};
+  inp.onkeydown=e=>{if(e.key==="Enter")$("wCheck").click()};
+  $("wHint").onclick=()=>{hint++;inp.value=x.word.slice(0,hint);inp.focus()};$("wSkip").onclick=next;
+  if(listen){$("wPlay").onclick=()=>speak(x.word,lang);$("wSlow").onclick=()=>speak(x.word,lang,.6)}}
+let gTopics=null;
+async function lGrammar(){const A=$("cardArea");if(!online){A.innerHTML='<div class="card muted">Потрібне з\'єднання з ботом</div>';return}
+  if(!gTopics){A.innerHTML='<div class="card"><div class="skel"></div></div>';try{gTopics=await api("/api/learn/topics")}catch(e){A.innerHTML='<div class="card">Помилка</div>';return}}
+  const done=JSON.parse(localStorage.getItem("gdone")||"{}");
+  A.innerHTML=`<div class="card"><h2>📖 Граматика · ${lang==="en"?"B2+":"A1–A2"}<span class="sp">AI-уроки з вправами</span></h2>${gTopics.grammar[lang].map(t=>`<button class="row" data-gt="${esc(t)}" style="width:100%;text-align:left"><div class="grow">${esc(t)}</div>${done[lang+":"+t]?`<span class="pill">${done[lang+":"+t]}</span>`:'<span class="muted small">›</span>'}</button>`).join("")}
+    <div class="inrow" style="margin-top:12px"><input type="text" id="gOwn" placeholder="Своя тема, напр. «used to vs would»"><button class="btn" id="gOwnGo">Урок</button></div></div>`;
+  $("gOwnGo").onclick=()=>{const t=$("gOwn").value.trim();if(t)gLesson(t)}}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-gt]");if(g)gLesson(g.dataset.gt)});
+async function gLesson(topic,force){const A=$("cardArea");A.innerHTML=`<div class="card"><div class="muted small">AI готує урок «${esc(topic)}» — 10–30 секунд (далі він збережеться)…</div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>`;
+  let L;try{L=await api("/api/learn",{kind:"lesson",lang,topic,force:!!force});if(L.error)throw new Error(L.error)}catch(e){A.innerHTML=`<div class="card">${esc(e.message)}<div class="btns" style="margin-top:10px"><button class="btn" data-gt="${esc(topic)}">Спробувати ще</button></div></div>`;return}
+  const t0=Date.now();
+  A.innerHTML=`<button class="btn sm" data-lm="grammar">← Теми</button><div style="height:10px"></div><div class="card"><h2>📖 ${esc(L.title||topic)}<span class="sp"><button class="btn sm ghost" id="gRegen" title="Інший варіант уроку">🔄</button></span></h2><div class="small" style="line-height:1.6">${mdLite(L.explain||"")}</div>
+    ${(L.rules||[]).length?`<div style="margin-top:10px">${L.rules.map(r=>`<div class="row"><div class="grow small">${mdLite(r)}</div></div>`).join("")}</div>`:""}</div>
+    <div class="card"><h2>💬 Приклади</h2>${(L.examples||[]).map(x=>`<div class="row"><div class="grow"><div>${esc(x.t)}</div><div class="sub">${esc(x.uk||"")}</div></div>${sayBtn(x.t)}</div>`).join("")}</div>
+    <div id="gEx"></div>`;
+  $("gRegen").onclick=()=>gLesson(topic,true);
+  mcq($("gEx"),L.exercises||[],(ok,tot)=>{const d=JSON.parse(localStorage.getItem("gdone")||"{}");d[lang+":"+topic]=`${ok}/${tot}`;localStorage.setItem("gdone",JSON.stringify(d));
+    api("/api/learn",{kind:"done",what:"lesson"}).then(xpSoon).catch(()=>{});logSkill(LSKILL[lang],Math.max(3,(Date.now()-t0)/6e4))})}
+async function lDict(){const A=$("cardArea");A.innerHTML='<div class="card"><div class="skel"></div></div>';let w;try{w=await getWords()}catch(e){return}
+  const st=x=>x.reps>=3?["вивчено","var(--ok)"]:x.reps>0?["вчу","var(--warn)"]:["нове","var(--muted)"];
+  A.innerHTML=`<div class="card"><input type="search" id="dQ" placeholder="Пошук у словнику (${w.length})"><div id="dList" style="margin-top:8px"></div></div>`;
+  const draw=()=>{const q=norm($("dQ").value);$("dList").innerHTML=w.filter(x=>!q||norm(x.word+" "+x.translation).includes(q)).slice(0,200).map(x=>{const s=st(x);return `<div class="row"><div class="grow"><b>${esc(x.word)}</b> <span class="muted">— ${esc(x.translation)}</span>${x.example?`<div class="sub">${esc(x.example)}</div>`:""}</div><span class="small" style="color:${s[1]}">${s[0]}</span>${sayBtn(x.word)}</div>`}).join("")||'<div class="muted">Нічого</div>'};
+  $("dQ").oninput=draw;draw()}
+document.addEventListener("keydown",e=>{if(cur!=="langs"||lmode!=="cards"||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const f=$("flash");
+  if(e.code==="Space"&&f){e.preventDefault();f.click()}const m={"1":1,"2":3,"3":4,"4":5}[e.key];if(m){const b=document.querySelector(`#cardArea [data-q="${m}"]`);b&&b.click()}});
+
+// ---------- CODING ----------
+let cmode="task",cTask=null,cT0=Date.now();
+const CSKILL={js:"TypeScript",python:"Python",sql:"n8n",n8n:"n8n"},CTRACK={js:"JavaScript",python:"Python",sql:"SQL",n8n:"n8n"};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cm]");if(!b)return;cmode=b.dataset.cm;document.querySelectorAll("#cModes button").forEach(x=>x.classList.toggle("on",x.dataset.cm===cmode));loadCode()});
+function loadCode(){({task:()=>cTaskView(false),quiz:cQuiz,play:cPlay})[cmode]()}
+const draftKey=()=>`draft:${LS("code_track")}:${new Date().toISOString().slice(0,10)}`;
+async function cTaskView(force){const B=$("cBody"),trk=LS("code_track");
+  B.innerHTML=`<div class="tabs" style="margin-bottom:10px">${Object.entries(CTRACK).map(([k,t])=>`<button data-ctr="${k}" class="${k===trk?"on":""}">${t}</button>`).join("")}</div><div id="cTask"><div class="card"><div class="muted small">AI готує задачу дня (${CTRACK[trk]}, ${esc(LS("code_level"))}) — 10–30 секунд…</div><div class="skel"></div><div class="skel"></div></div></div>`;
+  if(!online){$("cTask").innerHTML='<div class="card muted">Потрібне з\'єднання з ботом</div>';return}
+  try{cTask=await api("/api/learn",{kind:"challenge",track:trk,level:LS("code_level"),force:!!force});if(cTask.error)throw new Error(cTask.error)}catch(e){$("cTask").innerHTML=`<div class="card">${esc(e.message)}<div class="btns" style="margin-top:10px"><button class="btn" id="cRetry">Спробувати ще</button></div></div>`;$("cRetry").onclick=()=>cTaskView(force);return}
+  cT0=Date.now();const solved=localStorage.getItem("solved:"+draftKey());let hints=0;
+  $("cTask").innerHTML=`<div class="card"><h2>💻 ${esc(cTask.title)}${solved?'<span class="pill">розв\'язано</span>':""}<span class="sp"><button class="btn sm ghost" id="cNew" title="Інша задача">🔄</button></span></h2>
+    <div class="small" style="line-height:1.55">${codeFmt(cTask.task)}</div>${cTask.concept?`<div class="muted small" style="margin-top:8px">Тренує: ${esc(cTask.concept)}</div>`:""}<div id="cHints"></div></div>
+    <div class="card" style="padding:0;overflow:hidden"><textarea id="cEd" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+    <div class="btns">${trk==="js"?'<button class="btn pri" id="cRun">▶ Запустити тести</button>':""}<button class="btn ${trk==="js"?"":"pri"}" id="cRev">🤖 Перевірка AI</button><button class="btn" id="cHint">💡 Підказка</button><button class="btn ghost" id="cSol">👀 Розв'язок</button></div>
+    <div id="cOut" style="margin-top:12px"></div>`;
+  const ed=$("cEd");ed.value=localStorage.getItem(draftKey())||cTask.starter||"";ed.oninput=()=>localStorage.setItem(draftKey(),ed.value);edKeys(ed);
+  $("cNew").onclick=()=>{localStorage.removeItem(draftKey());cTaskView(true)};
+  $("cHint").onclick=()=>{const h=cTask.hints||[];if(hints>=h.length)return toast("Підказок більше немає");$("cHints").insertAdjacentHTML("beforeend",`<div class="muted small" style="margin-top:8px">💡 ${mdLite(h[hints++])}</div>`)};
+  $("cSol").onclick=()=>{$("cOut").innerHTML=`<div class="card"><h2>👀 Еталонний розв'язок</h2><pre class="code">${esc(cTask.solution||"")}</pre></div>`};
+  if($("cRun"))$("cRun").onclick=async()=>{$("cOut").innerHTML='<div class="card"><div class="skel"></div></div>';const r=await runJs(ed.value,cTask.tests||[]);const pass=r.tests.filter(t=>t.ok).length;
+    $("cOut").innerHTML=`<div class="card"><h2>${pass===r.tests.length&&pass?"✅":"🧪"} Тести: ${pass}/${r.tests.length}</h2>${r.error?`<pre class="code" style="color:var(--err)">${esc(r.error)}</pre>`:""}
+      ${r.tests.map(t=>`<div class="row" style="align-items:flex-start"><span class="sdot ${t.ok?"on":"err"}" style="margin-top:6px"></span><div class="grow" style="min-width:0"><code style="word-break:break-all">${esc(t.call)}</code>${t.ok?"":`<div class="sub">очікувалось <code>${esc(JSON.stringify(t.expected))}</code>, отримано <code>${esc(t.got)}</code></div>`}</div></div>`).join("")}
+      ${r.logs.length?`<div class="muted small" style="margin-top:8px">console.log</div><pre class="code">${esc(r.logs.join("\n"))}</pre>`:""}</div>`;
+    if(pass&&pass===r.tests.length)cSolved()};
+  $("cRev").onclick=async()=>{const code=ed.value.trim();if(!code)return toast("Напиши розв'язок");$("cOut").innerHTML='<div class="card"><div class="muted small">AI-ментор перевіряє…</div><div class="skel"></div><div class="skel"></div></div>';
+    try{const r=await api("/api/learn",{kind:"review",track:trk,task:cTask.task,code});$("cOut").innerHTML=`<div class="card"><h2>🤖 Рев'ю</h2><div class="small" style="line-height:1.55">${codeFmt(r.text||r.error)}</div>
+      <div class="btns" style="margin-top:10px"><button class="btn" id="cMark">✓ Позначити розв'язаною</button></div></div>`;$("cMark").onclick=cSolved}catch(e){$("cOut").innerHTML='<div class="card">Помилка</div>'}}}
+function cSolved(){const k="solved:"+draftKey();if(localStorage.getItem(k))return toast("Вже зараховано");localStorage.setItem(k,"1");try{tg.HapticFeedback.notificationOccurred("success")}catch(e){}
+  api("/api/learn",{kind:"done",what:"code"}).then(xpSoon).catch(()=>{});
+  if(LS("code_autolog")==="1")logSkill(CSKILL[LS("code_track")],Math.min(60,Math.max(10,(Date.now()-cT0)/6e4)));toast("Задачу розв'язано! +XP")}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-ctr]");if(t){localStorage.setItem("ls_code_track",t.dataset.ctr);cTaskView(false)}});
+function edKeys(ed){ed.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();const s=ed.selectionStart;ed.setRangeText("  ",s,ed.selectionEnd,"end");ed.dispatchEvent(new Event("input"))}
+  if(e.key==="Enter"){const s=ed.selectionStart,line=ed.value.slice(0,s).split("\n").pop(),ind=(line.match(/^\s*/)||[""])[0]+(/[{(\[:]\s*$/.test(line)?"  ":"");if(ind){e.preventDefault();ed.setRangeText("\n"+ind,s,ed.selectionEnd,"end");ed.dispatchEvent(new Event("input"))}}}}
+// JS sandbox: code runs in an opaque-origin iframe (sandbox=allow-scripts, no same-origin) — no access to the app; killed after 4 s.
+function runJs(code,tests){return new Promise(res=>{const f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts");f.style.display="none";
+  const id=Math.random().toString(36).slice(2);
+  f.srcdoc=`<script>window.onmessage=e=>{const {code,tests,id}=e.data;const logs=[];const fmt=v=>{try{return typeof v==="string"?v:JSON.stringify(v)}catch(x){return String(v)}};
+    console.log=(...a)=>logs.push(a.map(fmt).join(" "));console.error=console.warn=console.info=console.log;let error=null,out=[];
+    try{const fn=new Function(code+"\\n;return (s)=>eval(s);")();
+      out=tests.map(t=>{try{const got=fn(t.call);return {call:t.call,expected:t.expected,got:fmt(got),ok:JSON.stringify(got)===JSON.stringify(t.expected)}}catch(x){return {call:t.call,expected:t.expected,got:"помилка: "+x.message,ok:false}}})}
+    catch(x){error=x.name+": "+x.message}
+    parent.postMessage({id,logs,error,tests:out},"*")}<\/script>`;
+  const done=r=>{window.removeEventListener("message",on);clearTimeout(to);f.remove();res(r)};
+  const on=e=>{if(e.source===f.contentWindow&&e.data&&e.data.id===id)done(e.data)};window.addEventListener("message",on);
+  const to=setTimeout(()=>done({logs:[],tests:[],error:"Час вийшов (4 с) — можливо, нескінченний цикл"}),4000);
+  f.onload=()=>f.contentWindow.postMessage({code,tests,id},"*");document.body.appendChild(f)})}
+async function cQuiz(){const B=$("cBody");if(!online){B.innerHTML='<div class="card muted">Потрібне з\'єднання з ботом</div>';return}let T;try{T=gTopics||(gTopics=await api("/api/learn/topics"))}catch(e){B.innerHTML='<div class="card">Помилка</div>';return}
+  B.innerHTML=`<div class="card"><h2>🧠 Квіз з програмування<span class="sp">8 питань від AI</span></h2>${T.quiz.map(t=>`<button class="row" data-cq="${esc(t)}" style="width:100%;text-align:left"><div class="grow">${esc(t)}</div><span class="muted small">›</span></button>`).join("")}</div>`}
+document.addEventListener("click",async e=>{const q=e.target.closest("[data-cq]");if(!q)return;const B=$("cBody");const topic=q.dataset.cq;
+  B.innerHTML=`<button class="btn sm" data-cm="quiz">← Теми</button><div style="height:10px"></div><div id="cQz"><div class="card"><div class="muted small">AI складає квіз «${esc(topic)}»…</div><div class="skel"></div><div class="skel"></div></div></div>`;
+  try{const r=await api("/api/learn",{kind:"quiz",topic});if(r.error)throw new Error(r.error);const t0=Date.now();
+    mcq($("cQz"),r.questions||[],()=>logSkill(/python/i.test(topic)?"Python":/n8n|агент|json|http|вебхук/i.test(topic)?"n8n":"TypeScript",Math.max(2,(Date.now()-t0)/6e4)))}
+  catch(er){$("cQz").innerHTML=`<div class="card">${esc(er.message)}</div>`}});
+function cPlay(){const B=$("cBody");B.innerHTML=`<div class="card" style="padding:0;overflow:hidden"><textarea id="pEd" class="editor" spellcheck="false" autocapitalize="off"></textarea></div>
+  <div class="btns"><button class="btn pri" id="pRun">▶ Запустити</button><button class="btn ghost" id="pClr">Очистити</button></div><div id="pOut" style="margin-top:12px"></div>`;
+  const ed=$("pEd");ed.value=localStorage.getItem("playground")||`// Пісочниця JavaScript — код виконується ізольовано\nconst users = [{name: "Anna", age: 21}, {name: "Bob", age: 17}];\nconst adults = users.filter(u => u.age >= 18).map(u => u.name);\nconsole.log(adults);`;
+  ed.oninput=()=>localStorage.setItem("playground",ed.value);edKeys(ed);
+  $("pRun").onclick=async()=>{const r=await runJs(ed.value,[]);$("pOut").innerHTML=`<div class="card"><h2>Вивід</h2><pre class="code">${esc(r.logs.join("\n")||"(порожньо — додай console.log)")}</pre>${r.error?`<pre class="code" style="color:var(--err)">${esc(r.error)}</pre>`:""}</div>`};
+  $("pClr").onclick=()=>{ed.value="";ed.dispatchEvent(new Event("input"))}}
+
+// ---------- TRAINING ----------
+const PROGRAMS=[
+ {id:"morning",name:"Ранкова зарядка",note:"Розбудити тіло",work:30,rest:10,rounds:1,ex:[["Стрибки на місці","Легко, на носках"],["Обертання плечима","Вперед і назад"],["Нахили в сторони","Руки на поясі"],["Присідання","П'яти не відривай"],["Віджимання","Можна з колін"],["Планка","Тіло — пряма лінія"],["Випади","По черзі, коліно над стопою"],["Глибокі вдихи","Повільно, носом"]]},
+ {id:"full",name:"Full body без обладнання",note:"Все тіло, середня інтенсивність",ex:[["Присідання",""],["Віджимання",""],["Випади назад",""],["Планка",""],["Берпі","Темп комфортний"],["Ягодичний місток",""],["Альпініст","Коліна до грудей"],["Супермен","Лежачи, підняти руки й ноги"]]},
+ {id:"abs",name:"Прес",note:"Кор і стабільність",ex:[["Скручування",""],["Планка",""],["Велосипед",""],["Підйоми ніг лежачи","Поперек притиснутий"],["Бокова планка — ліва",""],["Бокова планка — права",""],["Альпініст",""]]},
+ {id:"legs",name:"Ноги й сідниці",note:"Сила ніг",ex:[["Присідання",""],["Випади вперед",""],["Сумо-присідання","Широка постановка"],["Ягодичний місток",""],["Підйоми на носки",""],["Стільчик біля стіни","Кут 90°"]]},
+ {id:"hiit",name:"HIIT кардіо",note:"Інтенсивно, пульс угору",work:30,rest:15,ex:[["Берпі",""],["Стрибки «зірочка»",""],["Біг з високими колінами",""],["Альпініст",""],["Скейтер","Стрибки вбік"],["Присідання зі стрибком",""]]},
+ {id:"stretch",name:"Розтяжка",note:"Після навчання або на ніч",work:40,rest:5,rounds:1,ex:[["Шия","Повільні нахили"],["Плечі","Рука через груди"],["Нахил вперед","Коліна м'які"],["Кобра","Лежачи на животі"],["Поза дитини","Розслаб спину"],["Метелик","Сидячи, стопи разом"],["Квадрицепс — ліва",""],["Квадрицепс — права",""]]},
+ {id:"desk",name:"Перерва від екрана",note:"Між парами або після фокусу",work:30,rest:5,rounds:1,ex:[["Погляд удалину","20 секунд на 6 метрів"],["Обертання шиєю",""],["Розтяжка зап'ясть","Пальці до себе"],["Прогин у грудному відділі","Лопатки разом"],["Присідання",""],["Глибокі вдихи",""]]},
+];
+const prm=p=>({work:p.work||+LS("tr_work"),rest:p.rest||+LS("tr_rest"),rounds:p.rounds||+LS("tr_rounds")});
+const pMin=p=>{const c=prm(p);return Math.max(1,Math.round((p.ex.length*(c.work+c.rest)*c.rounds)/60))};
+let tr={on:false},trT=0,wakeLock=null;
+async function loadTrain(){$("trSession").style.display=tr.on?"block":"none";$("trHome").style.display=tr.on?"none":"block";if(tr.on)return trDraw();
+  $("trList").innerHTML=PROGRAMS.map(p=>`<button class="row" data-prog="${p.id}" style="width:100%;text-align:left"><div class="grow"><b>${esc(p.name)}</b><div class="sub">${esc(p.note)} · ${p.ex.length} вправ · ~${pMin(p)} хв</div></div><span class="btn sm">▶</span></button>`).join("");
+  if(!online)return;try{const h=await api("/api/health");const wk=h.days.slice(-7).reduce((s,d)=>s+d.workout,0),days=h.days.slice(-7).filter(d=>d.workout).length,goal=+LS("tr_goal");
+    $("trStats").innerHTML=`<div class="stat"><b>${wk} хв</b><span>за 7 днів</span></div><div class="stat"><b>${days}/7</b><span>активних днів</span></div><div class="stat"><b>${Math.min(100,Math.round(100*wk/goal))}%</b><span>цілі ${goal} хв</span></div>`;
+    $("trLog").innerHTML=h.workouts.length?h.workouts.map(w=>`<div class="row"><div class="t small">${w.ts.slice(8,10)}.${w.ts.slice(5,7)}</div><div class="grow">${esc(w.text)}</div></div>`).join(""):'<div class="muted">Ще немає — обери програму вище</div>'}catch(e){}}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-prog]");if(p)trStart(PROGRAMS.find(x=>x.id===p.dataset.prog))});
+async function trStart(p){const c=prm(p);const steps=[{kind:"prep",name:"Приготуйся",tip:"Перша: "+p.ex[0][0],sec:10}];
+  for(let r=0;r<c.rounds;r++)p.ex.forEach(([n,tip],i)=>{steps.push({kind:"work",name:n,tip,sec:c.work,round:r+1});const last=r===c.rounds-1&&i===p.ex.length-1;
+    if(!last)steps.push({kind:"rest",name:"Відпочинок",tip:"Далі: "+(p.ex[i+1]||p.ex[0])[0],sec:c.rest})});
+  tr={on:true,p,steps,i:0,left:steps[0].sec,paused:false,t0:Date.now(),c};try{wakeLock=await navigator.wakeLock.request("screen")}catch(e){}
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  trSay("Приготуйся. Перша вправа: "+p.ex[0][0]);loadTrain();clearInterval(trT);trT=setInterval(trTick,1000)}
+function trSay(t){if(t&&LS("tr_voice")==="1")speak(t,"uk",1)}
+function trTick(){if(!tr.on||tr.paused)return;tr.left--;if(tr.left<=3&&tr.left>0&&LS("tr_beep")==="1")beep(660,120);if(tr.left<=0)return trNext();if(cur==="train")trDraw()}
+function trNext(){tr.i++;if(tr.i>=tr.steps.length)return trFinish(true);const s=tr.steps[tr.i];tr.left=s.sec;if(LS("tr_beep")==="1")beep(s.kind==="work"?990:520,260);haptic("medium");
+  trSay(s.kind==="work"?s.name:"Відпочинок. "+s.tip);if(cur==="train")trDraw()}
+function trDraw(){if(!tr.on)return;const s=tr.steps[tr.i],works=tr.steps.filter(x=>x.kind==="work"),wi=tr.steps.slice(0,tr.i+1).filter(x=>x.kind==="work").length;
+  const tot=tr.steps.reduce((a,x)=>a+x.sec,0),done=tr.steps.slice(0,tr.i).reduce((a,x)=>a+x.sec,0)+(s.sec-tr.left);
+  $("trSession").innerHTML=`<div class="card" style="text-align:center;padding:26px 16px"><div class="muted small">${esc(tr.p.name)} · вправа ${Math.max(1,wi)}/${works.length}${tr.c.rounds>1?` · коло ${s.round||1}/${tr.c.rounds}`:""}</div>
+    <div class="bar" style="margin:12px auto 22px;max-width:360px;height:4px"><i style="width:${100*done/tot}%"></i></div>
+    <span class="pill" style="${s.kind==="work"?"border-color:var(--fg);color:var(--fg)":""}">${s.kind==="work"?"Робота":s.kind==="rest"?"Відпочинок":"Старт"}</span>
+    <div style="font-size:26px;font-weight:650;margin:12px 0 4px">${esc(s.name)}</div><div class="muted small" style="min-height:18px">${esc(s.tip||"")}</div>
+    <div style="position:relative;width:180px;height:180px;margin:18px auto">${ring(tr.left/s.sec,180,6)}<div style="position:absolute;inset:0;display:grid;place-items:center;font-size:56px;font-weight:300;font-variant-numeric:tabular-nums">${tr.left}</div></div>
+    <div class="btns" style="justify-content:center"><button class="btn" id="trPrev" title="Назад">⏮</button><button class="btn pri" id="trPause" style="min-width:110px">${tr.paused?"▶ Далі":"⏸ Пауза"}</button><button class="btn" id="trSkip" title="Пропустити">⏭</button></div>
+    <button class="btn ghost" id="trStop" style="margin-top:14px">Завершити</button></div>`}
+document.addEventListener("click",e=>{if(!tr.on)return;if(e.target.closest("#trPause")){tr.paused=!tr.paused;trDraw()}
+  if(e.target.closest("#trSkip"))trNext();if(e.target.closest("#trPrev")&&tr.i>0){tr.i--;tr.left=tr.steps[tr.i].sec;trDraw()}
+  if(e.target.closest("#trStop"))trFinish(false)});
+async function trFinish(full){clearInterval(trT);try{wakeLock&&wakeLock.release()}catch(e){}const min=Math.round((Date.now()-tr.t0)/6e4),p=tr.p;tr={on:false};
+  if(full||min>=1){trSay(full?"Тренування завершено. Молодець!":"");const m=Math.max(1,min);await act({a:"workout",text:`${p.name}${full?"":" (частково)"} · ${m} хв`,minutes:m},`Тренування записано: ${m} хв`);xpSoon()}
+  loadTrain()}
 
 // ---------- POWER ----------
 let power=null;const PW={on:["🟢","Світло є"],off:["⚫","Світла немає"],maybe:["🟡","Можливе відключення"]};
