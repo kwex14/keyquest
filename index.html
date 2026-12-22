@@ -178,6 +178,9 @@ pre.code{font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:var(-
 .ach.on{border-color:var(--fg)}.ach.on b{color:var(--fg)}.ach-i{margin-bottom:4px}.ach.on .ach-i{color:var(--warn)}
 .selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:90;display:none;align-items:center;gap:8px;background:var(--inv);color:var(--oninv);border-radius:12px;padding:6px 6px 6px 12px;max-width:92%;font-size:14px}
 .selbar.on{display:flex}.selbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}.selbar button{background:transparent;color:var(--oninv);border:1px solid color-mix(in srgb,var(--oninv) 30%,transparent);border-radius:9px;padding:6px 10px;font-weight:600;font-size:13px}
+.wkbars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px}.wkbars>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%}
+.wkbars i{width:100%;max-width:34px;background:var(--fg);border-radius:5px 5px 2px 2px}.wkbars i.f{background:var(--line)}.wkbars span{font-size:11px;color:var(--muted)}.wkbars b{font-size:11px;min-height:14px}
+.dl{font-size:11.5px;margin-left:4px}.dl.up{color:var(--ok)}.dl.dn{color:var(--err)}.row.now .btn{flex:none}
 @media(max-width:600px){.grid4{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.app{padding:14px 14px 104px}}
 </style>
 </head>
@@ -189,6 +192,7 @@ pre.code{font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:var(-
   <!-- HOME -->
   <section class="view on" id="v-home">
     <div class="quote" id="quote"><div class="skel"></div></div>
+    <div class="card" id="nowCard" style="display:none"><h2>⚡ Зараз<span class="sp"><button class="btn sm gear" data-cfg="app">⚙️</button></span></h2><div id="nowList"></div></div>
     <div class="card" id="xpCard"><div class="skel"></div><div class="skel"></div></div>
     <div class="card" id="powerCard"><h2>💡 Світло<span class="sp"><span id="pwUpd"></span> <button class="btn sm gear" data-cfg="power">⚙️</button></span></h2><div id="pwNow"><div class="skel"></div></div><div id="pwDays"></div></div>
     <div class="grid4" id="homeStats"></div>
@@ -247,6 +251,7 @@ pre.code{font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:var(-
       <button class="tile" data-go="growth"><span class="e">🚀</span><b>Ріст і код</b></button>
       <button class="tile" data-go="books"><span class="e">📚</span><b>Книги</b></button>
       <button class="tile" data-go="quotes"><span class="e">💬</span><b>Цитати</b></button>
+      <button class="tile" id="weekOpen"><span class="e">📊</span><b>Підсумок тижня</b></button>
       <button class="tile" data-go="news"><span class="e">📰</span><b>Дайджест</b></button>
       <button class="tile" data-go="mail"><span class="e">📬</span><b>Пошта</b></button>
       <button class="tile" data-go="ai"><span class="e">🤖</span><b>AI-чат</b></button>
@@ -579,7 +584,26 @@ $("quote").innerHTML=quoteHtml(qod());
 // ---------- HOME ----------
 function mdLite(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\n]+?)\*(?=[\s.,:;!?)]|$)/gm,"$1<b>$2</b>").replace(/(^|\s)_([^_\n]+?)_(?=\s|[.,!?]|$)/gm,"$1<i>$2</i>").replace(/`([^`]+)`/g,"<code>$1</code>")}
 const MOODS=["погано","так собі","норм","добре","чудово"];
-function renderHome(d){
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>=2&&m<=4?b:c};
+let dash=null;
+function renderNow(){const d=dash,el=$("nowCard");if(!d||!el)return;const n=new Date(),h=n.getHours()+n.getMinutes()/60,it=[];
+  if(d.next){const [dd,tt]=d.next.dt.split(" "),[D,M]=dd.split(".").map(Number),[H,Mi]=tt.split(":").map(Number);
+    const at=new Date(n.getFullYear(),M-1,D,H,Mi),m=Math.round((at-n)/60000);
+    if(m>-90&&m<=24*60)it.push([m,"🎓",`<b>${esc(d.next.name||"Пара")}</b>`,m<=0?"вже йде":`о ${tt} · через ${fmtMin(m)}`+(d.next.place?` · ${esc(d.next.place)}`:""),""])}
+  const st=power&&pwStatus(power);
+  if(st&&st.at&&st.mins<=240)it.push([st.mins,"💡",st.next==="on"?"<b>Світло з'явиться</b>":st.next==="off"?"<b>Відключення світла</b>":"<b>Можливе відключення</b>",`о ${st.at.toTimeString().slice(0,5)} · через ${fmtMin(st.mins)}`+(st.next==="off"&&st.mins<=60?" — заряди пристрої":""),""]);
+  (d.exams||[]).filter(e=>e.days<=3).forEach(e=>it.push([e.days*1440,"📝",`<b>${esc(e.subject)}</b>`,e.days===0?"екзамен сьогодні":e.days===1?"екзамен завтра":`екзамен через ${e.days} дн.`,""]));
+  const exp=Math.round(d.water_goal*Math.max(0,Math.min(1,(h-8)/13))),lag=exp-d.water;
+  if(h>=10&&h<23&&lag>=300)it.push([5000,"💧",`<b>Вода: відстаєш на ${lag} мл</b>`,`${d.water} з ${d.water_goal} мл`,`<button class="btn sm" data-water="250">+250</button>`]);
+  if(d.words_due>0)it.push([5001,"🌍",`<b>${d.words_due} ${plural(d.words_due,"слово","слова","слів")} на повтор</b>`,"5 хвилин — і пам'ять закріплена",`<button class="btn sm" data-go="langs">Повторити</button>`]);
+  const left=d.habits.filter(x=>!x.done);if(h>=17&&left.length)it.push([5002,"✅",`<b>Звички: лишилось ${left.length}</b>`,left.slice(0,3).map(x=>esc(x.name)).join(", "),""]);
+  if(!d.mood&&h>=12)it.push([5003,"🙂","<b>Як настрій?</b>","одна відмітка — +10 XP",`<button class="btn sm" id="nowMood">Відмітити</button>`]);
+  it.sort((a,b)=>a[0]-b[0]);
+  el.style.display=it.length&&LS("h_now")==="1"?"":"none";
+  $("nowList").innerHTML=it.slice(0,5).map(x=>`<div class="row now"><div class="t">${x[1]}</div><div class="grow">${x[2]}<div class="sub">${x[3]}</div></div>${x[4]}</div>`).join("")}
+document.addEventListener("click",e=>{if(e.target.closest("#nowMood"))$("moodBtns").scrollIntoView({behavior:"smooth",block:"center"})});
+setInterval(()=>{if(cur==="home")renderNow()},60000);
+function renderHome(d){dash=d;setTimeout(renderNow,0);
   if(d.quote)$("quote").innerHTML=quoteHtml([d.quote.text,d.quote.author]);
   $("homeStats").innerHTML=[["😴",d.sleep?d.sleep.toFixed(1)+" год":"—","сон"],["🌍",d.words_due,"слів на повтор"],["🚀",Math.round(d.study_week/60*10)/10+" год","навчання/тиждень"],
     ["📝",d.exams.length?d.exams[0].days+" дн":"—","до екзамену"]].map(s=>`<div class="stat"><b>${s[0]} ${s[1]}</b><span>${s[2]}</span></div>`).join("");
@@ -764,7 +788,7 @@ const CFG={
  train:{title:"🏋️ Тренування",f:[SEL("ls.tr_work","Робота, секунд",["20","30","40","45","60"]),SEL("ls.tr_rest","Відпочинок, секунд",["10","15","20","30","45"]),SEL("ls.tr_rounds","Кіл",["1","2","3","4"]),
    SW("ls.tr_voice","Голосові підказки"),SW("ls.tr_beep","Звукові сигнали"),SEL("ls.tr_goal","Ціль на тиждень, хв",["60","90","120","150","200"])]},
  app:{title:"📱 Застосунок",f:[SEL("ls.start","Стартовий екран",{home:"Головна",kpi:"КПІ",media:"Медіа",health:"Здоров'я",langs:"Мови",code:"Кодинг"}),SEL("ls.font","Розмір тексту",{"14":"Дрібний","15":"Звичайний","16":"Великий","17":"Дуже великий"}),SW("ls.haptic","Вібровідгук"),
-   SW("ls.h_quote","Головна: цитата"),SW("ls.h_power","Головна: світло"),SW("ls.h_idea","Головна: ідея дня"),SW("ls.h_kpi","Головна: пари"),SW("ls.h_goals","Головна: цілі")]},
+   SW("ls.h_now","Головна: картка «Зараз»"),SW("ls.h_quote","Головна: цитата"),SW("ls.h_power","Головна: світло"),SW("ls.h_idea","Головна: ідея дня"),SW("ls.h_kpi","Головна: пари"),SW("ls.h_goals","Головна: цілі")]},
  health:{title:"💪 Здоров'я",f:[SW("notify.sleep","😴 Нагадування лягати спати"),TM("times.sleep_time","Час сну"),SW("notify.pills","💊 Таблетки"),SW("notify.weekly","📊 Тижневий звіт (нд 20:30)")]},
  digest:{title:"📰 Дайджест каналів",f:[SW("notify.digest","Надсилати дайджест щодня"),TM("kv.digest_time","Час дайджесту")]},
  yt:{title:"▶️ YouTube",f:[SW("kv.yt_autoplay","Автовідтворення наступного відео"),TX("kv.yt_interests","Інтереси для «Для тебе» (через кому)","n8n, AI agents, English listening"),
@@ -835,12 +859,12 @@ document.addEventListener("change",e=>{if(e.target.id==="fcSkill")localStorage.s
 if(fc.end){fcT=setInterval(fcTick,500)}
 
 // ---------- LOCAL (device) SETTINGS ----------
-const LSD={start:"home",haptic:"1",font:"15",h_quote:"1",h_power:"1",h_xp:"1",h_idea:"1",h_kpi:"1",h_goals:"1",xp_goal:"100",
+const LSD={start:"home",haptic:"1",h_now:"1",font:"15",h_quote:"1",h_power:"1",h_xp:"1",h_idea:"1",h_kpi:"1",h_goals:"1",xp_goal:"100",
   dir:"fw",speak:"0",tts_rate:"0.9",quiz_n:"10",code_track:"js",code_level:"початківець",code_autolog:"1",
   tr_work:"40",tr_rest:"20",tr_rounds:"2",tr_voice:"1",tr_beep:"1",tr_goal:"90"};
 function LS(k){const v=localStorage.getItem("ls_"+k);return v==null?LSD[k]:v}
 function applyLocal(){document.body.style.fontSize=LS("font")+"px";
-  const vis={h_quote:"#quote",h_power:"#powerCard",h_xp:"#xpCard",h_idea:"#ideaCard",h_kpi:"#kpiCard",h_goals:"#goalsCard"};
+  const vis={h_now:"#nowCard",h_quote:"#quote",h_power:"#powerCard",h_xp:"#xpCard",h_idea:"#ideaCard",h_kpi:"#kpiCard",h_goals:"#goalsCard"};
   for(const[k,sel]of Object.entries(vis)){const el=document.querySelector(sel);if(el)el.style.display=LS(k)==="1"?"":"none"}}
 
 // ---------- SPEECH & SOUND ----------
@@ -879,7 +903,7 @@ function renderXp(){const x=xpData;if(!x)return;const p=x.today/x.goal;
       <span class="qbox ${q.done?"on":""}">${q.done?"✓":""}</span>
       <div class="grow"><div style="${q.done?"color:var(--muted);text-decoration:line-through":""}">${esc(q.title)}</div>${q.done?"":`<div class="bar" style="margin-top:5px;height:4px"><i style="width:${100*q.value/q.target}%"></i></div>`}</div>
       <span class="pill">+${q.xp} XP</span></button>`).join("")}</div>
-    <div class="btns" style="margin-top:8px"><button class="btn sm" id="xpMore">📊 Деталі</button><button class="btn sm gear" data-cfg="xp">⚙️</button></div>`}
+    <div class="btns" style="margin-top:8px"><button class="btn sm" id="xpMore">📊 Деталі</button><button class="btn sm" id="xpWeek">🗓 Тиждень</button><button class="btn sm gear" data-cfg="xp">⚙️</button></div>`}
 document.addEventListener("click",e=>{if(!e.target.closest("#xpMore")||!xpData)return;const x=xpData,mx=Math.max(x.goal,...x.history.map(h=>h.xp));
   $("sheetTitle").textContent="Рівень і XP";$("sheet").classList.add("on");
   $("sheetBody").innerHTML=`<div class="grid3" style="margin:6px 0 14px"><div class="stat"><b>${x.total}</b><span>XP усього</span></div><div class="stat"><b>${x.level}</b><span>рівень</span></div><div class="stat"><b>${x.streak}</b><span>днів поспіль</span></div></div>
@@ -1092,7 +1116,7 @@ function renderPower(){const p=power;if(!p){$("pwNow").innerHTML='<div class="mu
       ${timeline(d,i===0)}<div class="small" style="margin-top:4px">${offs.length?offs.map(x=>`${PW[x.state][0]} ${x.from}–${x.to}`).join(" &nbsp; "):"🟢 Без відключень"}</div></div>`}).join("")+
     `<div class="btns" style="margin-top:8px"><button class="btn sm" id="pwWeekBtn">${pwWeek?"Згорнути":"📅 Тиждень"}</button><button class="btn sm" id="pwRefresh">🔄</button><button class="btn sm" data-link="https://www.dtek-krem.com.ua/ua/shutdowns">🌐 ДТЕК</button></div>`+
     (p.attention?`<div class="muted small" style="margin-top:8px">⚠️ ${esc(p.attention)}</div>`:"")+`<div class="muted small" style="margin-top:4px">📍 ${esc(p.address)} · оновлено ДТЕК ${esc(p.updated)}</div>`}
-async function loadPower(force){try{power=await api("/api/power"+(force?"?new=1":""));renderPower()}catch(e){$("pwNow").innerHTML='<div class="muted small">Не вдалося завантажити графік</div>'}}
+async function loadPower(force){try{power=await api("/api/power"+(force?"?new=1":""));renderPower();renderNow()}catch(e){$("pwNow").innerHTML='<div class="muted small">Не вдалося завантажити графік</div>'}}
 document.addEventListener("click",e=>{if(e.target.closest("#pwWeekBtn")){pwWeek=!pwWeek;renderPower()}if(e.target.closest("#pwRefresh")){loadPower(true);toast("🔄 Оновлюю графік")}});
 setInterval(()=>{if(power&&cur==="home")renderPower()},30000);
 function loadHome(){api("/api/dashboard").then(renderHome).catch(()=>{});loadPower()}
@@ -1363,6 +1387,26 @@ document.addEventListener("click",async e=>{if(e.target.closest("#selX"))$("selB
   if(e.target.closest("#selSay"))speak($("selTxt").textContent,/[äöüß]/i.test($("selTxt").textContent)?"de":"en");
   if(e.target.closest("#selAdd")){const t=$("selTxt").textContent;$("selBar").classList.remove("on");if(!online)return toast("Потрібне з'єднання з ботом");toast("AI перекладає «"+t+"»…");
     try{const r=await api("/api/langs/add",{text:t});lwords={};toast(r.result.replace(/[*_]/g,"").split("\n")[0])}catch(er){toast("Не вдалося додати")}}});
+let wkOff=0;
+async function openWeek(off){wkOff=off;$("sheetTitle").textContent="Підсумок тижня";$("sheet").classList.add("on");$("sheet").dataset.name="";
+  $("sheetBody").innerHTML='<div class="skel"></div><div class="skel"></div>';
+  let w;try{w=await api("/api/week?offset="+off)}catch(e){$("sheetBody").innerHTML='<div class="muted">Потрібне з\'єднання з ботом</div>';return}
+  const c=w.cur,p=w.prev,f=s=>{const d=new Date(s+"T12:00");return d.getDate()+"."+String(d.getMonth()+1).padStart(2,"0")};
+  const dl=(a,b,u="")=>{if(a==null||b==null||a===b)return"";const v=Math.round((a-b)*10)/10;return `<span class="dl ${v>0?"up":"dn"}">${v>0?"+":""}${v}${u}</span>`};
+  const rows=[["Навчання",Math.round(c.study_min/6)/10+" год",dl(Math.round(c.study_min/6)/10,Math.round(p.study_min/6)/10)],["Тренувань",c.workouts+(c.workout_min?` · ${c.workout_min} хв`:""),dl(c.workouts,p.workouts)],
+    ["Вода",c.water_l+" л",dl(c.water_l,p.water_l," л")],["Звички",c.habits,dl(c.habits,p.habits)],["Настрій",c.mood?c.mood+"/5":"—",dl(c.mood,p.mood)],
+    ["Нових слів",c.new_words,dl(c.new_words,p.new_words)],["Друк",c.typing_tests?`рекорд ${c.typing_best} WPM · ${c.typing_tests} тестів`:"—",dl(c.typing_best,p.typing_best)],["Записів у щоденнику",c.journal,dl(c.journal,p.journal)]];
+  const mx=Math.max(1,...w.days.map(d=>d.xp)),dn=["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],tot=w.days.reduce((a,d)=>a+d.xp,0);
+  $("sheetBody").innerHTML=`<div class="btns" style="justify-content:space-between;align-items:center;margin-bottom:12px"><button class="btn sm" data-wk="${off+1}">‹</button><b>${f(w.start)} – ${f(w.end)}</b><button class="btn sm" data-wk="${off-1}" ${off?"":"disabled"}>›</button></div>
+    <div class="muted small" style="margin-bottom:6px">XP по днях · ${tot}</div>
+    <div class="wkbars">${w.days.map((d,i)=>`<div><i style="height:${d.future?0:Math.max(3,70*d.xp/mx)}px" class="${d.future?"f":""}"></i><span>${dn[i]}</span><b>${d.future?"":d.xp}</b></div>`).join("")}</div>
+    <div class="muted small" style="margin:14px 0 6px">Порівняно з попереднім тижнем</div>${rows.map(r=>`<div class="set"><label>${r[0]}</label><span><b>${r[1]}</b> ${r[2]}</span></div>`).join("")}
+    ${Object.keys(c.skills).length?`<div class="muted small" style="margin:14px 0 6px">Навички</div>${Object.entries(c.skills).map(([k,v])=>`<div class="set"><label>${esc(k)}</label><b>${v} хв</b></div>`).join("")}`:""}
+    <div class="muted small" style="margin:14px 0 6px">AI-розбір</div><div id="wkAi" class="idea">${w.summary?mdLite(w.summary):'<span class="muted">Ще не згенеровано</span>'}</div>
+    <div class="btns" style="margin-top:8px"><button class="btn sm" id="wkGen">${w.summary?"🔁 Оновити розбір":"✨ Зробити розбір"}</button></div>`}
+document.addEventListener("click",async e=>{if(e.target.closest("#weekOpen")||e.target.closest("#xpWeek"))openWeek(0);const b=e.target.closest("[data-wk]");if(b&&!b.disabled)openWeek(+b.dataset.wk);
+  if(e.target.closest("#wkGen")){const g=$("wkGen");g.disabled=true;$("wkAi").innerHTML='<span class="muted">AI аналізує тиждень… ~20 с</span>';
+    try{const r=await api("/api/week",{offset:wkOff,force:true});$("wkAi").innerHTML=r.summary?mdLite(r.summary):'<span class="muted">Не вийшло, спробуй ще</span>'}catch(er){$("wkAi").innerHTML='<span class="muted">Помилка</span>'}g.disabled=false}});
 function rKeys(e){if(!rRend)return;if(e.key==="ArrowRight")rRend.next();if(e.key==="ArrowLeft")rRend.prev()}
 document.addEventListener("keydown",e=>{if($("reader").classList.contains("on"))rKeys(e)});
 function closeReader(){$("reader").classList.remove("on");if(rItem)mem.put("reader",rItem);renderBooks()}
