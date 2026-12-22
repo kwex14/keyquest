@@ -181,6 +181,7 @@ pre.code{font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:var(-
 .wkbars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px}.wkbars>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%}
 .wkbars i{width:100%;max-width:34px;background:var(--fg);border-radius:5px 5px 2px 2px}.wkbars i.f{background:var(--line)}.wkbars span{font-size:11px;color:var(--muted)}.wkbars b{font-size:11px;min-height:14px}
 .dl{font-size:11.5px;margin-left:4px}.dl.up{color:var(--ok)}.dl.dn{color:var(--err)}.row.now .btn{flex:none}
+.vid16{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--card2)}.vid16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:600px){.grid4{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.app{padding:14px 14px 104px}}
 </style>
 </head>
@@ -288,6 +289,7 @@ pre.code{font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:var(-
     <div id="trHome">
       <div class="grid3" id="trStats"></div><div style="height:12px"></div>
       <div class="card"><h2>🏋️ Програми<span class="sp"><button class="btn sm gear" data-cfg="train">⚙️</button></span></h2><div id="trList"></div></div>
+      <div class="card"><h2>✨ Луксмаксинг<span class="sp"><button class="btn sm" id="lmGuide">Що реально працює</button></span></h2><div id="trLooks"></div></div>
       <div class="card"><h2>📅 Останні тренування</h2><div id="trLog"></div></div>
     </div>
   </section>
@@ -834,7 +836,7 @@ async function habitsCfgHtml(){const d=await api("/api/dashboard");return d.habi
 async function cfgBody(name){const c=CFG[name];if(c.custom==="habits")return await habitsCfgHtml();return c.f.map(fieldHtml).join("")}
 async function openCfg(name){const local=CFG[name].f&&CFG[name].f.every(f=>f.k.startsWith("ls."));if(!local){if(!online)return toast("Потрібне з'єднання з ботом");if(!sset)sset=await api("/api/settings")}
   $("sheetTitle").textContent=CFG[name].title;$("sheetBody").innerHTML='<div class="skel"></div>';$("sheet").classList.add("on");$("sheetBody").innerHTML=await cfgBody(name);$("sheet").dataset.name=name;haptic()}
-function closeSheet(){$("sheet").classList.remove("on")}
+function closeSheet(){$("sheet").classList.remove("on");$("sheetBody").querySelectorAll("iframe").forEach(f=>f.remove())}
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"||e.target.closest("#sheetClose"))closeSheet()});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-cfg]");if(g){e.stopPropagation();openCfg(g.dataset.cfg)}});
 document.addEventListener("change",async e=>{const el=e.target.closest("[data-cf]");if(!el)return;const k=el.dataset.cf,t=el.dataset.t;
@@ -1081,17 +1083,50 @@ const PROGRAMS=[
  {id:"legs",name:"Ноги й сідниці",note:"Сила ніг",ex:[["Присідання",""],["Випади вперед",""],["Сумо-присідання","Широка постановка"],["Ягодичний місток",""],["Підйоми на носки",""],["Стільчик біля стіни","Кут 90°"]]},
  {id:"hiit",name:"HIIT кардіо",note:"Інтенсивно, пульс угору",work:30,rest:15,ex:[["Берпі",""],["Стрибки «зірочка»",""],["Біг з високими колінами",""],["Альпініст",""],["Скейтер","Стрибки вбік"],["Присідання зі стрибком",""]]},
  {id:"stretch",name:"Розтяжка",note:"Після навчання або на ніч",work:40,rest:5,rounds:1,ex:[["Шия","Повільні нахили"],["Плечі","Рука через груди"],["Нахил вперед","Коліна м'які"],["Кобра","Лежачи на животі"],["Поза дитини","Розслаб спину"],["Метелик","Сидячи, стопи разом"],["Квадрицепс — ліва",""],["Квадрицепс — права",""]]},
+ {id:"posture",name:"Постава",note:"Рівна спина, відкриті плечі — найшвидший апгрейд вигляду",look:1,work:40,rest:10,rounds:2,ex:[["Підборіддя назад (chin tuck)","Голова рухається назад, погляд прямо"],["Ангели біля стіни","Поперек, лопатки й руки торкаються стіни"],["Зворотні сніжні ангели","Лежачи на животі, руки по дузі"],["Кішка-корова","Повільно, з диханням"],["Розтяжка грудних у дверях","Передпліччя на косяку, крок уперед"],["Y-T-W підйоми","Лежачи на животі, зводь лопатки"],["Ягодичний місток","Таз не перепрогинай"],["Планка","Шия — продовження спини"]]},
+ {id:"neck",name:"Шия і лінія щелепи",note:"Сильна шия і правильне положення язика",look:1,work:30,rest:10,rounds:2,ex:[["Ізометрія шиї — вперед","Долоня на лоб, тисни 50% сили"],["Ізометрія шиї — назад","Долоні на потилицю"],["Ізометрія шиї — ліва","Долоня на скроню"],["Ізометрія шиї — права",""],["Підборіддя назад (chin tuck)","Тримай 3 с, повтори"],["Підйоми голови лежачи","На спині, підборіддя до грудей"],["Положення язика","Весь язик притиснутий до піднебіння, зуби легко разом"],["Розтяжка шиї","Повільно, без ривків"]]},
+ {id:"face",name:"Обличчя: тонус і набряки",note:"Лімфодренаж і розслаблення — особливо зранку",look:1,work:40,rest:5,rounds:1,ex:[["Лімфодренаж обличчя","Легко, від центру до вух і вниз по шиї"],["Масаж жувальних м'язів","Кругами, розслаб щелепу"],["Розслаблення лоба","Розгладжуй від брів угору"],["Підборіддя назад (chin tuck)",""],["Положення язика","Тримай і дихай носом"],["Гуаша / масаж шиї","Тільки згори вниз, без сильного тиску"]]},
  {id:"desk",name:"Перерва від екрана",note:"Між парами або після фокусу",work:30,rest:5,rounds:1,ex:[["Погляд удалину","20 секунд на 6 метрів"],["Обертання шиєю",""],["Розтяжка зап'ясть","Пальці до себе"],["Прогин у грудному відділі","Лопатки разом"],["Присідання",""],["Глибокі вдихи",""]]},
 ];
+const EXEN={"Стрибки на місці":"jumping in place warm up","Обертання плечима":"shoulder rolls","Нахили в сторони":"standing side bends","Присідання":"bodyweight squat","Віджимання":"push up","Планка":"plank","Випади":"lunges","Глибокі вдихи":"diaphragmatic breathing","Випади назад":"reverse lunge","Берпі":"burpee","Ягодичний місток":"glute bridge","Альпініст":"mountain climber","Супермен":"superman exercise","Скручування":"crunches","Велосипед":"bicycle crunches","Підйоми ніг лежачи":"lying leg raises","Бокова планка":"side plank","Випади вперед":"forward lunge","Сумо-присідання":"sumo squat","Підйоми на носки":"calf raises","Стільчик біля стіни":"wall sit","Стрибки «зірочка»":"jumping jacks","Біг з високими колінами":"high knees","Скейтер":"skater jumps","Присідання зі стрибком":"jump squat","Шия":"neck stretch","Плечі":"cross body shoulder stretch","Нахил вперед":"standing forward fold","Кобра":"cobra stretch","Поза дитини":"child's pose","Метелик":"butterfly stretch","Квадрицепс":"standing quad stretch","Погляд удалину":"20-20-20 rule eye strain","Обертання шиєю":"neck rolls","Розтяжка зап'ясть":"wrist stretches","Прогин у грудному відділі":"thoracic extension stretch","Підборіддя назад (chin tuck)":"chin tucks","Ангели біля стіни":"wall angels","Зворотні сніжні ангели":"reverse snow angels","Кішка-корова":"cat cow","Розтяжка грудних у дверях":"doorway pec stretch","Y-T-W підйоми":"prone Y T W raises","Ізометрія шиї":"neck isometric exercises","Підйоми голови лежачи":"supine neck flexion exercise","Положення язика":"correct tongue posture","Розтяжка шиї":"neck stretch","Лімфодренаж обличчя":"facial lymphatic drainage massage","Масаж жувальних м'язів":"masseter massage jaw tension","Розслаблення лоба":"forehead massage tension","Гуаша / масаж шиї":"gua sha neck technique"};
+const exQ=n=>{const b=n.replace(/\s+—\s+.*$/,"");return EXEN[n]||EXEN[b]||b};
+let vidS={items:[],i:0,q:""};
+async function exVideo(name){vidS={items:[],i:0,q:exQ(name),name};$("sheetTitle").textContent=name;$("sheet").classList.add("on");$("sheet").dataset.name="";
+  $("sheetBody").innerHTML='<div class="vid16"><div class="skel" style="height:100%"></div></div><div class="muted small" style="margin-top:8px">Шукаю коротке відео з технікою…</div>';
+  if(!online){$("sheetBody").innerHTML=`<div class="muted">Пошук відео потребує зв'язку з ботом.</div><div class="btns" style="margin-top:10px"><button class="btn sm" data-link="https://www.youtube.com/results?search_query=${encodeURIComponent(vidS.q+" proper form")}">Відкрити в YouTube</button></div>`;return}
+  try{vidS.items=(await api("/api/train/video?q="+encodeURIComponent(vidS.q))).items||[]}catch(e){}vidDraw()}
+function vidDraw(){const v=vidS.items[vidS.i];if(!v){$("sheetBody").innerHTML='<div class="muted">Не знайшов відео, яке можна показати в застосунку.</div>';return}
+  $("sheetBody").innerHTML=`<div class="vid16"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <div style="margin-top:10px"><b>${esc(v.title)}</b><div class="muted small">${esc(v.channel)}${v.dur?" · "+Math.floor(v.dur/60)+":"+String(v.dur%60).padStart(2,"0"):""} · без звуку, на повторі</div></div>
+    <div class="btns" style="margin-top:10px">${vidS.items.length>1?`<button class="btn sm" id="vidNext">Інше відео (${vidS.i+1}/${vidS.items.length})</button>`:""}${tr.on?'<button class="btn sm pri" id="vidBack">Продовжити тренування</button>':""}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-exv]");if(b){e.stopPropagation();if(tr.on&&!tr.paused){tr.paused=true;trDraw()}exVideo(b.dataset.exv)}
+  if(e.target.closest("#vidNext")){vidS.i=(vidS.i+1)%vidS.items.length;vidDraw()}
+  if(e.target.closest("#vidBack")){closeSheet();tr.paused=false;trDraw()}});
+const LM_HABITS=["🧴 Догляд за шкірою + SPF","😴 Сон 8 год","🧍 Перевірка постави","👅 Положення язика"];
+document.addEventListener("click",async e=>{if(e.target.closest("#lmGuide")){$("sheetTitle").textContent="Луксмаксинг: що реально працює";$("sheet").classList.add("on");$("sheet").dataset.name="";
+  const L=[["Відсоток жиру","Найсильніший фактор: на 12–15% жиру видно вилиці й лінію щелепи. Дефіцит 300–500 ккал, білок 1,6–2 г/кг."],["Постава","Сутулість і голова вперед «з'їдають» зріст і шию. Програма «Постава» 3–4 рази на тиждень."],["Шкіра","Вмивання, зволоження, SPF щодня. Ретиноїди й акне — краще з дерматологом."],["Сон і вода","Недосип = набряки й тьмяна шкіра. 7–9 год, 2 л води."],["Шия і плечі","Сильна шия й ширші плечі змінюють силует. Ізометрія шиї + віджимання/підтягування."],["Догляд","Стрижка під форму обличчя, брови, борода/гоління, чисті зуби. Найдешевший швидкий результат."],["Язик і дихання","Язик на піднебінні та дихання носом — корисна звичка. Що вона змінить форму обличчя дорослого — доказів мало, тож без чудес."]];
+  const BAD="Не варто: «bone smashing» (удари по обличчю), різкі голодування, стероїди, DNP та інші препарати без лікаря. Шкода реальна, а ефекту немає або він небезпечний.";
+  const d=online?await api("/api/dashboard").catch(()=>null):null,have=new Set((d?d.habits:[]).map(h=>h.name));
+  $("sheetBody").innerHTML=L.map(([t,x])=>`<div class="row"><div class="grow"><b>${t}</b><div class="sub">${x}</div></div></div>`).join("")+
+    `<div class="muted small" style="margin:12px 0">⚠️ ${BAD}</div><div class="muted small" style="margin-bottom:6px">Додати щоденні звички</div><div class="btns">${LM_HABITS.map(h=>`<button class="btn sm" data-lmh="${esc(h)}" ${have.has(h)?"disabled":""}>${have.has(h)?"✓ ":"+ "}${esc(h)}</button>`).join("")}</div>`}
+  const h=e.target.closest("[data-lmh]");if(h&&!h.disabled){h.disabled=true;await act({a:"habit_add",name:h.dataset.lmh},"Звичку додано");h.textContent="✓ "+h.dataset.lmh}});
+function progPreview(p){const c=prm(p);$("sheetTitle").textContent=p.name;$("sheet").classList.add("on");$("sheet").dataset.name="";
+  $("sheetBody").innerHTML=`<div class="muted small" style="margin-bottom:10px">${esc(p.note)} · ${c.work} с робота / ${c.rest} с відпочинок · ${c.rounds} ${plural(c.rounds,"коло","кола","кіл")} · ~${pMin(p)} хв</div>
+    ${p.ex.map(([n,tip])=>`<div class="row"><div class="grow"><b>${esc(n)}</b>${tip?`<div class="sub">${esc(tip)}</div>`:""}</div><button class="btn sm" data-exv="${esc(n)}">▶ Техніка</button></div>`).join("")}
+    ${p.look?'<div class="muted small" style="margin-top:10px">Ефект видно через 4–8 тижнів регулярності. Біль або клацання в щелепі/шиї — зупинись.</div>':""}
+    <button class="btn pri" data-progstart="${p.id}" style="width:100%;margin-top:14px">▶ Почати</button>`}
 const prm=p=>({work:p.work||+LS("tr_work"),rest:p.rest||+LS("tr_rest"),rounds:p.rounds||+LS("tr_rounds")});
 const pMin=p=>{const c=prm(p);return Math.max(1,Math.round((p.ex.length*(c.work+c.rest)*c.rounds)/60))};
 let tr={on:false},trT=0,wakeLock=null;
 async function loadTrain(){$("trSession").style.display=tr.on?"block":"none";$("trHome").style.display=tr.on?"none":"block";if(tr.on)return trDraw();
-  $("trList").innerHTML=PROGRAMS.map(p=>`<button class="row" data-prog="${p.id}" style="width:100%;text-align:left"><div class="grow"><b>${esc(p.name)}</b><div class="sub">${esc(p.note)} · ${p.ex.length} вправ · ~${pMin(p)} хв</div></div><span class="btn sm">▶</span></button>`).join("");
+  const prow=p=>`<button class="row" data-prog="${p.id}" style="width:100%;text-align:left"><div class="grow"><b>${esc(p.name)}</b><div class="sub">${esc(p.note)} · ${p.ex.length} вправ · ~${pMin(p)} хв</div></div><span class="btn sm">▶</span></button>`;
+  $("trLooks").innerHTML=PROGRAMS.filter(p=>p.look).map(prow).join("");
+  $("trList").innerHTML=PROGRAMS.filter(p=>!p.look).map(p=>`<button class="row" data-prog="${p.id}" style="width:100%;text-align:left"><div class="grow"><b>${esc(p.name)}</b><div class="sub">${esc(p.note)} · ${p.ex.length} вправ · ~${pMin(p)} хв</div></div><span class="btn sm">▶</span></button>`).join("");
   if(!online)return;try{const h=await api("/api/health");const wk=h.days.slice(-7).reduce((s,d)=>s+d.workout,0),days=h.days.slice(-7).filter(d=>d.workout).length,goal=+LS("tr_goal");
     $("trStats").innerHTML=`<div class="stat"><b>${wk} хв</b><span>за 7 днів</span></div><div class="stat"><b>${days}/7</b><span>активних днів</span></div><div class="stat"><b>${Math.min(100,Math.round(100*wk/goal))}%</b><span>цілі ${goal} хв</span></div>`;
     $("trLog").innerHTML=h.workouts.length?h.workouts.map(w=>`<div class="row"><div class="t small">${w.ts.slice(8,10)}.${w.ts.slice(5,7)}</div><div class="grow">${esc(w.text)}</div></div>`).join(""):'<div class="muted">Ще немає — обери програму вище</div>'}catch(e){}}
-document.addEventListener("click",e=>{const p=e.target.closest("[data-prog]");if(p)trStart(PROGRAMS.find(x=>x.id===p.dataset.prog))});
+document.addEventListener("click",e=>{const p=e.target.closest("[data-prog]");if(p)progPreview(PROGRAMS.find(x=>x.id===p.dataset.prog));
+  const s=e.target.closest("[data-progstart]");if(s){closeSheet();trStart(PROGRAMS.find(x=>x.id===s.dataset.progstart))}});
 async function trStart(p){const c=prm(p);const steps=[{kind:"prep",name:"Приготуйся",tip:"Перша: "+p.ex[0][0],sec:10}];
   for(let r=0;r<c.rounds;r++)p.ex.forEach(([n,tip],i)=>{steps.push({kind:"work",name:n,tip,sec:c.work,round:r+1});const last=r===c.rounds-1&&i===p.ex.length-1;
     if(!last)steps.push({kind:"rest",name:"Відпочинок",tip:"Далі: "+(p.ex[i+1]||p.ex[0])[0],sec:c.rest})});
@@ -1108,6 +1143,7 @@ function trDraw(){if(!tr.on)return;const s=tr.steps[tr.i],works=tr.steps.filter(
     <div class="bar" style="margin:12px auto 22px;max-width:360px;height:4px"><i style="width:${100*done/tot}%"></i></div>
     <span class="pill" style="${s.kind==="work"?"border-color:var(--fg);color:var(--fg)":""}">${s.kind==="work"?"Робота":s.kind==="rest"?"Відпочинок":"Старт"}</span>
     <div style="font-size:26px;font-weight:650;margin:12px 0 4px">${esc(s.name)}</div><div class="muted small" style="min-height:18px">${esc(s.tip||"")}</div>
+    ${s.kind==="work"||(s.kind!=="work"&&tr.steps[tr.i+1])?`<button class="btn sm" style="margin-top:8px" data-exv="${esc(s.kind==="work"?s.name:tr.steps[tr.i+1].name)}">🎬 Як робити${s.kind==="work"?"":": "+esc(tr.steps[tr.i+1].name)}</button>`:""}
     <div style="position:relative;width:180px;height:180px;margin:18px auto">${ring(tr.left/s.sec,180,6)}<div style="position:absolute;inset:0;display:grid;place-items:center;font-size:56px;font-weight:300;font-variant-numeric:tabular-nums">${tr.left}</div></div>
     <div class="btns" style="justify-content:center"><button class="btn" id="trPrev" title="Назад">⏮</button><button class="btn pri" id="trPause" style="min-width:110px">${tr.paused?"▶ Далі":"⏸ Пауза"}</button><button class="btn" id="trSkip" title="Пропустити">⏭</button></div>
     <button class="btn ghost" id="trStop" style="margin-top:14px">Завершити</button></div>`}
